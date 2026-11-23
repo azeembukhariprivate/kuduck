@@ -16,6 +16,8 @@
   <ItemGroup>
     <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.2" />
     <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <!-- PDFsharp brings 8.0.1, which has a known security hole (GHSA-846f-f764-76mx); the fixed version instead. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
   </ItemGroup>
 
   <ItemGroup>
