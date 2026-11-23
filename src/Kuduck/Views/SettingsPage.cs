@@ -1,3 +1,4 @@
+// The Settings and About pages.
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -9,8 +10,13 @@ namespace Kuduck.Views
 {
     public class SettingsPage : UserControl, IToolView
     {
+        /// <summary>The page's title.</summary>
         public string Title => "Settings";
 
+        /// <summary>
+        /// Builds Settings: the look, the language, the duck and its size, starting with Windows, where results go,
+        /// updates.
+        /// </summary>
         public SettingsPage(Action onThemeChanged, Action onPinChanged, Action showAbout, Action quit)
         {
             AppSettings s = SettingsStore.Current;
@@ -133,14 +139,18 @@ namespace Kuduck.Views
             Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = body };
         }
 
+        /// <summary>Settings take no files.</summary>
         public void AddFiles(IEnumerable<string> files) { }
+        /// <summary>Nothing to bring back from last time.</summary>
         public void ApplyPreset(Dictionary<string, string> settings) { }
     }
 
     public class AboutPage : UserControl, IToolView
     {
+        /// <summary>The page's title.</summary>
         public string Title => "About";
 
+        /// <summary>Builds About: the credit line, the version, the licence and notices.</summary>
         public AboutPage()
         {
             StackPanel body = new StackPanel { Margin = new Thickness(24, 28, 24, 24) };
@@ -176,6 +186,7 @@ namespace Kuduck.Views
             Content = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = body };
         }
 
+        /// <summary>A line with a label and a value.</summary>
         private static UIElement Line(string label, string value)
         {
             Grid g = new Grid { Margin = new Thickness(0, 3, 0, 3) };
@@ -186,7 +197,9 @@ namespace Kuduck.Views
             return g;
         }
 
+        /// <summary>About takes no files.</summary>
         public void AddFiles(IEnumerable<string> files) { }
+        /// <summary>Nothing to bring back from last time.</summary>
         public void ApplyPreset(Dictionary<string, string> settings) { }
     }
 }

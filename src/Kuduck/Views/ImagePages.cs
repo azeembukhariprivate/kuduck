@@ -1,3 +1,4 @@
+// The image tool pages: removing a background, and pictures into a PDF.
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -13,8 +14,10 @@ namespace Kuduck.Views
     /// <summary>Cut out the subject of a photo.</summary>
     public class RemoveBgPage : ToolPage
     {
+        /// <summary>What to put behind: nothing (see-through), white, or a colour.</summary>
         private readonly ChipGroup _background;
 
+        /// <summary>Builds the page.</summary>
         public RemoveBgPage()
             : base("removebg", "Remove background", false, "images", FileHelpers.ImageFilter, FileHelpers.IsImage,
                    true, false, "Remove background")
@@ -29,8 +32,10 @@ namespace Kuduck.Views
             Options.Children.Add(Ui.Hint("Works best on people, products and pets with a clear outline. Runs on your PC — nothing is uploaded."));
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s) => _background.Value = Get(s, "bg", "none");
 
+        /// <summary>Removes each picture's background and saves new files.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string bg = _background.Value ?? "none";
@@ -65,6 +70,7 @@ namespace Kuduck.Views
             return result;
         }
 
+        /// <summary>A background colour by its key.</summary>
         public static MagickColor ColorFor(string key)
         {
             switch (key)
@@ -80,10 +86,14 @@ namespace Kuduck.Views
     /// <summary>Put several pictures into one PDF.</summary>
     public class ImagesToPdfPage : ToolPage
     {
+        /// <summary>The page size: A4, Letter, or the picture's own.</summary>
         private readonly ChipGroup _pageSize;
+        /// <summary>The space around each picture.</summary>
         private readonly ChipGroup _margin;
+        /// <summary>The new PDF's name.</summary>
         private readonly TextBox _name;
 
+        /// <summary>Builds the page.</summary>
         public ImagesToPdfPage()
             : base("img2pdf", "Images → PDF", false, "images", FileHelpers.ImageFilter, FileHelpers.IsImage,
                    true, true, "Create PDF")
@@ -100,15 +110,18 @@ namespace Kuduck.Views
             Options.Children.Add(Ui.Hint("One picture per page, in the order above. Use the arrows to reorder."));
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s)
         {
             _pageSize.Value = Get(s, "size", "a4");
             _margin.Value = Get(s, "margin", "6");
         }
 
+        /// <summary>The button's words, with how many pictures.</summary>
         protected override string ButtonText(int fileCount) =>
             fileCount > 0 ? Lang.T("Create PDF from {0}", Count(fileCount, "image")) : "Create PDF";
 
+        /// <summary>Puts the pictures into one PDF, a page each.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string size = _pageSize.Value ?? "a4";

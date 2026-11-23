@@ -1,3 +1,4 @@
+// Resizing, converting and compressing pictures with Magick.NET, never saving over the original.
 using System;
 using System.IO;
 using ImageMagick;
@@ -5,24 +6,34 @@ using Kuduck.Services;
 
 namespace Kuduck.Tools
 {
+    /// <summary>No resizing, to a size in pixels, or by a percentage.</summary>
     public enum ImageResize { None, Pixels, Percent }
 
     public class ImageJob
     {
+        /// <summary>How to resize.</summary>
         public ImageResize Resize { get; set; } = ImageResize.None;
+        /// <summary>The width wanted, in pixels.</summary>
         public int Width { get; set; } = 1080;
+        /// <summary>The height wanted, in pixels.</summary>
         public int Height { get; set; } = 1080;
+        /// <summary>Keep the shape (fit inside the width and height).</summary>
         public bool KeepAspect { get; set; } = true;
+        /// <summary>The size as a percentage of the original.</summary>
         public int Percent { get; set; } = 50;
         /// <summary>keep, jpg, png, webp, bmp, ico, gif, tiff</summary>
         public string Format { get; set; } = "keep";
+        /// <summary>The quality for JPEG and WebP (1 to 100).</summary>
         public int Quality { get; set; } = 85;
+        /// <summary>Leave out the photo's hidden details (camera, place, date).</summary>
         public bool StripMetadata { get; set; } = true;
+        /// <summary>Added to the result's name.</summary>
         public string Suffix { get; set; } = "";
     }
 
     public static class ImageEngine
     {
+        /// <summary>The ending a result gets: the format chosen, or the original's.</summary>
         public static string ExtensionFor(string format, string source)
         {
             switch (format)
@@ -42,6 +53,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>Magick.NET's format for an ending.</summary>
         public static MagickFormat MagickFormatFor(string extension)
         {
             switch (extension.ToLowerInvariant())
@@ -65,6 +77,7 @@ namespace Kuduck.Tools
             return img;
         }
 
+        /// <summary>Does one picture: resizes, converts and saves it as a new file. Returns its path.</summary>
         public static string Process(string source, ImageJob job)
         {
             string ext = ExtensionFor(job.Format, source);
@@ -87,6 +100,7 @@ namespace Kuduck.Tools
             return output;
         }
 
+        /// <summary>Resizes a picture as the job says (never larger than the original by percentage).</summary>
         public static void ApplyResize(MagickImage img, ImageJob job)
         {
             if (job.Resize == ImageResize.Pixels)
@@ -102,6 +116,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>Saves a picture with the quality given, leaving out its hidden details when asked.</summary>
         public static void Save(MagickImage img, string output, int quality, bool strip)
         {
             MagickFormat format = MagickFormatFor(Path.GetExtension(output));
@@ -120,6 +135,7 @@ namespace Kuduck.Tools
             img.Write(output);
         }
 
+        /// <summary>A picture's width and height.</summary>
         public static int[] Dimensions(string path)
         {
             try

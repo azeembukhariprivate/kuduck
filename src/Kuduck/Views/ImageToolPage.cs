@@ -1,3 +1,4 @@
+// The resize, convert and compress page for pictures.
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -12,20 +13,34 @@ namespace Kuduck.Views
     /// <summary>Resize, convert and compress images (one page, three starting points).</summary>
     public class ImageToolPage : ToolPage
     {
+        /// <summary>How to resize: a size, a percentage, or a ready-made size.</summary>
         private readonly ChipGroup _resizeMode;
+        /// <summary>The width and height boxes.</summary>
         private readonly StackPanel _pixelsPanel;
+        /// <summary>The percentage box.</summary>
         private readonly StackPanel _percentPanel;
+        /// <summary>The ready-made sizes.</summary>
         private readonly StackPanel _presetPanel;
+        /// <summary>The width wanted.</summary>
         private readonly TextBox _width;
+        /// <summary>The height wanted.</summary>
         private readonly TextBox _height;
+        /// <summary>Keep the shape.</summary>
         private readonly CheckBox _keepAspect;
+        /// <summary>The percentage wanted.</summary>
         private readonly TextBox _percent;
+        /// <summary>The ready-made size chosen.</summary>
         private readonly ChipGroup _preset;
+        /// <summary>The format to save as.</summary>
         private readonly ChipGroup _format;
+        /// <summary>The quality.</summary>
         private readonly Slider _quality;
+        /// <summary>The quality in words.</summary>
         private readonly TextBlock _qualityText;
+        /// <summary>Leave out the hidden details.</summary>
         private readonly CheckBox _strip;
 
+        /// <summary>Ready-made sizes (Instagram, Full HD...), as width and height.</summary>
         private static readonly Dictionary<string, int[]> Presets = new Dictionary<string, int[]>
         {
             { "fhd", new[] { 1920, 1080 } },
@@ -36,6 +51,7 @@ namespace Kuduck.Views
             { "thumb", new[] { 400, 400 } },
         };
 
+        /// <summary>The page for one of the tools (resize, convert or compress).</summary>
         public ImageToolPage(string toolKey)
             : base(toolKey, TitleFor(toolKey), false, "images", FileHelpers.ImageFilter, FileHelpers.IsImage,
                    true, false, VerbFor(toolKey))
@@ -100,12 +116,15 @@ namespace Kuduck.Views
             UpdatePanels();
         }
 
+        /// <summary>The page's title for a tool.</summary>
         private static string TitleFor(string key) =>
             key == "convert" ? "Convert images" : key == "compress" ? "Compress images" : "Resize images";
 
+        /// <summary>The button's word for a tool.</summary>
         private static string VerbFor(string key) =>
             key == "convert" ? "Convert & save" : key == "compress" ? "Compress & save" : "Resize & save";
 
+        /// <summary>Shows the boxes that fit the way of resizing chosen.</summary>
         private void UpdatePanels()
         {
             if (_pixelsPanel == null) return;
@@ -115,6 +134,7 @@ namespace Kuduck.Views
             _presetPanel.Visibility = mode == "preset" ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s)
         {
             _resizeMode.Value = Get(s, "mode", _resizeMode.Value);
@@ -128,6 +148,7 @@ namespace Kuduck.Views
             UpdatePanels();
         }
 
+        /// <summary>The choices as a job for the engine.</summary>
         private ImageJob BuildJob()
         {
             ImageJob job = new ImageJob
@@ -159,6 +180,7 @@ namespace Kuduck.Views
             return job;
         }
 
+        /// <summary>What the job does, in words (for "Do it again").</summary>
         private string Describe(ImageJob job, int count)
         {
             string what = Count(count, "image");
@@ -176,6 +198,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Does each picture and saves new files.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             ImageJob job = BuildJob();

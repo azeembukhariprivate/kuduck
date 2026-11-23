@@ -1,3 +1,5 @@
+// Checks GitHub for a newer version: its number, its page, and the installer with the checksum GitHub publishes
+// (nothing about the person is sent).
 using System;
 using System.Net.Http;
 using System.Text.Json;
@@ -7,12 +9,15 @@ namespace Kuduck.Services
 {
     public class UpdateInfo
     {
+        /// <summary>The newer version's number.</summary>
         public string Version { get; set; }
         /// <summary>Release page (what's new).</summary>
         public string Url { get; set; }
         /// <summary>Direct download of KUDUCK-Setup-x.y.z.exe, when the release has one.</summary>
         public string InstallerUrl { get; set; }
+        /// <summary>The installer's file name.</summary>
         public string InstallerName { get; set; }
+        /// <summary>The installer's size.</summary>
         public long InstallerSize { get; set; }
         /// <summary>SHA-256 of the installer as reported by GitHub (lower-case hex), if available.</summary>
         public string Sha256 { get; set; }
@@ -21,9 +26,14 @@ namespace Kuduck.Services
     /// <summary>Asks GitHub for the latest release. Never downloads anything by itself.</summary>
     public static class UpdateChecker
     {
+        /// <summary>Only installers from KUDUCK's own Releases page are accepted.</summary>
         public static string InstallerPrefix =>
             $"https://github.com/{AppPaths.RepoOwner}/{AppPaths.RepoName}/releases/download/";
 
+        /// <summary>
+        /// Asks GitHub for the latest release. Returns it when it's newer, else null (also when GitHub can't be
+        /// reached).
+        /// </summary>
         public static async Task<UpdateInfo> CheckAsync()
         {
             try
@@ -74,6 +84,7 @@ namespace Kuduck.Services
             }
         }
 
+        /// <summary>True when a version ("1.3.1") is newer than another.</summary>
         private static bool IsNewer(string remote, string local)
         {
             return System.Version.TryParse(remote, out Version r)

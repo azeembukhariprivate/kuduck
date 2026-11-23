@@ -1,3 +1,5 @@
+// Filling in PDF forms, putting a signature picture on a page, and the invisible text that makes a scanned PDF
+// searchable.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +14,7 @@ using PdfSharp.Pdf.IO;
 
 namespace Kuduck.Tools
 {
+    /// <summary>A box to type in, a tick box, a list to choose from, or round options of which one is chosen.</summary>
     public enum FormFieldKind { Text, Tick, Choice, Option }
 
     /// <summary>One thing to fill in on a PDF form: a box to type in, a tick box, a list to choose from, or round options.</summary>
@@ -21,11 +24,15 @@ namespace Kuduck.Tools
         public string Name { get; set; }
         /// <summary>What it's called for people: its tooltip if it has one, else its name.</summary>
         public string Label { get; set; }
+        /// <summary>What kind of box it is.</summary>
         public FormFieldKind Kind { get; set; }
         /// <summary>The text, the chosen item, or "Yes"/"Off" for a tick box.</summary>
         public string Value { get; set; }
+        /// <summary>What can be chosen (lists and options).</summary>
         public List<string> Choices { get; set; } = new List<string>();
+        /// <summary>True for a box that takes several lines.</summary>
         public bool MultiLine { get; set; }
+        /// <summary>True for a box that can't be changed.</summary>
         public bool ReadOnly { get; set; }
     }
 
@@ -36,6 +43,7 @@ namespace Kuduck.Tools
     /// </summary>
     public static class PdfForms
     {
+        /// <summary>Opens a PDF to change it (with its password when it has one), with fonts ready.</summary>
         public static PdfDocument OpenForChanges(string path, string password)
         {
             PdfFonts.Ensure(); // reading a form's boxes needs their fonts
@@ -93,6 +101,7 @@ namespace Kuduck.Tools
         /// <summary>Whether a PDF has a form (asking for one that isn't there throws).</summary>
         public static bool HasForm(PdfDocument doc) => doc.Internals.Catalog.Elements.ContainsKey("/AcroForm");
 
+        /// <summary>Every box of a form, those inside groups included, with their full names.</summary>
         private static IEnumerable<PdfAcroField> Leaves(PdfAcroField.PdfAcroFieldCollection fields, string prefix)
         {
             for (int i = 0; i < fields.Count; i++)
@@ -120,6 +129,7 @@ namespace Kuduck.Tools
             return string.Join(".", parts);
         }
 
+        /// <summary>A box as a field to show: its name, kind, value and choices.</summary>
         private static FormField Describe(PdfAcroField field)
         {
             string name = FullName(field);
@@ -155,6 +165,7 @@ namespace Kuduck.Tools
             return f;
         }
 
+        /// <summary>A box's value as text.</summary>
         private static string ValueText(PdfAcroField field)
         {
             PdfItem v = field.Elements["/V"];
@@ -198,6 +209,7 @@ namespace Kuduck.Tools
             return names;
         }
 
+        /// <summary>Puts a value in a box (text, a tick, a choice), so viewers draw it.</summary>
         private static void Set(PdfAcroField field, string value)
         {
             switch (field)
@@ -273,10 +285,15 @@ namespace Kuduck.Tools
     /// <summary>A word found on a scanned page, with where it is (parts of the page, 0 to 1 from the top-left corner).</summary>
     public sealed class WordBox
     {
+        /// <summary>The word.</summary>
         public string Text { get; set; }
+        /// <summary>Its left edge, as a share of the page's width.</summary>
         public double Left { get; set; }
+        /// <summary>Its top edge, as a share of the page's height.</summary>
         public double Top { get; set; }
+        /// <summary>Its width, as a share of the page's width.</summary>
         public double Width { get; set; }
+        /// <summary>Its height, as a share of the page's height.</summary>
         public double Height { get; set; }
     }
 
@@ -330,8 +347,10 @@ namespace Kuduck.Tools
             return output;
         }
 
+        /// <summary>A see-through brush: the words are there to find and copy, not to see.</summary>
         private static readonly XBrush Invisible = new XSolidBrush(XColor.FromArgb(0, 0, 0, 0));
 
+        /// <summary>Writes words on a page in invisible text, each over its place in the picture.</summary>
         private static void Write(XGraphics gfx, IEnumerable<WordBox> words)
         {
             double pw = gfx.PageSize.Width, ph = gfx.PageSize.Height;
@@ -355,8 +374,10 @@ namespace Kuduck.Tools
     /// <summary>The fonts the text layer is written in: Windows' own (or, for the tests, whatever was set).</summary>
     public static class PdfFonts
     {
+        /// <summary>True once fonts are set up.</summary>
         private static bool _ready;
 
+        /// <summary>Sets PDFsharp up to use Windows' fonts (once).</summary>
         public static void Ensure()
         {
             if (_ready) return;

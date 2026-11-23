@@ -1,3 +1,4 @@
+// The "Fill in a form" and "Sign a PDF" pages.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,12 +19,18 @@ namespace Kuduck.Views
     /// <summary>Fill in a PDF form: every box, tick and choice of the form, then a filled-in copy is saved.</summary>
     public class FillFormPage : ToolPage
     {
+        /// <summary>The PDF's password, when it has one.</summary>
         private readonly PasswordBox _password;
+        /// <summary>A row for each box of the form.</summary>
         private readonly StackPanel _fields = new StackPanel();
+        /// <summary>A note about the form (how many boxes, or why there are none).</summary>
         private readonly TextBlock _note;
+        /// <summary>How to read each box's value, by its name.</summary>
         private readonly Dictionary<string, Func<string>> _values = new Dictionary<string, Func<string>>();
+        /// <summary>The PDF whose boxes are shown (so they aren't read again).</summary>
         private string _loaded;
 
+        /// <summary>Builds the page.</summary>
         public FillFormPage()
             : base("fillform", "Fill in a form", true, "a PDF form", FileHelpers.PdfFilter, FileHelpers.IsPdf, false, false, "Save the filled-in form")
         {
@@ -39,8 +46,13 @@ namespace Kuduck.Views
             Options.Children.Add(Ui.Hint("The filled-in form is saved next to it as a new file; the original isn't changed. It stays a form, so it can still be changed later."));
         }
 
+        /// <summary>Another PDF chosen: its boxes are read.</summary>
         protected override async void OnFilesChanged() => await LoadAsync(false);
 
+        /// <summary>
+        /// Reads the PDF's boxes and shows a row for each (`again`: even when it's the same PDF, as after typing its
+        /// password).
+        /// </summary>
         private async Task LoadAsync(bool again)
         {
             if (_note == null) return; // called by the base page before this one is set up
@@ -113,9 +125,11 @@ namespace Kuduck.Views
             return field;
         }
 
+        /// <summary>Why the form can't be saved yet, or null.</summary>
         protected override string Validate() =>
             _values.Count == 0 ? Lang.T("This PDF has no boxes to fill in.") : null;
 
+        /// <summary>Saves the filled-in form as a new file.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string file = Files[0];
@@ -138,30 +152,52 @@ namespace Kuduck.Views
     /// </summary>
     public class SignPage : ToolPage
     {
+        /// <summary>Draw, type or a picture.</summary>
         private readonly ChipGroup _how;
+        /// <summary>Where the signature is drawn.</summary>
         private readonly InkCanvas _ink;
+        /// <summary>The frame around it.</summary>
         private readonly Border _inkFrame;
+        /// <summary>The name typed.</summary>
         private readonly TextBox _typed;
+        /// <summary>The name in a handwriting-like font.</summary>
         private readonly TextBlock _typedLook;
+        /// <summary>What shows for "Type".</summary>
         private readonly StackPanel _typedPanel;
+        /// <summary>What shows for "Picture".</summary>
         private readonly StackPanel _picturePanel;
+        /// <summary>The picture's file name.</summary>
         private readonly TextBlock _pictureName;
+        /// <summary>Remember the signature on this PC.</summary>
         private readonly CheckBox _remember;
+        /// <summary>The PDF's password, when it has one.</summary>
         private readonly PasswordBox _password;
+        /// <summary>Which page the signature goes on.</summary>
         private readonly TextBox _pageNumber;
+        /// <summary>How big the signature is.</summary>
         private readonly Slider _size;
+        /// <summary>The page with the signature on it.</summary>
         private readonly Grid _preview;
+        /// <summary>The page.</summary>
         private readonly Image _pageImage;
+        /// <summary>The signature where it'll go.</summary>
         private readonly Image _mark;
+        /// <summary>A note under the page.</summary>
         private readonly TextBlock _pageNote;
+        /// <summary>The picture of a signature chosen.</summary>
         private byte[] _picture;
+        /// <summary>The PDF, opened with Windows' reader to show its pages.</summary>
         private Windows.Data.Pdf.PdfDocument _doc;
+        /// <summary>Which PDF that is.</summary>
         private string _docPath;
+        /// <summary>Where the signature goes, as shares of the page (its middle).</summary>
         private double _left = 0.6, _top = 0.85;
         private double _aspect = 3; // the signature's width / height
 
+        /// <summary>The signature kept from last time.</summary>
         public static string SavedSignature => System.IO.Path.Combine(AppPaths.DataDir, "signature.png");
 
+        /// <summary>Builds the page.</summary>
         public SignPage()
             : base("sign", "Sign a PDF", true, "a PDF", FileHelpers.PdfFilter, FileHelpers.IsPdf, false, false, "Sign")
         {
@@ -243,6 +279,7 @@ namespace Kuduck.Views
             ShowHow();
         }
 
+        /// <summary>Shows the part for drawing, typing or a picture.</summary>
         private void ShowHow()
         {
             string how = _how.Value;
@@ -253,6 +290,7 @@ namespace Kuduck.Views
             ShowMark();
         }
 
+        /// <summary>Asks for a picture of a signature.</summary>
         private void ChoosePicture()
         {
             Microsoft.Win32.OpenFileDialog dialog = new Microsoft.Win32.OpenFileDialog { Filter = Lang.T("Pictures") + "|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.tif;*.tiff;*.webp" };
@@ -305,6 +343,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Draws something into a PNG picture of a size.</summary>
         private static byte[] Render(double width, double height, Action<DrawingContext> draw)
         {
             DrawingVisual visual = new DrawingVisual();
@@ -320,6 +359,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>The page's width / height.</summary>
         private double PageAspect() =>
             _pageImage.Source is BitmapSource b && b.PixelHeight > 0 ? (double)b.PixelWidth / b.PixelHeight : 0.707;
 
@@ -348,8 +388,10 @@ namespace Kuduck.Views
             _mark.Margin = new Thickness(_left * _pageImage.ActualWidth, _top * _pageImage.ActualHeight, 0, 0);
         }
 
+        /// <summary>Another PDF chosen: its page is shown.</summary>
         protected override async void OnFilesChanged() => await ShowPageAsync();
 
+        /// <summary>Shows the chosen page with the signature on it.</summary>
         private async Task ShowPageAsync()
         {
             if (_pageImage == null || _pageNote == null) return; // called by the base page before this one is set up
@@ -392,6 +434,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Why it can't be signed yet, or null.</summary>
         protected override string Validate()
         {
             if (Signature() == null)
@@ -400,6 +443,7 @@ namespace Kuduck.Views
             return null;
         }
 
+        /// <summary>Puts the signature on the page and saves a new file.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             byte[] png = Signature();
@@ -431,6 +475,7 @@ namespace Kuduck.Views
 
     internal static class ElementExtensions
     {
+        /// <summary>Does something with an element and returns it (for building in one go).</summary>
         public static T Also<T>(this T element, Action<T> action)
         {
             action(element);

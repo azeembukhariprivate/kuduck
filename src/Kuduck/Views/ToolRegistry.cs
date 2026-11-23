@@ -1,3 +1,4 @@
+// The list of tools: their keys, names, icons and pages, for the home page and the duck.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,15 +8,21 @@ namespace Kuduck.Views
 {
     public class ToolInfo
     {
+        /// <summary>A short key kept in settings.</summary>
         public string Key { get; set; }
+        /// <summary>Its name.</summary>
         public string Label { get; set; }
+        /// <summary>Its icon's key.</summary>
         public string Icon { get; set; }
+        /// <summary>True for PDF tools (orange), false for image tools (blue).</summary>
         public bool Pdf { get; set; }
+        /// <summary>Makes its page.</summary>
         public Func<IToolView> Create { get; set; }
     }
 
     public static class ToolRegistry
     {
+        /// <summary>The image tools.</summary>
         public static readonly List<ToolInfo> Image = new List<ToolInfo>
         {
             new ToolInfo { Key = "resize", Label = "Resize", Icon = "IcoResize", Create = () => new ImageToolPage("resize") },
@@ -26,6 +33,7 @@ namespace Kuduck.Views
             new ToolInfo { Key = "img2pdf", Label = "Images → PDF", Icon = "IcoImages", Create = () => new ImagesToPdfPage() },
         };
 
+        /// <summary>The PDF tools.</summary>
         public static readonly List<ToolInfo> Pdf = new List<ToolInfo>
         {
             new ToolInfo { Key = "merge", Label = "Merge", Icon = "IcoMerge", Pdf = true, Create = () => new MergePage() },
@@ -41,6 +49,7 @@ namespace Kuduck.Views
             new ToolInfo { Key = "sign", Label = "Sign", Icon = "IcoSign", Pdf = true, Create = () => new SignPage() },
         };
 
+        /// <summary>A tool by its key.</summary>
         public static ToolInfo Find(string key) =>
             Image.Concat(Pdf).FirstOrDefault(t => t.Key == key);
 

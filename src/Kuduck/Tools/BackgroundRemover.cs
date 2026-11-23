@@ -1,3 +1,5 @@
+// Removing a photo's background on the PC, with the silueta model (run by ONNX Runtime): finds the person or thing in
+// front and makes the rest see-through.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,10 +14,14 @@ namespace Kuduck.Tools
     /// <summary>Removes image backgrounds with a small U²-Net model that runs locally (offline).</summary>
     public static class BackgroundRemover
     {
+        /// <summary>The model looks at a 320 by 320 copy of the photo.</summary>
         private const int Size = 320;
+        /// <summary>Makes sure the model is loaded only once.</summary>
         private static readonly object Gate = new object();
+        /// <summary>The model, loaded the first time it's needed.</summary>
         private static InferenceSession _session;
 
+        /// <summary>True when the model file is there.</summary>
         public static bool ModelAvailable => File.Exists(AppPaths.ModelPath);
 
         private static InferenceSession Session

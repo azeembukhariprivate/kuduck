@@ -1,3 +1,5 @@
+// The duck on the desktop (when it's switched on): drop files on it, click it for the tools, and its bubble offers to
+// do the last thing again.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,12 +16,18 @@ namespace Kuduck.Views
     /// <summary>The little duck that sits on the desktop. Click = open KUDUCK, drag = move, drop files = open the right tool.</summary>
     public partial class DuckWindow : Window
     {
+        /// <summary>The tools window the duck opens.</summary>
         private readonly WidgetWindow _widget;
+        /// <summary>Hides the bubble a moment after the mouse leaves.</summary>
         private readonly DispatcherTimer _hideBubble = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1.5) };
+        /// <summary>Where the mouse was pressed (to tell a click from a drag).</summary>
         private Point _pressPoint;
+        /// <summary>True while the mouse is down on the duck.</summary>
         private bool _pressed;
+        /// <summary>True once the duck was moved during this press.</summary>
         private bool _dragged;
 
+        /// <summary>The duck, at its size and place.</summary>
         public DuckWindow(WidgetWindow widget)
         {
             InitializeComponent();
@@ -63,6 +71,9 @@ namespace Kuduck.Views
             if (IsLoaded && !double.IsNaN(Top)) Top -= Height - oldHeight;
         }
 
+        /// <summary>
+        /// Puts the duck where it was, or at the bottom right; and back on a screen if it's off them.
+        /// </summary>
         private void PlaceOnScreen()
         {
             Rect work = SystemParameters.WorkArea;
@@ -95,7 +106,9 @@ namespace Kuduck.Views
 
         // ------------------------------------------------------------------ bubble
 
+        /// <summary>True while the bubble offers a newer version.</summary>
         private bool _updateMode;
+        /// <summary>True when the newer version was put off till later.</summary>
         private bool _updateLater;
 
         /// <summary>Called when a new version is found: the duck offers the update.</summary>
@@ -105,6 +118,7 @@ namespace Kuduck.Views
             ShowBubbleFor(TimeSpan.FromSeconds(15));
         }
 
+        /// <summary>The bubble's words: a newer version, or the last thing done.</summary>
         private void UpdateBubbleText()
         {
             UpdateInfo update = UpdateService.Available;
@@ -135,6 +149,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Shows the bubble.</summary>
         private void ShowBubble()
         {
             if (_widget.IsVisible) return;
@@ -143,6 +158,7 @@ namespace Kuduck.Views
             _hideBubble.Stop();
         }
 
+        /// <summary>Shows the bubble for a while.</summary>
         private void ShowBubbleFor(TimeSpan time)
         {
             ShowBubble();
@@ -150,14 +166,17 @@ namespace Kuduck.Views
             _hideBubble.Start();
         }
 
+        /// <summary>The mouse over the duck: shows the bubble.</summary>
         private void Duck_MouseEnter(object sender, MouseEventArgs e)
         {
             bool updatePending = UpdateService.Available != null && !_updateLater;
             if (updatePending || !SettingsStore.Current.SuggestionDismissed || SettingsStore.Current.LastAction == null) ShowBubble();
         }
 
+        /// <summary>The mouse over the bubble: keeps it showing.</summary>
         private void Bubble_MouseEnter(object sender, MouseEventArgs e) => _hideBubble.Stop();
 
+        /// <summary>The mouse gone: hides the bubble soon.</summary>
         private void Root_MouseLeave(object sender, MouseEventArgs e)
         {
             if (Bubble.Visibility == Visibility.Visible)
@@ -167,6 +186,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Closes the bubble (the newer version: later).</summary>
         private void Dismiss_Click(object sender, RoutedEventArgs e)
         {
             if (_updateMode)
@@ -181,6 +201,7 @@ namespace Kuduck.Views
             Bubble.Visibility = Visibility.Collapsed;
         }
 
+        /// <summary>Does the last thing again (or installs the newer version).</summary>
         private async void Repeat_Click(object sender, RoutedEventArgs e)
         {
             if (_updateMode)
@@ -198,6 +219,7 @@ namespace Kuduck.Views
             _widget.ShowNear(DuckBounds);
         }
 
+        /// <summary>Opens the tools window.</summary>
         private void AllTools_Click(object sender, RoutedEventArgs e)
         {
             Bubble.Visibility = Visibility.Collapsed;
@@ -213,6 +235,7 @@ namespace Kuduck.Views
 
         // ------------------------------------------------------------------ click vs drag
 
+        /// <summary>Pressing the duck: may become a click or a drag.</summary>
         private void Duck_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             _pressed = true;
@@ -221,6 +244,7 @@ namespace Kuduck.Views
             DuckArea.CaptureMouse();
         }
 
+        /// <summary>Moving with the button down: drags the duck, and keeps where it is.</summary>
         private void Duck_MouseMove(object sender, MouseEventArgs e)
         {
             if (!_pressed || e.LeftButton != MouseButtonState.Pressed) return;
@@ -236,6 +260,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Let go: a click (not a drag) opens or hides the tools.</summary>
         private void Duck_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             DuckArea.ReleaseMouseCapture();
@@ -243,12 +268,14 @@ namespace Kuduck.Views
             _pressed = false;
         }
 
+        /// <summary>Opens the tools window, or hides it when it's open.</summary>
         private void ToggleWidget()
         {
             if (_widget.IsVisible) { _widget.Hide(); return; }
             OpenWidget();
         }
 
+        /// <summary>Opens the tools window beside the duck.</summary>
         public void OpenWidget()
         {
             Bubble.Visibility = Visibility.Collapsed;
@@ -257,6 +284,7 @@ namespace Kuduck.Views
 
         // ------------------------------------------------------------------ drop files on the duck
 
+        /// <summary>Files dropped on the duck open the tools that take them.</summary>
         private void OnDrop(object sender, DragEventArgs e)
         {
             if (!(e.Data.GetData(DataFormats.FileDrop) is string[] paths)) return;
@@ -268,6 +296,7 @@ namespace Kuduck.Views
             _widget.ShowNear(DuckBounds);
         }
 
+        /// <summary>A little bounce, when files are dropped.</summary>
         private void Bounce()
         {
             DoubleAnimation up = new DoubleAnimation(1, 1.12, TimeSpan.FromMilliseconds(140)) { AutoReverse = true };
@@ -277,6 +306,7 @@ namespace Kuduck.Views
 
         // ------------------------------------------------------------------ right-click menu
 
+        /// <summary>The duck's right-click menu.</summary>
         private ContextMenu BuildMenu()
         {
             ContextMenu menu = new ContextMenu();
@@ -288,6 +318,7 @@ namespace Kuduck.Views
             return menu;
         }
 
+        /// <summary>A menu item that does `action`.</summary>
         private static MenuItem Item(string header, Action action)
         {
             MenuItem item = new MenuItem { Header = header };
@@ -295,6 +326,7 @@ namespace Kuduck.Views
             return item;
         }
 
+        /// <summary>Closing the duck only hides it, unless KUDUCK is quitting.</summary>
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
             if (!App.IsQuitting)

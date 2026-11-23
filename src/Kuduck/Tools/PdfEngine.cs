@@ -1,3 +1,5 @@
+// PDF work with PDFsharp: merging, splitting, rearranging and turning pages, locking with AES-256 and unlocking.
+// Results are new files; originals are never changed.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -21,6 +23,7 @@ namespace Kuduck.Tools
 
     public static class PdfEngine
     {
+        /// <summary>Opens a PDF to copy its pages from (with its password when it has one).</summary>
         public static PdfDocument OpenForImport(string path, string password = null)
         {
             try
@@ -38,11 +41,13 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>How many pages a PDF has.</summary>
         public static int PageCount(string path, string password = null)
         {
             using (PdfDocument doc = OpenForImport(path, password)) return doc.PageCount;
         }
 
+        /// <summary>The last touches before saving (the producer's name).</summary>
         private static void Finish(PdfDocument doc)
         {
             doc.Info.Creator = "KUDUCK";
@@ -52,6 +57,7 @@ namespace Kuduck.Tools
 
         // ------------------------------------------------------------------ merge
 
+        /// <summary>Joins PDFs into one, in the order given. Returns the new file's path.</summary>
         public static string Merge(IReadOnlyList<string> files, string outputName, IProgress<string> progress)
         {
             string dir = FileHelpers.OutputDirFor(files[0]);
@@ -102,6 +108,7 @@ namespace Kuduck.Tools
             return groups.Count == 0 ? null : groups;
         }
 
+        /// <summary>Splits a PDF into new files, one per group of pages. Returns their paths.</summary>
         public static List<string> Split(string file, List<List<int>> groups, IProgress<string> progress)
         {
             List<string> outputs = new List<string>();
@@ -127,6 +134,9 @@ namespace Kuduck.Tools
 
         // ------------------------------------------------------------------ pages (reorder / rotate / delete)
 
+        /// <summary>
+        /// Saves the pages in a new order, turned and left out as chosen. Returns the new file's path.
+        /// </summary>
         public static string Rearrange(string file, string password, IReadOnlyList<PageEdit> pages)
         {
             string output = FileHelpers.OutputPath(file, "_edited", ".pdf");
@@ -147,6 +157,7 @@ namespace Kuduck.Tools
 
         // ------------------------------------------------------------------ lock / unlock
 
+        /// <summary>Locks a PDF with a password (AES-256). Returns the new file's path.</summary>
         public static string Lock(string file, string password)
         {
             string output = FileHelpers.OutputPath(file, "_locked", ".pdf");
@@ -164,6 +175,7 @@ namespace Kuduck.Tools
             return output;
         }
 
+        /// <summary>Unlocks a PDF (its password is needed). Returns the new file's path.</summary>
         public static string Unlock(string file, string password)
         {
             string output = FileHelpers.OutputPath(file, "_unlocked", ".pdf");

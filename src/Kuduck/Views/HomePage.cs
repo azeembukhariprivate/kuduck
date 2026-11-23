@@ -1,3 +1,5 @@
+// The tools window's first page: the image and PDF tools, dropping files to be sent to the right tool, a newer version,
+// and recent files.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,11 +17,16 @@ namespace Kuduck.Views
 {
     public class HomePage : UserControl
     {
+        /// <summary>Opens a tool with files.</summary>
         private readonly Action<string, IReadOnlyList<string>> _open;
+        /// <summary>The recent files.</summary>
         private readonly StackPanel _recent = new StackPanel();
+        /// <summary>A note about a newer version.</summary>
         private readonly Border _updateBanner;
+        /// <summary>What dropping files does.</summary>
         private readonly TextBlock _dropHint;
 
+        /// <summary>Builds the page.</summary>
         public HomePage(Action<string, IReadOnlyList<string>> openTool)
         {
             _open = openTool;
@@ -63,6 +70,7 @@ namespace Kuduck.Views
             History.Changed += (s, e) => Dispatcher.BeginInvoke(new Action(RefreshRecent));
         }
 
+        /// <summary>A tile for each tool.</summary>
         private UIElement Tiles(List<ToolInfo> tools, string accent)
         {
             UniformGrid grid = new UniformGrid { Columns = 3, Margin = new Thickness(0, 0, -6, 0) };
@@ -91,6 +99,7 @@ namespace Kuduck.Views
             return grid;
         }
 
+        /// <summary>Asks for files and sends them to a tool that takes them.</summary>
         private void BrowseAndRoute()
         {
             Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog
@@ -103,6 +112,7 @@ namespace Kuduck.Views
             if (ok == true) Route(dlg.FileNames);
         }
 
+        /// <summary>Sends files to a tool: pictures to image tools, PDFs to PDF tools.</summary>
         private void Route(IEnumerable<string> paths)
         {
             List<string> files = FileHelpers.ExpandDropped(paths).ToList();
@@ -115,6 +125,7 @@ namespace Kuduck.Views
             _open(tool, files);
         }
 
+        /// <summary>Shows the note about a newer version, with Install.</summary>
         public void ShowUpdate(UpdateInfo info)
         {
             if (info == null) return;
@@ -168,6 +179,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Shows the recent files.</summary>
         private void RefreshRecent()
         {
             _recent.Children.Clear();

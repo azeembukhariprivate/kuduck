@@ -1,3 +1,5 @@
+// Small things about files: which kinds a tool takes, where a result goes (never over the original), sizes in words,
+// folders dropped.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -7,24 +9,31 @@ namespace Kuduck.Services
 {
     public static class FileHelpers
     {
+        /// <summary>The picture endings KUDUCK works with.</summary>
         public static readonly string[] ImageExtensions =
             { ".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif", ".tif", ".tiff", ".ico", ".heic", ".heif", ".avif" };
 
+        /// <summary>True for a picture.</summary>
         public static bool IsImage(string path) =>
             ImageExtensions.Contains(Path.GetExtension(path).ToLowerInvariant());
 
+        /// <summary>True for a PDF.</summary>
         public static bool IsPdf(string path) =>
             Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase);
 
+        /// <summary>True for a Word (or similar) document.</summary>
         public static bool IsWord(string path)
         {
             string ext = Path.GetExtension(path).ToLowerInvariant();
             return ext == ".doc" || ext == ".docx" || ext == ".rtf" || ext == ".odt";
         }
 
+        /// <summary>Pictures, for the file dialog.</summary>
         public const string ImageFilter =
             "Images|*.jpg;*.jpeg;*.png;*.webp;*.bmp;*.gif;*.tif;*.tiff;*.ico;*.heic;*.heif;*.avif|All files|*.*";
+        /// <summary>PDFs, for the file dialog.</summary>
         public const string PdfFilter = "PDF files|*.pdf";
+        /// <summary>Word documents, for the file dialog.</summary>
         public const string WordFilter = "Word documents|*.doc;*.docx;*.rtf;*.odt";
 
         /// <summary>Folder where results go: next to the original, or the folder chosen in Settings.</summary>
@@ -51,9 +60,16 @@ namespace Kuduck.Services
             return path;
         }
 
+        /// <summary>
+        /// Where a result goes: beside the original (or in the folder chosen), with a word added to the name, never
+        /// over another file.
+        /// </summary>
         public static string OutputPath(string source, string suffix, string extension) =>
             UniquePath(OutputDirFor(source), Path.GetFileNameWithoutExtension(source) + suffix, extension);
 
+        /// <summary>
+        /// True when a failure was Windows refusing to write (so the message can say to choose another folder).
+        /// </summary>
         public static bool IsPermissionProblem(Exception ex)
         {
             for (Exception e = ex; e != null; e = e.InnerException)
@@ -74,6 +90,7 @@ namespace Kuduck.Services
             return inner.Message;
         }
 
+        /// <summary>A size in words ("3.4 MB").</summary>
         public static string SizeText(long bytes)
         {
             if (bytes < 1024) return bytes + " B";
@@ -81,6 +98,7 @@ namespace Kuduck.Services
             return (bytes / 1024.0 / 1024.0).ToString("0.0") + " MB";
         }
 
+        /// <summary>The files dropped, with folders replaced by the files in them.</summary>
         public static IEnumerable<string> ExpandDropped(IEnumerable<string> paths)
         {
             foreach (string p in paths)

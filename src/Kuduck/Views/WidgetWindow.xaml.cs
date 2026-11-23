@@ -1,3 +1,4 @@
+// The tools window: the home page, each tool's page, Settings and About, with Back, the look, pin on top and hide.
 using System;
 using System.Collections.Generic;
 using System.Windows;
@@ -10,11 +11,15 @@ namespace Kuduck.Views
 {
     public partial class WidgetWindow : Window
     {
+        /// <summary>The home page.</summary>
         private readonly HomePage _home;
+        /// <summary>True once the window has been put in its place.</summary>
         private bool _positioned;
 
+        /// <summary>Raised when Quit is chosen.</summary>
         public event EventHandler QuitRequested;
 
+        /// <summary>Builds the window with the home page.</summary>
         public WidgetWindow()
         {
             InitializeComponent();
@@ -37,8 +42,10 @@ namespace Kuduck.Views
             };
         }
 
+        /// <summary>The home page.</summary>
         public HomePage Home => _home;
 
+        /// <summary>Shows a page with its title (Back shows except on the home page).</summary>
         private void SetPage(UIElement page, string title, bool isHome)
         {
             Host.Content = page;
@@ -48,8 +55,10 @@ namespace Kuduck.Views
             LogoHost.Visibility = isHome ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Shows the home page.</summary>
         public void ShowHome() => SetPage(_home, "KUDUCK", true);
 
+        /// <summary>Opens a tool with files, and its choices of last time when given.</summary>
         public void OpenTool(string key, IReadOnlyList<string> files, Dictionary<string, string> preset)
         {
             ToolInfo info = ToolRegistry.Find(key);
@@ -60,6 +69,7 @@ namespace Kuduck.Views
             SetPage((UIElement)view, view.Title, false);
         }
 
+        /// <summary>Shows Settings.</summary>
         public void ShowSettings()
         {
             SettingsPage page = new SettingsPage(
@@ -70,12 +80,14 @@ namespace Kuduck.Views
             SetPage(page, page.Title, false);
         }
 
+        /// <summary>Shows About.</summary>
         public void ShowAbout()
         {
             AboutPage page = new AboutPage();
             SetPage(page, page.Title, false);
         }
 
+        /// <summary>Keeps the window on top or not, as set.</summary>
         private void UpdatePin()
         {
             bool pinned = SettingsStore.Current.PinOnTop;
@@ -113,13 +125,16 @@ namespace Kuduck.Views
             Activate();
         }
 
+        /// <summary>Dragging the top moves the window.</summary>
         private void Header_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             if (e.ButtonState == MouseButtonState.Pressed) DragMove();
         }
 
+        /// <summary>Back to the home page.</summary>
         private void Back_Click(object sender, RoutedEventArgs e) => ShowHome();
 
+        /// <summary>Switches between light and dark.</summary>
         private void Theme_Click(object sender, RoutedEventArgs e)
         {
             SettingsStore.Current.DarkMode = !SettingsStore.Current.DarkMode;
@@ -128,6 +143,7 @@ namespace Kuduck.Views
             UpdatePin();
         }
 
+        /// <summary>Pins the window on top, or not.</summary>
         private void Pin_Click(object sender, RoutedEventArgs e)
         {
             SettingsStore.Current.PinOnTop = !SettingsStore.Current.PinOnTop;
@@ -135,10 +151,13 @@ namespace Kuduck.Views
             UpdatePin();
         }
 
+        /// <summary>Opens Settings.</summary>
         private void Settings_Click(object sender, RoutedEventArgs e) => ShowSettings();
 
+        /// <summary>Hides the window (KUDUCK stays by the clock).</summary>
         private void Hide_Click(object sender, RoutedEventArgs e) => Hide();
 
+        /// <summary>Closing the window only hides it, unless KUDUCK is quitting.</summary>
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
             // Closing the widget (e.g. Alt+F4) just hides it; quitting is done from Settings or the tray.

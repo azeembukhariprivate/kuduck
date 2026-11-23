@@ -17,6 +17,7 @@ BODY = [("M", (8, 30)), ("L", (18, 37)), ("L", (28, 37)), ("Q", (32, 41), (40, 4
 BEAK_PTS = [(48, 26), (58, 29), (48, 32)]
 
 
+# A shape's path commands as points (curves turned into short straight steps).
 def flatten(cmds, steps=24):
     pts, cur = [], None
     for c in cmds:
@@ -35,6 +36,7 @@ def flatten(cmds, steps=24):
     return pts
 
 
+# Draws the icon at a size (on a rounded square, or the duck alone).
 def render(size, square=True):
     s = 8  # supersample
     big = size * s
@@ -53,6 +55,7 @@ def render(size, square=True):
     return img.resize((size, size), Image.LANCZOS)
 
 
+# Makes every size of the icon and saves the .ico file.
 def main():
     root = Path(__file__).resolve().parent.parent
     assets = root / "src" / "Kuduck" / "Assets"

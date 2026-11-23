@@ -1,3 +1,4 @@
+// The "Organise pages" page: a PDF's pages as pictures, to turn, move and delete, then save as a new file.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -19,26 +20,43 @@ namespace Kuduck.Views
     {
         private class PageItem
         {
+            /// <summary>Its number in the original PDF (from 0).</summary>
             public int Index;
+            /// <summary>How far it's turned, in degrees.</summary>
             public int Rotate;
+            /// <summary>True when it's chosen.</summary>
             public bool Selected;
+            /// <summary>A small picture of it.</summary>
             public BitmapImage Thumb;
         }
 
+        /// <summary>The PDF.</summary>
         private readonly FileListControl _file;
+        /// <summary>Its password, when it has one.</summary>
         private readonly PasswordBox _password;
+        /// <summary>The password box, shown when it's needed.</summary>
         private readonly StackPanel _passwordPanel;
+        /// <summary>The pages, three across.</summary>
         private readonly UniformGrid _grid = new UniformGrid { Columns = 3 };
+        /// <summary>Turn, move and delete buttons.</summary>
         private readonly StackPanel _toolbar;
+        /// <summary>Save as a new PDF.</summary>
         private readonly Button _save;
+        /// <summary>What's happening.</summary>
         private readonly TextBlock _status;
+        /// <summary>Show the new file.</summary>
         private readonly Button _show;
+        /// <summary>The pages, in their new order.</summary>
         private List<PageItem> _pages = new List<PageItem>();
+        /// <summary>The PDF's path.</summary>
         private string _path;
+        /// <summary>The last file saved.</summary>
         private string _lastOutput;
 
+        /// <summary>The page's title.</summary>
         public string Title => "Organise pages";
 
+        /// <summary>Builds the page.</summary>
         public PagesPage()
         {
             Grid root = new Grid();
@@ -98,6 +116,7 @@ namespace Kuduck.Views
             Content = root;
         }
 
+        /// <summary>A small button with an icon.</summary>
         private static Button ToolButton(string icon, string tip, RoutedEventHandler click)
         {
             Button b = new Button { Width = 40, Height = 36, Padding = new Thickness(0), Margin = new Thickness(0, 0, 6, 0), ToolTip = tip };
@@ -107,16 +126,20 @@ namespace Kuduck.Views
             return b;
         }
 
+        /// <summary>Takes the PDF given.</summary>
         public void AddFiles(IEnumerable<string> files) => _file.AddFiles(files);
 
+        /// <summary>Nothing to bring back from last time.</summary>
         public void ApplyPreset(Dictionary<string, string> settings) { }
 
+        /// <summary>Shows a line about what's happening.</summary>
         private void SetStatus(string text, string brush = "MutedBrush")
         {
             _status.Text = text;
             _status.SetResourceReference(TextBlock.ForegroundProperty, brush);
         }
 
+        /// <summary>Reads the PDF's pages as small pictures.</summary>
         private async Task LoadAsync()
         {
             _pages = new List<PageItem>();
@@ -162,6 +185,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>A PNG as a picture to show.</summary>
         private static BitmapImage ToBitmap(byte[] png)
         {
             BitmapImage img = new BitmapImage();
@@ -173,6 +197,7 @@ namespace Kuduck.Views
             return img;
         }
 
+        /// <summary>Shows the pages, in order, turned as chosen.</summary>
         private void RenderGrid()
         {
             _grid.Children.Clear();
@@ -205,8 +230,10 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>How a page's tile looks, made once.</summary>
         private static ControlTemplate _tileTemplate;
 
+        /// <summary>How a page's tile looks: its picture and number, and a frame when chosen.</summary>
         private static ControlTemplate TileTemplate()
         {
             if (_tileTemplate != null) return _tileTemplate;
@@ -226,12 +253,14 @@ namespace Kuduck.Views
             return t;
         }
 
+        /// <summary>Turns the chosen pages.</summary>
         private void RotateSelected(int degrees)
         {
             foreach (PageItem p in _pages.Where(p => p.Selected)) p.Rotate = (p.Rotate + degrees) % 360;
             RenderGrid();
         }
 
+        /// <summary>Moves the chosen pages earlier (-1) or later (1).</summary>
         private void MoveSelected(int delta)
         {
             if (delta < 0)
@@ -247,6 +276,7 @@ namespace Kuduck.Views
             RenderGrid();
         }
 
+        /// <summary>Swaps two pages.</summary>
         private void Swap(int a, int b)
         {
             PageItem t = _pages[a];
@@ -254,6 +284,7 @@ namespace Kuduck.Views
             _pages[b] = t;
         }
 
+        /// <summary>Takes the chosen pages out.</summary>
         private void DeleteSelected()
         {
             int selected = _pages.Count(p => p.Selected);
@@ -264,6 +295,7 @@ namespace Kuduck.Views
             SetStatus(Lang.T("{0} pages left. Nothing is changed until you save.", _pages.Count));
         }
 
+        /// <summary>Saves the pages as a new PDF.</summary>
         private async Task SaveAsync()
         {
             if (_path == null || _pages.Count == 0) return;

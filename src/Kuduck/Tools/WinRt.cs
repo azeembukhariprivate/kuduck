@@ -1,3 +1,5 @@
+// Windows' own features used from KUDUCK: text recognition (OCR) on pictures and PDF pages, and Windows' PDF reader for
+// showing pages.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,7 +20,9 @@ namespace Kuduck.Tools
     /// <summary>Face box in the original image's pixels.</summary>
     public struct FaceBox
     {
+        /// <summary>The face's box in the picture, in pixels.</summary>
         public double X, Y, Width, Height;
+        /// <summary>The middle of the face, across.</summary>
         public double CenterX => X + Width / 2;
     }
 
@@ -30,6 +34,7 @@ namespace Kuduck.Tools
     {
         // ------------------------------------------------------------------ helpers
 
+        /// <summary>Reads a picture into the form Windows' features take.</summary>
         private static async Task<SoftwareBitmap> DecodeAsync(IRandomAccessStream stream)
         {
             BitmapDecoder decoder = await BitmapDecoder.CreateAsync(stream);
@@ -88,6 +93,7 @@ namespace Kuduck.Tools
 
         // ------------------------------------------------------------------ PDF rendering
 
+        /// <summary>Opens a PDF with Windows' PDF reader (with its password when it has one).</summary>
         public static async Task<PdfDocument> OpenPdfAsync(string path, string password)
         {
             StorageFile file = await StorageFile.GetFileFromPathAsync(path);
@@ -112,6 +118,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>All of a stream's bytes.</summary>
         private static async Task<byte[]> ReadAllAsync(IRandomAccessStream stream)
         {
             uint size = (uint)stream.Size;
@@ -126,6 +133,9 @@ namespace Kuduck.Tools
 
         // ------------------------------------------------------------------ OCR
 
+        /// <summary>
+        /// Windows' text recognition in the person's display language (else the first one available).
+        /// </summary>
         private static OcrEngine CreateOcr()
         {
             OcrEngine engine = OcrEngine.TryCreateFromUserProfileLanguages();
@@ -136,6 +146,7 @@ namespace Kuduck.Tools
             return engine;
         }
 
+        /// <summary>The lines recognised, as text.</summary>
         private static string LinesOf(OcrResult result)
         {
             StringBuilder sb = new StringBuilder();
@@ -146,10 +157,13 @@ namespace Kuduck.Tools
         /// <summary>What was read from one page or picture: its text, and each word with where it is.</summary>
         public sealed class ReadPage
         {
+            /// <summary>The text of the page.</summary>
             public string Text;
+            /// <summary>Each word with its place on the page.</summary>
             public List<WordBox> Words = new List<WordBox>();
         }
 
+        /// <summary>A page's text and words from a recognition result.</summary>
         private static ReadPage Read(OcrResult result, double width, double height)
         {
             ReadPage page = new ReadPage { Text = LinesOf(result) };
@@ -166,8 +180,10 @@ namespace Kuduck.Tools
             return page;
         }
 
+        /// <summary>The text in a picture.</summary>
         public static async Task<string> RecognizeImageAsync(string path) => (await ReadImageAsync(path)).Text;
 
+        /// <summary>The text in a picture, with each word's place.</summary>
         public static async Task<ReadPage> ReadImageAsync(string path)
         {
             OcrEngine engine = CreateOcr();
@@ -179,6 +195,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>The text in a scanned PDF, page by page.</summary>
         public static async Task<string> RecognizePdfAsync(string path, string password, IProgress<string> progress)
         {
             List<ReadPage> pages = await ReadPdfAsync(path, password, progress);
@@ -191,6 +208,7 @@ namespace Kuduck.Tools
             return sb.ToString();
         }
 
+        /// <summary>The text in a scanned PDF, page by page, with each word's place.</summary>
         public static async Task<List<ReadPage>> ReadPdfAsync(string path, string password, IProgress<string> progress)
         {
             OcrEngine engine = CreateOcr();

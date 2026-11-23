@@ -1,3 +1,5 @@
+// The app's start: one running copy, the icon by the clock and its menu, the duck when it's switched on, updates, and
+// errors nobody expected.
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -10,20 +12,34 @@ namespace Kuduck
 {
     public partial class App : Application
     {
+        /// <summary>Held by the first copy of KUDUCK, so a second start just shows the first one.</summary>
         private const string MutexName = "KUDUCK_SingleInstance";
+        /// <summary>A second start sets this to ask the first copy to show its window.</summary>
         private const string ShowEventName = "KUDUCK_ShowWidget";
 
+        /// <summary>The running-copy marker (see MutexName).</summary>
         private Mutex _mutex;
+        /// <summary>The "show yourself" signal (see ShowEventName).</summary>
         private EventWaitHandle _showEvent;
+        /// <summary>The icon by the clock.</summary>
         private System.Windows.Forms.NotifyIcon _tray;
+        /// <summary>The menu item that switches the duck on or off.</summary>
         private System.Windows.Forms.ToolStripMenuItem _duckItem;
+        /// <summary>The tools window.</summary>
         private WidgetWindow _widget;
+        /// <summary>The duck on the desktop (null when it's off).</summary>
         private DuckWindow _duck;
 
+        /// <summary>True while KUDUCK is closing for good (windows then really close instead of hiding).</summary>
         public static bool IsQuitting { get; private set; }
 
+        /// <summary>The running app.</summary>
         public static new App Current => (App)Application.Current;
 
+        /// <summary>
+        /// Starts KUDUCK: one copy only, the settings, theme and language, the icon by the clock, the duck if it's on,
+        /// and the update checks.
+        /// </summary>
         protected override void OnStartup(StartupEventArgs e)
         {
             _mutex = new Mutex(true, MutexName, out bool firstInstance);
@@ -72,6 +88,7 @@ namespace Kuduck
             UpdateService.Start();
         }
 
+        /// <summary>A newer version was found: the icon's note says so.</summary>
         private void OnUpdateAvailable()
         {
             UpdateInfo info = UpdateService.Available;
@@ -92,6 +109,7 @@ namespace Kuduck
             }
         }
 
+        /// <summary>Makes the icon by the clock with its menu (open, the duck, settings, quit).</summary>
         private void CreateTray()
         {
             _tray = new System.Windows.Forms.NotifyIcon
@@ -121,6 +139,7 @@ namespace Kuduck
             _tray.BalloonTipClicked += (s, a) => { _widget.ShowHome(); ShowWidget(); };
         }
 
+        /// <summary>The first time: a note by the clock saying where KUDUCK lives.</summary>
         public void ShowTrayHint()
         {
             try
@@ -172,6 +191,7 @@ namespace Kuduck
             _widget.ShowNear(new Rect(work.Right - 8, work.Bottom - 8, 0, 0));
         }
 
+        /// <summary>Waits for a second start of KUDUCK, and shows the window when one happens.</summary>
         private void ListenForSecondInstance()
         {
             _showEvent = new EventWaitHandle(false, EventResetMode.AutoReset, ShowEventName);
@@ -189,6 +209,7 @@ namespace Kuduck
             t.Start();
         }
 
+        /// <summary>Closes KUDUCK for good.</summary>
         public void Quit()
         {
             IsQuitting = true;
@@ -203,12 +224,14 @@ namespace Kuduck
             Shutdown();
         }
 
+        /// <summary>On the way out: removes the icon by the clock and lets the running-copy marker go.</summary>
         protected override void OnExit(ExitEventArgs e)
         {
             try { _mutex?.ReleaseMutex(); } catch { }
             base.OnExit(e);
         }
 
+        /// <summary>An error nobody expected: told in plain words instead of the app just closing.</summary>
         private void OnUnhandled(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             e.Handled = true;

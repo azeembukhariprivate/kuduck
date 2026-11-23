@@ -1,3 +1,5 @@
+// Passport photos: each country's size, finding the face, cropping it to the rules, a plain background, and a print
+// sheet of copies.
 using System;
 using System.Collections.Generic;
 using ImageMagick;
@@ -7,12 +9,17 @@ namespace Kuduck.Tools
 {
     public class PassportSpec
     {
+        /// <summary>A short key for the size.</summary>
         public string Key { get; set; }
+        /// <summary>The country or document, as shown.</summary>
         public string Name { get; set; }
+        /// <summary>The photo's width in millimetres.</summary>
         public double WidthMm { get; set; }
+        /// <summary>The photo's height in millimetres.</summary>
         public double HeightMm { get; set; }
         /// <summary>Head (chin to top of hair) as a share of the photo height.</summary>
         public double HeadRatio { get; set; }
+        /// <summary>The size in words ("35 × 45 mm").</summary>
         public string SizeText { get; set; }
     }
 
@@ -22,11 +29,13 @@ namespace Kuduck.Tools
         public double Zoom { get; set; } = 1.0;
         /// <summary>Shift as a share of the photo size (-0.3 … 0.3).</summary>
         public double OffsetX { get; set; }
+        /// <summary>Shift up or down as a share of the photo size (-0.3 … 0.3).</summary>
         public double OffsetY { get; set; }
     }
 
     public static class PassportEngine
     {
+        /// <summary>Photos are made for printing at 300 dots an inch.</summary>
         public const int Dpi = 300;
 
         /// <summary>Common sizes. Always check the official site before submitting — rules change.</summary>
@@ -42,6 +51,7 @@ namespace Kuduck.Tools
             new PassportSpec { Key = "pk", Name = "Pakistan passport", WidthMm = 35, HeightMm = 45, HeadRatio = 0.72, SizeText = "35 × 45 mm" },
         };
 
+        /// <summary>Millimetres in pixels at the print resolution.</summary>
         public static int MmToPx(double mm, int dpi = Dpi) => (int)Math.Round(mm / 25.4 * dpi);
 
         /// <summary>
@@ -131,6 +141,7 @@ namespace Kuduck.Tools
             return canvas;
         }
 
+        /// <summary>Draws a thin line round a photo on the print sheet, for cutting.</summary>
         private static void DrawOutline(MagickImage canvas, int x, int y, int w, int h)
         {
             new Drawables()

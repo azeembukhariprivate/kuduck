@@ -1,3 +1,5 @@
+// The PDF tool pages: merge, split, compress, lock and unlock, PDF to Word and Excel, Word to PDF, and copying text
+// from scans.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -13,8 +15,10 @@ namespace Kuduck.Views
 {
     public class MergePage : ToolPage
     {
+        /// <summary>The new PDF's name.</summary>
         private readonly TextBox _name;
 
+        /// <summary>Builds the merge page.</summary>
         public MergePage()
             : base("merge", "Merge PDFs", true, "PDFs", FileHelpers.PdfFilter, FileHelpers.IsPdf, true, true, "Merge", 2)
         {
@@ -23,8 +27,10 @@ namespace Kuduck.Views
             Options.Children.Add(Ui.Hint("Files are joined top to bottom. Use the arrows to change the order."));
         }
 
+        /// <summary>The button's words, with how many PDFs.</summary>
         protected override string ButtonText(int n) => n >= 2 ? Lang.T("Merge {0} files", n) : "Add at least 2 PDFs";
 
+        /// <summary>Joins the PDFs into one.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             List<string> files = new List<string>(Files);
@@ -41,14 +47,22 @@ namespace Kuduck.Views
 
     public class SplitPage : ToolPage
     {
+        /// <summary>By page ranges, or every so many pages.</summary>
         private readonly ChipGroup _mode;
+        /// <summary>The ranges ("1-3, 5").</summary>
         private readonly TextBox _ranges;
+        /// <summary>How many pages each file gets.</summary>
         private readonly TextBox _every;
+        /// <summary>The ranges box.</summary>
         private readonly StackPanel _rangesPanel;
+        /// <summary>The "every" box.</summary>
         private readonly StackPanel _everyPanel;
+        /// <summary>How many pages the PDF has.</summary>
         private readonly TextBlock _info;
+        /// <summary>That number.</summary>
         private int _pageCount;
 
+        /// <summary>Builds the split page.</summary>
         public SplitPage()
             : base("split", "Split PDF", true, "a PDF", FileHelpers.PdfFilter, FileHelpers.IsPdf, false, false, "Split")
         {
@@ -69,6 +83,7 @@ namespace Kuduck.Views
             UpdateMode();
         }
 
+        /// <summary>Shows the box for the way chosen.</summary>
         private void UpdateMode()
         {
             if (_rangesPanel == null) return;
@@ -76,6 +91,7 @@ namespace Kuduck.Views
             _everyPanel.Visibility = _mode.Value == "every" ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Another PDF chosen: its pages are counted.</summary>
         protected override async void OnFilesChanged()
         {
             if (_info == null) return;
@@ -94,6 +110,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s)
         {
             _mode.Value = Get(s, "mode", "each");
@@ -102,6 +119,7 @@ namespace Kuduck.Views
             UpdateMode();
         }
 
+        /// <summary>Why it can't be split yet, or null.</summary>
         protected override string Validate()
         {
             if (_pageCount == 0) return "Couldn't read this PDF.";
@@ -110,6 +128,7 @@ namespace Kuduck.Views
             return null;
         }
 
+        /// <summary>Splits the PDF into new files.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string file = Files[0];
@@ -143,8 +162,10 @@ namespace Kuduck.Views
 
     public class PdfCompressPage : ToolPage
     {
+        /// <summary>How much smaller: a little, medium or a lot.</summary>
         private readonly ChipGroup _level;
 
+        /// <summary>Builds the compress page.</summary>
         public PdfCompressPage()
             : base("pdfcompress", "Compress PDF", true, "PDFs", FileHelpers.PdfFilter, FileHelpers.IsPdf, true, false, "Compress")
         {
@@ -158,8 +179,10 @@ namespace Kuduck.Views
             Options.Children.Add(Ui.Hint("Shrinks the photos inside the PDF. Text stays sharp. PDFs that are mostly text may not get much smaller."));
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s) => _level.Value = Get(s, "level", "medium");
 
+        /// <summary>Makes each PDF smaller, as new files.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string level = _level.Value ?? "medium";
@@ -191,11 +214,16 @@ namespace Kuduck.Views
 
     public class LockPage : ToolPage
     {
+        /// <summary>Lock or unlock.</summary>
         private readonly ChipGroup _mode;
+        /// <summary>The password.</summary>
         private readonly PasswordBox _password;
+        /// <summary>The password again (when locking).</summary>
         private readonly PasswordBox _confirm;
+        /// <summary>The box for it.</summary>
         private readonly StackPanel _confirmPanel;
 
+        /// <summary>Builds the lock page.</summary>
         public LockPage()
             : base("lock", "Lock / Unlock PDF", true, "PDFs", FileHelpers.PdfFilter, FileHelpers.IsPdf, true, false, "Lock")
         {
@@ -215,12 +243,14 @@ namespace Kuduck.Views
             };
         }
 
+        /// <summary>The button's words: lock or unlock.</summary>
         protected override string ButtonText(int n)
         {
             string verb = _mode?.Value == "unlock" ? "Unlock" : "Lock";
             return n > 1 ? Lang.T("{0} {1} files", Lang.T(verb), n) : verb;
         }
 
+        /// <summary>Why it can't be done yet (no password, or they differ), or null.</summary>
         protected override string Validate()
         {
             if (_password.Password.Length == 0) return "Enter a password.";
@@ -228,6 +258,7 @@ namespace Kuduck.Views
             return null;
         }
 
+        /// <summary>Locks or unlocks each PDF, as new files.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             bool unlock = _mode.Value == "unlock";
@@ -247,15 +278,19 @@ namespace Kuduck.Views
             return result;
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s) => _mode.Value = Get(s, "mode", "lock");
     }
 
     /// <summary>PDF → Word and PDF → Excel (via the bundled helper).</summary>
     public class PdfConvertPage : ToolPage
     {
+        /// <summary>True for PDF to Excel, false for PDF to Word.</summary>
         private readonly bool _excel;
+        /// <summary>The PDF's password, when it has one.</summary>
         private readonly PasswordBox _password;
 
+        /// <summary>Builds the PDF to Word (or Excel) page.</summary>
         public PdfConvertPage(bool excel)
             : base(excel ? "pdf2excel" : "pdf2word", excel ? "PDF → Excel" : "PDF → Word", true, "PDFs",
                    FileHelpers.PdfFilter, FileHelpers.IsPdf, true, false, "Convert")
@@ -268,6 +303,7 @@ namespace Kuduck.Views
                 : "Keeps text, headings, tables and pictures. Works with PDFs that contain real text — for scans use Scan → Text."));
         }
 
+        /// <summary>Turns each PDF into a Word document (or Excel workbook).</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string pw = _password.Password;
@@ -289,6 +325,7 @@ namespace Kuduck.Views
 
     public class WordToPdfPage : ToolPage
     {
+        /// <summary>Builds the Word to PDF page.</summary>
         public WordToPdfPage()
             : base("word2pdf", "Word → PDF", true, "Word files", FileHelpers.WordFilter, FileHelpers.IsWord, true, false, "Convert to PDF")
         {
@@ -299,6 +336,7 @@ namespace Kuduck.Views
                     : "Needs Microsoft Word or the free LibreOffice installed on this PC."));
         }
 
+        /// <summary>Turns each document into a PDF.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             List<string> files = new List<string>(Files);
@@ -316,11 +354,16 @@ namespace Kuduck.Views
 
     public class OcrPage : ToolPage
     {
+        /// <summary>The PDF's password, when it has one.</summary>
         private readonly PasswordBox _password;
+        /// <summary>Also make a searchable PDF.</summary>
         private readonly CheckBox _searchable;
+        /// <summary>The text read, to copy.</summary>
         private readonly TextBox _text;
+        /// <summary>The part with that text.</summary>
         private readonly StackPanel _textPanel;
 
+        /// <summary>Builds the copy-text-from-scans page.</summary>
         public OcrPage()
             : base("ocr", "Scan → Text", true, "scans (images or PDFs)",
                    "Scans|*.pdf;*.jpg;*.jpeg;*.png;*.bmp;*.tif;*.tiff;*.webp|All files|*.*",
@@ -357,6 +400,9 @@ namespace Kuduck.Views
             Options.Children.Add(_textPanel);
         }
 
+        /// <summary>
+        /// Reads the text of each picture or scanned PDF and saves it (and a searchable PDF when asked).
+        /// </summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string pw = _password.Password;

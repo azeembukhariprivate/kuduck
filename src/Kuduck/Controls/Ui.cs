@@ -1,3 +1,5 @@
+// Helpers that build KUDUCK's pages in code from the theme's styles: text, labels, buttons, number boxes, rows and
+// fields, and the duck's drawing.
 using System;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,8 +11,10 @@ namespace Kuduck.Controls
     /// <summary>Small factory helpers so pages can be built in code with the shared look.</summary>
     public static class Ui
     {
+        /// <summary>A style from the theme by its key.</summary>
         public static Style GetStyle(string key) => (Style)Application.Current.FindResource(key);
 
+        /// <summary>A shape from the theme by its key (icons, the duck's parts).</summary>
         public static Geometry Geo(string key) => (Geometry)Application.Current.FindResource(key);
 
         /// <summary>A 24x24 line icon scaled to <paramref name="size"/>, coloured by a theme brush key.</summary>
@@ -50,6 +54,7 @@ namespace Kuduck.Controls
             return new Viewbox { Width = size, Height = size, Child = c };
         }
 
+        /// <summary>One part of the duck's drawing, filled and outlined in the theme's colours.</summary>
         private static Path DuckPart(string geo, string fillKey, string strokeKey)
         {
             Path p = new Path { Data = Geo(geo), StrokeLineJoin = PenLineJoin.Round };
@@ -62,6 +67,7 @@ namespace Kuduck.Controls
             return p;
         }
 
+        /// <summary>A piece of text in the theme's colours.</summary>
         public static TextBlock Text(string text, double size = 13, FontWeight? weight = null, string brushKey = "TextBrush")
         {
             TextBlock tb = new TextBlock { Text = text, FontSize = size, TextWrapping = TextWrapping.Wrap };
@@ -70,8 +76,10 @@ namespace Kuduck.Controls
             return tb;
         }
 
+        /// <summary>A field's label.</summary>
         public static TextBlock Label(string text) => new TextBlock { Text = text, Style = GetStyle("FieldLabel") };
 
+        /// <summary>A section heading.</summary>
         public static TextBlock Section(string text, string brushKey = "MutedBrush")
         {
             TextBlock tb = new TextBlock { Text = text.ToUpperInvariant(), Style = GetStyle("SectionLabel") };
@@ -79,8 +87,10 @@ namespace Kuduck.Controls
             return tb;
         }
 
+        /// <summary>A hint in small grey text.</summary>
         public static TextBlock Hint(string text) => new TextBlock { Text = text, Style = GetStyle("Hint") };
 
+        /// <summary>A small button with only an icon (and a tooltip saying what it does).</summary>
         public static Button IconButton(string geometryKey, string tooltip, RoutedEventHandler click, string brushKey = "MutedBrush")
         {
             Button b = new Button { Style = GetStyle("IconButton"), Content = Icon(geometryKey, brushKey, 16), ToolTip = tooltip };
@@ -89,6 +99,7 @@ namespace Kuduck.Controls
             return b;
         }
 
+        /// <summary>A box for a whole number.</summary>
         public static TextBox NumberBox(int value, double width = double.NaN)
         {
             TextBox tb = new TextBox { Text = value.ToString(), Width = width };
@@ -100,12 +111,14 @@ namespace Kuduck.Controls
             return tb;
         }
 
+        /// <summary>The number in a box, kept between `min` and `max` (`fallback` when it isn't a number).</summary>
         public static int ReadInt(TextBox tb, int fallback, int min = 1, int max = 100000)
         {
             if (int.TryParse(tb.Text.Trim(), out int v)) return Math.Max(min, Math.Min(max, v));
             return fallback;
         }
 
+        /// <summary>Puts elements side by side, spread over the width.</summary>
         public static Grid Row(params UIElement[] children)
         {
             Grid g = new Grid();
@@ -120,6 +133,7 @@ namespace Kuduck.Controls
             return g;
         }
 
+        /// <summary>A label with a control under it.</summary>
         public static StackPanel Field(string label, UIElement control)
         {
             StackPanel sp = new StackPanel();

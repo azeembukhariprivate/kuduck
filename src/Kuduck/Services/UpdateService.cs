@@ -14,15 +14,20 @@ namespace Kuduck.Services
     /// </summary>
     public static class UpdateService
     {
+        /// <summary>Checks every hour whether a day has passed since the last check.</summary>
         private static DispatcherTimer _timer;
+        /// <summary>True while a check is running.</summary>
         private static bool _checking;
 
+        /// <summary>The newer version found, if any.</summary>
         public static UpdateInfo Available { get; private set; }
+        /// <summary>True while the new installer is being downloaded and started.</summary>
         public static bool Installing { get; private set; }
 
         /// <summary>Raised (on the UI thread) when a newer version is found.</summary>
         public static event EventHandler AvailableChanged;
 
+        /// <summary>Starts the checks: 20 seconds after start-up, then once a day.</summary>
         public static void Start()
         {
             // First check 20 seconds after start-up, then look every hour whether a day has passed.
@@ -111,6 +116,7 @@ namespace Kuduck.Services
             }
         }
 
+        /// <summary>Downloads the installer, reporting how far it's got.</summary>
         private static async Task DownloadAsync(UpdateInfo info, string file, IProgress<string> progress)
         {
             using (HttpClient http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) })
@@ -146,6 +152,7 @@ namespace Kuduck.Services
             }
         }
 
+        /// <summary>A file's SHA-256 checksum, as lowercase hex.</summary>
         private static string HashOf(string file)
         {
             using (FileStream fs = File.OpenRead(file))

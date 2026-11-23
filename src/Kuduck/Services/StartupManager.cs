@@ -6,7 +6,9 @@ namespace Kuduck.Services
     /// <summary>"Start with Windows" for the current user only (no admin needed).</summary>
     public static class StartupManager
     {
+        /// <summary>Where Windows keeps the programs that start when you sign in (for this user).</summary>
         private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        /// <summary>KUDUCK's entry there.</summary>
         private const string ValueName = "KUDUCK";
 
         public static bool IsEnabled
@@ -22,6 +24,7 @@ namespace Kuduck.Services
             }
         }
 
+        /// <summary>Starts KUDUCK when Windows starts, or stops it. False when Windows refused.</summary>
         public static bool SetEnabled(bool enabled)
         {
             try

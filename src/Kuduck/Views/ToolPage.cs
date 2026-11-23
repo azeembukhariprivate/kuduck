@@ -1,3 +1,5 @@
+// What every tool page has: its file list, its options, the Run button, the status line and Show results; and what a
+// tool's work gives back.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,10 +21,13 @@ namespace Kuduck.Views
 
     public class ToolResult
     {
+        /// <summary>The files made.</summary>
         public List<string> Outputs { get; set; } = new List<string>();
+        /// <summary>What happened, in words.</summary>
         public string Message { get; set; }
         /// <summary>Short text for the duck, e.g. "You resized 3 photos to 1080 px (JPG)."</summary>
         public string Summary { get; set; }
+        /// <summary>The choices used, kept for "Do it again".</summary>
         public Dictionary<string, string> Settings { get; set; } = new Dictionary<string, string>();
     }
 
@@ -32,18 +37,31 @@ namespace Kuduck.Views
     /// </summary>
     public abstract class ToolPage : UserControl, IToolView
     {
+        /// <summary>The tool's key, as kept in settings.</summary>
         protected readonly string ToolKey;
+        /// <summary>The files to work on.</summary>
         protected readonly FileListControl FileList;
+        /// <summary>Where the tool's own options go.</summary>
         protected readonly StackPanel Options = new StackPanel();
+        /// <summary>The button that does the work.</summary>
         protected readonly Button RunButton;
+        /// <summary>What's happening, or how it went.</summary>
         private readonly TextBlock _status;
+        /// <summary>Shows the results in File Explorer.</summary>
         private readonly Button _showButton;
+        /// <summary>How many files the tool needs at least.</summary>
         private readonly int _minFiles;
+        /// <summary>The button's word ("Resize", "Merge"...).</summary>
         private readonly string _verb;
+        /// <summary>The files made last time.</summary>
         private List<string> _lastOutputs = new List<string>();
 
+        /// <summary>The page's title.</summary>
         public string Title { get; }
 
+        /// <summary>
+        /// A tool page: its key, title, colours, what files it takes and how many, and its button's word.
+        /// </summary>
         protected ToolPage(string toolKey, string title, bool pdfTheme, string what, string filter,
                            Func<string, bool> accept, bool multiple, bool reorder, string verb, int minFiles = 1)
         {
@@ -91,15 +109,20 @@ namespace Kuduck.Views
             UpdateButton();
         }
 
+        /// <summary>The files chosen.</summary>
         protected IReadOnlyList<string> Files => FileList.Files;
 
+        /// <summary>Adds files (from the home page or the duck).</summary>
         public void AddFiles(IEnumerable<string> files) => FileList.AddFiles(files);
 
+        /// <summary>Sets the options as they were last time ("Do it again").</summary>
         public virtual void ApplyPreset(Dictionary<string, string> settings) { }
 
+        /// <summary>The button's words, with how many files.</summary>
         protected virtual string ButtonText(int fileCount) =>
             fileCount > 1 ? Lang.T("{0} ({1} files)", Lang.T(_verb), fileCount) : _verb;
 
+        /// <summary>The button, as the files are now.</summary>
         protected void UpdateButton()
         {
             RunButton.Content = ButtonText(Files.Count);
@@ -107,8 +130,10 @@ namespace Kuduck.Views
             OnFilesChanged();
         }
 
+        /// <summary>Called when the files change (a tool may read them).</summary>
         protected virtual void OnFilesChanged() { }
 
+        /// <summary>Shows a line about what's happening.</summary>
         protected void SetStatus(string text, string brushKey = "MutedBrush")
         {
             _status.Text = text;
@@ -118,8 +143,10 @@ namespace Kuduck.Views
         /// <summary>Checks the options before running. Return an error message, or null when fine.</summary>
         protected virtual string Validate() => null;
 
+        /// <summary>The tool's work, reporting progress. Returns the files made and what happened.</summary>
         protected abstract Task<ToolResult> RunAsync(IProgress<string> progress);
 
+        /// <summary>Run pressed: checks, does the work, says how it went and remembers it.</summary>
         private async Task RunClicked()
         {
             string problem = Validate();
@@ -154,6 +181,7 @@ namespace Kuduck.Views
         /// <summary>"1 image", "3 images", in the language in use (the language files have "{0} image" and "{0} images").</summary>
         protected static string Count(int n, string word) => Lang.T("{0} " + (n == 1 ? word : word + "s"), n);
 
+        /// <summary>A choice from those kept (`fallback` when it isn't there).</summary>
         protected static string Get(Dictionary<string, string> s, string key, string fallback) => History.Get(s, key, fallback);
     }
 }

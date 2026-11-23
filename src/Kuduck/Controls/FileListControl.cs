@@ -1,3 +1,5 @@
+// The list of files a tool works on: a place to drop or browse for them, each file's row (with moving up and down for
+// tools where order matters), and removing them.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -14,22 +16,36 @@ namespace Kuduck.Controls
     /// <summary>Drop zone + list of chosen files, with optional reordering.</summary>
     public class FileListControl : StackPanel
     {
+        /// <summary>The files, in order.</summary>
         private readonly List<string> _files = new List<string>();
+        /// <summary>Their rows.</summary>
         private readonly StackPanel _list = new StackPanel();
+        /// <summary>The place to drop files on, shown when there are none.</summary>
         private readonly Grid _dropZone;
+        /// <summary>Add more files (when several are allowed).</summary>
         private readonly Button _addMore;
+        /// <summary>The kinds of file for the file dialog.</summary>
         private readonly string _filter;
+        /// <summary>True when several files can be added.</summary>
         private readonly bool _multiple;
+        /// <summary>True when the files can be put in another order.</summary>
         private readonly bool _reorder;
+        /// <summary>Which files are taken.</summary>
         private readonly Func<string, bool> _accept;
+        /// <summary>The accent colour (orange for PDF tools, blue for images).</summary>
         private readonly string _accentKey;
+        /// <summary>The light tint of that colour.</summary>
         private readonly string _tintKey;
+        /// <summary>What the files are, in words ("images", "a PDF"...).</summary>
         private readonly string _what;
 
+        /// <summary>Raised when files are added, removed or moved.</summary>
         public event EventHandler Changed;
 
+        /// <summary>The files, in order.</summary>
         public IReadOnlyList<string> Files => _files;
 
+        /// <summary>A file list: what it takes, whether several and in order, and the PDF or image colours.</summary>
         public FileListControl(string what, string filter, Func<string, bool> accept, bool multiple, bool reorder, bool pdfTheme)
         {
             _what = what;
@@ -65,6 +81,7 @@ namespace Kuduck.Controls
             Refresh();
         }
 
+        /// <summary>The place to drop files on, with a Browse button.</summary>
         private Grid BuildDropZone()
         {
             Grid g = new Grid { Cursor = Cursors.Hand, MinHeight = 76, Background = Brushes.Transparent };
@@ -86,6 +103,7 @@ namespace Kuduck.Controls
             return g;
         }
 
+        /// <summary>Asks for files and adds them.</summary>
         public void Browse()
         {
             Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog { Filter = _filter, Multiselect = _multiple };
@@ -94,12 +112,14 @@ namespace Kuduck.Controls
             if (ok == true) AddFiles(dlg.FileNames);
         }
 
+        /// <summary>Files (or folders of them) dropped on the list are added.</summary>
         private void OnDrop(object sender, DragEventArgs e)
         {
             if (e.Data.GetData(DataFormats.FileDrop) is string[] paths) AddFiles(paths);
             e.Handled = true;
         }
 
+        /// <summary>Adds the files this tool takes, once each (only the first when just one is allowed).</summary>
         public void AddFiles(IEnumerable<string> paths)
         {
             List<string> ok = FileHelpers.ExpandDropped(paths).Where(p => _accept == null || _accept(p)).ToList();
@@ -118,6 +138,7 @@ namespace Kuduck.Controls
             Changed?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>Empties the list.</summary>
         public void Clear()
         {
             _files.Clear();
@@ -125,6 +146,7 @@ namespace Kuduck.Controls
             Changed?.Invoke(this, EventArgs.Empty);
         }
 
+        /// <summary>Shows the rows again.</summary>
         private void Refresh()
         {
             _dropZone.Visibility = _files.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -133,6 +155,7 @@ namespace Kuduck.Controls
             for (int i = 0; i < _files.Count; i++) _list.Children.Add(BuildRow(i));
         }
 
+        /// <summary>A file's row: its name and size, up and down buttons when order matters, and remove.</summary>
         private UIElement BuildRow(int index)
         {
             string path = _files[index];
@@ -185,6 +208,7 @@ namespace Kuduck.Controls
             return card;
         }
 
+        /// <summary>Moves a file up (-1) or down (1).</summary>
         private void Move(int index, int delta)
         {
             int target = index + delta;

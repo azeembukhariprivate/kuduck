@@ -6,6 +6,7 @@ namespace Kuduck.Services
     /// <summary>Light and dark colour sets. Every view uses these brushes as DynamicResource.</summary>
     public static class Theme
     {
+        /// <summary>Switches the colours to the dark or light look.</summary>
         public static void Apply(bool dark)
         {
             ResourceDictionary r = Application.Current.Resources;
@@ -31,6 +32,7 @@ namespace Kuduck.Services
             Set(r, "TrackBrush", dark ? "#3A3D45" : "#E1E4E9");
         }
 
+        /// <summary>Sets one colour of the look.</summary>
         private static void Set(ResourceDictionary r, string key, string hex)
         {
             SolidColorBrush brush = new SolidColorBrush((Color)ColorConverter.ConvertFromString(hex));

@@ -1,3 +1,5 @@
+// Turning documents into other kinds: PDF to Word and Excel with the document helper; Word to PDF with Word or
+// LibreOffice when one is installed.
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -11,6 +13,10 @@ namespace Kuduck.Tools
     /// <summary>Runs the bundled document helper for PDF → Word and PDF → Excel.</summary>
     public static class HelperRunner
     {
+        /// <summary>
+        /// Runs the document helper (pdf2word or pdf2excel) on a file. Returns the result's path; throws with the
+        /// helper's message when it fails.
+        /// </summary>
         public static async Task<string> ConvertAsync(string command, string input, string output, string password)
         {
             if (!File.Exists(AppPaths.HelperPath))
@@ -75,8 +81,10 @@ namespace Kuduck.Tools
     /// <summary>Word → PDF using Microsoft Word if installed, otherwise LibreOffice if installed.</summary>
     public static class WordConverter
     {
+        /// <summary>True when Microsoft Word is installed.</summary>
         public static bool WordInstalled => Type.GetTypeFromProgID("Word.Application") != null;
 
+        /// <summary>Where LibreOffice is installed, or null.</summary>
         public static string FindLibreOffice()
         {
             string[] roots =
@@ -94,8 +102,10 @@ namespace Kuduck.Tools
             return null;
         }
 
+        /// <summary>True when a Word document can be turned into a PDF here.</summary>
         public static bool Available => WordInstalled || FindLibreOffice() != null;
 
+        /// <summary>Turns a Word document into a PDF (with Word, else LibreOffice). Returns the PDF's path.</summary>
         public static Task<string> ConvertAsync(string input)
         {
             string output = FileHelpers.OutputPath(input, "", ".pdf");
@@ -106,6 +116,7 @@ namespace Kuduck.Tools
                 "Word → PDF needs Microsoft Word or the free LibreOffice installed on this PC.");
         }
 
+        /// <summary>Has Word save the document as a PDF.</summary>
         private static void ViaWord(string input, string output)
         {
             Type t = Type.GetTypeFromProgID("Word.Application");
@@ -125,6 +136,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>Has LibreOffice (without its window) save the document as a PDF.</summary>
         private static string ViaLibreOffice(string soffice, string input, string output)
         {
             string tempDir = Path.Combine(AppPaths.TempDir, Guid.NewGuid().ToString("N"));
@@ -159,6 +171,7 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>Does work on a thread of its own of the kind Word needs.</summary>
         private static Task<string> RunOnStaThread(Func<string> work)
         {
             TaskCompletionSource<string> tcs = new TaskCompletionSource<string>();

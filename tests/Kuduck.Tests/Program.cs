@@ -1,3 +1,5 @@
+// Tests of KUDUCK's tools with real pictures and PDFs made by the tests: merging, splitting, rearranging, locking,
+// forms, signing, searchable scans, never overwriting originals, file names, the duck and the languages.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -15,10 +17,14 @@ namespace Kuduck.Tests
 {
     public static class Program
     {
+        /// <summary>How many tests failed.</summary>
         private static int _failed;
+        /// <summary>How many tests passed.</summary>
         private static int _passed;
+        /// <summary>A temporary folder for the tests' files, removed at the end.</summary>
         private static string _root;
 
+        /// <summary>Runs every method named Test..., and ends with 0 when all passed.</summary>
         public static int Main()
         {
             _root = Path.Combine(Path.GetTempPath(), "kuduck-tests-" + Guid.NewGuid().ToString("N").Substring(0, 8));
@@ -49,6 +55,7 @@ namespace Kuduck.Tests
             return _failed == 0 ? 0 : 1;
         }
 
+        /// <summary>The duck is off unless switched on, and comes in four sizes.</summary>
         private static void TestDuckIsOffUnlessSwitchedOnAndComesInFourSizes()
         {
             AppSettings fresh = new AppSettings();
@@ -72,6 +79,7 @@ namespace Kuduck.Tests
 
         // ---------------------------------------------------------------- other languages
 
+        /// <summary>Every language file has every text, and only texts that are used.</summary>
         private static void TestEveryLanguageFileIsWholeAndUsed()
         {
             string dir = AppContext.BaseDirectory;
@@ -107,16 +115,19 @@ namespace Kuduck.Tests
             Equal("Settings", Lang.T("Settings"), "English unchanged");
         }
 
+        /// <summary>Fails the test with `what` when the condition is false.</summary>
         private static void Check(bool condition, string what)
         {
             if (!condition) throw new Exception("Check failed: " + what);
         }
 
+        /// <summary>Fails the test when the two values differ.</summary>
         private static void Equal<T>(T expected, T actual, string what)
         {
             if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"{what}: expected {expected}, got {actual}");
         }
 
+        /// <summary>A new folder for one test.</summary>
         private static string Folder(string name)
         {
             var dir = Path.Combine(_root, name + "-" + Guid.NewGuid().ToString("N").Substring(0, 6));
@@ -141,12 +152,14 @@ namespace Kuduck.Tests
             return path;
         }
 
+        /// <summary>The width of each page of a PDF.</summary>
         private static List<int> Widths(string path, string password = null)
         {
             using (var doc = string.IsNullOrEmpty(password) ? PdfReader.Open(path, PdfDocumentOpenMode.Import) : PdfReader.Open(path, password, PdfDocumentOpenMode.Import))
                 return doc.Pages.Cast<PdfPage>().Select(p => (int)Math.Round(p.Width.Point)).ToList();
         }
 
+        /// <summary>Makes a picture of a size.</summary>
         private static string MakeImage(string path, int width, int height)
         {
             using (var img = new MagickImage(MagickColors.OrangeRed, (uint)width, (uint)height)) img.Write(path);
@@ -155,12 +168,16 @@ namespace Kuduck.Tests
 
         // ================================================================== PDFs
 
+        /// <summary>Filling in a form.</summary>
         private static void TestFillingInAPdfForm() => FormTests.Forms(Folder("form"), Check);
 
+        /// <summary>Signing a PDF.</summary>
         private static void TestSigningAPdf() => FormTests.Signature(Folder("sign"), Check);
 
+        /// <summary>A searchable PDF from a scan.</summary>
         private static void TestSearchablePdfFromAScan() => FormTests.Searchable(Folder("searchable"), Check);
 
+        /// <summary>Page ranges such as "1-3, 5".</summary>
         private static void TestPageRanges()
         {
             var g = PdfEngine.ParseRanges("1, 3-5, 7-end", 10);
@@ -173,6 +190,7 @@ namespace Kuduck.Tests
                 Check(PdfEngine.ParseRanges(bad, 10) == null, "rejected: \"" + bad + "\"");
         }
 
+        /// <summary>Merging PDFs and splitting them again.</summary>
         private static void TestMergeAndSplit()
         {
             var dir = Folder("merge");
@@ -193,6 +211,7 @@ namespace Kuduck.Tests
             Check(Widths(a).SequenceEqual(new[] { 200, 300, 400 }), "the original is unchanged");
         }
 
+        /// <summary>Pages put in a new order, turned and left out.</summary>
         private static void TestRearrange()
         {
             var dir = Folder("pages");
@@ -208,6 +227,7 @@ namespace Kuduck.Tests
             }
         }
 
+        /// <summary>Locking uses AES-256, and the password opens it.</summary>
         private static void TestLockUsesAes256()
         {
             var dir = Folder("lock");
@@ -235,6 +255,7 @@ namespace Kuduck.Tests
 
         // ================================================================== images
 
+        /// <summary>Results never overwrite the original pictures.</summary>
         private static void TestImagesNeverOverwriteOriginals()
         {
             var dir = Folder("images");
@@ -260,6 +281,7 @@ namespace Kuduck.Tests
             Check(before.SequenceEqual(File.ReadAllBytes(photo)), "the original is untouched");
         }
 
+        /// <summary>The names results get.</summary>
         private static void TestFileNames()
         {
             Equal(".jpg", ImageEngine.ExtensionFor("keep", "IMG_1.HEIC"), "HEIC is saved as JPG");

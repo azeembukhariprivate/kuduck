@@ -1,3 +1,4 @@
+// Tests of filling in forms, signing and searchable scans, with real PDFs made by the tests.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -55,6 +56,7 @@ namespace Kuduck.Tests
             return path;
         }
 
+        /// <summary>A form's boxes are read and filled in, the original untouched.</summary>
         public static void Forms(string folder, Action<bool, string> check)
         {
             UseTestFont();
@@ -94,6 +96,7 @@ namespace Kuduck.Tests
             check(PdfForms.Read(notForm).Count == 0, "a PDF that isn't a form has nothing to fill in");
         }
 
+        /// <summary>A signature picture goes on the page asked for.</summary>
         public static void Signature(string folder, Action<bool, string> check)
         {
             var pdf = Path.Combine(folder, "contract.pdf");
@@ -116,6 +119,7 @@ namespace Kuduck.Tests
             catch (ArgumentOutOfRangeException) { }
         }
 
+        /// <summary>A scanned page gets invisible words that can be found and copied.</summary>
         public static void Searchable(string folder, Action<bool, string> check)
         {
             UseTestFont();
@@ -162,8 +166,11 @@ namespace Kuduck.Tests
 
         private sealed class OneFont : IFontResolver
         {
+            /// <summary>A font file to use on any system (Linux's Carlito, or Windows' Arial).</summary>
             private static readonly string File = new[] { "/usr/share/fonts/truetype/crosextra/Carlito-Regular.ttf", @"C:\Windows\Fonts\arial.ttf" }.FirstOrDefault(System.IO.File.Exists);
+            /// <summary>Every font asked for is that one font.</summary>
             public FontResolverInfo ResolveTypeface(string familyName, bool bold, bool italic) => new FontResolverInfo("one");
+            /// <summary>The font's bytes.</summary>
             public byte[] GetFont(string faceName) => System.IO.File.ReadAllBytes(File);
         }
     }

@@ -1,3 +1,5 @@
+// The passport photo page: a country's size, the face found and placed by the rules, a plain background, zoom and shift
+// by hand, and one photo or a print sheet.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -17,27 +19,45 @@ namespace Kuduck.Views
 {
     public class PassportPage : ToolPage
     {
+        /// <summary>The country or document.</summary>
         private readonly ChipGroup _country;
+        /// <summary>A size of one's own: width.</summary>
         private readonly TextBox _customW;
+        /// <summary>A size of one's own: height.</summary>
         private readonly TextBox _customH;
+        /// <summary>The boxes for a size of one's own.</summary>
         private readonly StackPanel _customPanel;
+        /// <summary>The background colour.</summary>
         private readonly ChipGroup _background;
+        /// <summary>One photo, or a sheet of copies.</summary>
         private readonly ChipGroup _output;
+        /// <summary>Closer or further.</summary>
         private readonly Slider _zoom;
+        /// <summary>Up or down.</summary>
         private readonly Slider _vertical;
+        /// <summary>Left or right.</summary>
         private readonly Slider _horizontal;
+        /// <summary>The photo as it'll be.</summary>
         private readonly Image _preview;
+        /// <summary>Its frame.</summary>
         private readonly Border _previewFrame;
+        /// <summary>Whether a face was found.</summary>
         private readonly TextBlock _faceStatus;
+        /// <summary>Makes the preview again a moment after the last change.</summary>
         private readonly DispatcherTimer _debounce;
 
         // Cached work for the current photo (loading, face finding and cut-out are slow).
         private string _loadedPath;
+        /// <summary>The photo.</summary>
         private MagickImage _source;
+        /// <summary>The photo with its background removed.</summary>
         private MagickImage _cutout;
+        /// <summary>Where the face is, when one was found.</summary>
         private FaceBox? _face;
+        /// <summary>Lets one preview be made at a time.</summary>
         private readonly SemaphoreSlim _lock = new SemaphoreSlim(1, 1);
 
+        /// <summary>Builds the page.</summary>
         public PassportPage()
             : base("passport", "Passport photo", false, "a photo", FileHelpers.ImageFilter, FileHelpers.IsImage,
                    false, false, "Save passport photo")
@@ -104,6 +124,7 @@ namespace Kuduck.Views
             UpdateCustom();
         }
 
+        /// <summary>A slider with a label.</summary>
         private Slider AddSlider(StackPanel host, string label, double min, double max, double value)
         {
             host.Children.Add(Ui.Text(label, 11.5, FontWeights.SemiBold, "MutedBrush"));
@@ -113,12 +134,14 @@ namespace Kuduck.Views
             return s;
         }
 
+        /// <summary>Shows the boxes for a size of one's own when it's chosen.</summary>
         private void UpdateCustom()
         {
             if (_customPanel == null) return;
             _customPanel.Visibility = _country.Value == "custom" ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        /// <summary>Makes the preview again soon.</summary>
         private void Schedule()
         {
             if (_debounce == null) return;
@@ -126,6 +149,7 @@ namespace Kuduck.Views
             _debounce.Start();
         }
 
+        /// <summary>The size chosen.</summary>
         private PassportSpec CurrentSpec()
         {
             string key = _country.Value;
@@ -139,9 +163,11 @@ namespace Kuduck.Views
             return PassportEngine.Specs[0];
         }
 
+        /// <summary>The zoom and shift chosen.</summary>
         private PassportAdjust CurrentAdjust() =>
             new PassportAdjust { Zoom = _zoom.Value, OffsetY = _vertical.Value, OffsetX = _horizontal.Value };
 
+        /// <summary>Another photo chosen: its face is found and its background removed.</summary>
         protected override void OnFilesChanged()
         {
             if (_preview == null) return;
@@ -191,9 +217,11 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>The background colour chosen.</summary>
         private MagickColor BackgroundColor() =>
             _background.Value == "blue" ? new MagickColor("#DCEBFF") : MagickColors.White;
 
+        /// <summary>Makes the preview.</summary>
         private async Task RefreshPreview()
         {
             if (Files.Count == 0) return;
@@ -234,6 +262,7 @@ namespace Kuduck.Views
             }
         }
 
+        /// <summary>A PNG as a picture to show.</summary>
         private static BitmapImage ToBitmap(byte[] png)
         {
             BitmapImage img = new BitmapImage();
@@ -245,6 +274,7 @@ namespace Kuduck.Views
             return img;
         }
 
+        /// <summary>Uses the choices of the last time.</summary>
         public override void ApplyPreset(Dictionary<string, string> s)
         {
             _country.Value = Get(s, "country", "in");
@@ -255,6 +285,7 @@ namespace Kuduck.Views
             UpdateCustom();
         }
 
+        /// <summary>Makes the photo (or the sheet) and saves it as a new file.</summary>
         protected override async Task<ToolResult> RunAsync(IProgress<string> progress)
         {
             string path = Files[0];

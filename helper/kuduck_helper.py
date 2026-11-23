@@ -27,11 +27,13 @@ from openpyxl import Workbook
 from openpyxl.utils import get_column_letter
 
 
+# Writes the helper's answer to KUDUCK as one line of JSON (ok or not, a message, and any extra details), and ends.
 def out(ok, message, code=0, **extra):
     print(json.dumps({"ok": ok, "message": message, **extra}), flush=True)
     sys.exit(code)
 
 
+# Opens a PDF with pdfplumber, with its password when it has one.
 def open_pdf(path, password):
     try:
         return pdfplumber.open(path, password=password or "")
@@ -44,6 +46,7 @@ def open_pdf(path, password):
         raise
 
 
+# True when a PDF has text in it (not only pictures of pages).
 def has_text(pdf):
     for page in pdf.pages[: min(len(pdf.pages), 5)]:
         if page.chars:
@@ -53,11 +56,13 @@ def has_text(pdf):
 
 # ---------------------------------------------------------------- PDF -> Word
 
+# True when a piece of a page lies inside a box (used to leave out text that's inside a table).
 def _inside(bbox, box):
     x0, top, x1, bottom = bbox
     return x0 >= box[0] - 1 and x1 <= box[2] + 1 and top >= box[1] - 1 and bottom <= box[3] + 1
 
 
+# A page's lines of text outside the boxes given, in reading order, each with its size and whether it's bold.
 def _lines(page, skip_boxes):
     words = page.extract_words(keep_blank_chars=False, use_text_flow=True,
                                extra_attrs=["size", "fontname"])
@@ -81,6 +86,7 @@ def _lines(page, skip_boxes):
     return lines
 
 
+# The size of most of the text in the PDF, so bigger lines can be told to be headings.
 def _body_size(pdf):
     sizes = {}
     for page in pdf.pages[: min(len(pdf.pages), 10)]:
@@ -90,6 +96,7 @@ def _body_size(pdf):
     return max(sizes, key=sizes.get) if sizes else 11
 
 
+# Turns a PDF into a Word document: headings, paragraphs and tables, page by page.
 def pdf_to_word(src, dst, password=None):
     with open_pdf(src, password) as pdf:
         if not has_text(pdf):
@@ -167,6 +174,7 @@ def pdf_to_word(src, dst, password=None):
 _NUM = re.compile(r"^-?[\d,]*\.?\d+$")
 
 
+# A table cell's text as a number or date when it is one (so Excel can add it up), else as text.
 def _cell_value(text):
     if text is None:
         return None
@@ -180,6 +188,7 @@ def _cell_value(text):
     return t
 
 
+# Turns a PDF's tables into an Excel workbook, a sheet per table.
 def pdf_to_excel(src, dst, password=None):
     with open_pdf(src, password) as pdf:
         if not has_text(pdf):
@@ -218,6 +227,8 @@ def pdf_to_excel(src, dst, password=None):
         return found
 
 
+# Reads the command line from KUDUCK (pdf2word or pdf2excel, the file, where to save it) and the password from its
+# input.
 def main(argv):
     if len(argv) < 4 or argv[1] not in ("pdf2word", "pdf2excel"):
         out(False, "usage: kuduck_helper pdf2word|pdf2excel <in.pdf> <out> [--password-stdin]", 2)
