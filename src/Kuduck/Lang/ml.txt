@@ -80,7 +80,7 @@ Arial	Arial
 {0}.png	{0}.png
 Text recognition needs a Windows language pack with OCR. Add English (or your language) in Windows Settings → Time & language → Language & region.	വാചകം തിരിച്ചറിയാൻ OCR ഉള്ള ഒരു Windows ഭാഷാ പാക്ക് വേണം. Windows ക്രമീകരണങ്ങൾ → Time & language → Language-ൽ ഇംഗ്ലീഷ് (അല്ലെങ്കിൽ നിങ്ങളുടെ ഭാഷ) ചേർക്കുക.
 ----- Page {0} -----	----- Page {0} -----
-Reading page {0} of {1}…	പേജ് വായിക്കുന്നു, {1}-ൽ {0}…
+Reading page {0} of {1}…	{1}-ൽ {0}-ാം പേജ് വായിക്കുന്നു…
 UPDATE	അപ്ഡേറ്റ്
 KUDUCK {0} is ready. It takes a few seconds and keeps your settings.	KUDUCK {0} തയ്യാർ. കുറച്ച് സെക്കൻഡ് മതി, ക്രമീകരണങ്ങൾ നിലനിർത്തും.
 Update	പുതുക്കുക
@@ -99,8 +99,8 @@ PDF password (only if it has one)	PDF പാസ്‌വേഡ് (ഉണ്ട�
 Open	തുറക്കുക
 Add a PDF form to see its boxes here.	ഫോമിലെ കള്ളികൾ ഇവിടെ കാണാൻ ഒരു PDF ഫോം ചേർക്കുക.
 The filled-in form is saved next to it as a new file; the original isn't changed. It stays a form, so it can still be changed later.	പൂരിപ്പിച്ച ഫോം അതിനരികിൽ പുതിയ ഫയലായി സേവ് ചെയ്യുന്നു; യഥാർത്ഥ ഫയൽ മാറില്ല. ഇത് ഫോമായി തന്നെ തുടരും, പിന്നീടും മാറ്റാം.
-This PDF has no boxes to fill in. To put your signature on it, use Sign.	ഈ PDF-ൽ പൂരിപ്പിക്കാൻ കള്ളികളില്ല. ഇതിൽ ഒപ്പിടാൻ ഒപ്പിടുക ഉപയോഗിക്കുക.
-{0} to fill in:	പൂരിപ്പിക്കാനുള്ളത് {0}:
+This PDF has no boxes to fill in. To put your signature on it, use Sign.	ഈ PDF-ൽ പൂരിപ്പിക്കാൻ കള്ളികളില്ല. ഇതിൽ ഒപ്പിടാൻ ‘ഒപ്പിടുക’ ഉപയോഗിക്കുക.
+{0} to fill in:	പൂരിപ്പിക്കാൻ {0}:
 {0} box	{0} കള്ളി
 {0} boxes	{0} കള്ളികൾ
 This PDF has no boxes to fill in.	ഈ PDF-ൽ പൂരിപ്പിക്കാൻ കള്ളികളില്ല.
@@ -123,7 +123,7 @@ A photo or scan of your signature, best on white paper.	നിങ്ങളുട
 Choose a picture…	ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക…
 Remember my signature on this PC	ഈ പിസിയിൽ എന്റെ ഒപ്പ് ഓർത്തുവെക്കുക
 This puts a picture of your signature on the page, like signing a printout. It isn't a digital signature with a certificate.	പ്രിന്റൗട്ടിൽ ഒപ്പിടുന്നതുപോലെ, ഇത് നിങ്ങളുടെ ഒപ്പിന്റെ ഒരു ചിത്രം പേജിൽ ചേർക്കുന്നു. ഇത് സർട്ടിഫിക്കറ്റുള്ള ഡിജിറ്റൽ ഒപ്പല്ല.
-Where it goes	എവിടെ വേണം
+Where it goes	എവിടെ വെക്കണം
 Page	പേജ്
 Size	വലിപ്പം
 Add a PDF, then click on the page where your signature goes.	ഒരു PDF ചേർക്കുക, എന്നിട്ട് ഒപ്പ് വരേണ്ട സ്ഥലത്ത് പേജിൽ ക്ലിക്ക് ചെയ്യുക.
@@ -341,7 +341,7 @@ scans (images or PDFs)	സ്കാനുകൾ (ചിത്രങ്ങളോ 
 Scans	സ്കാനുകൾ
 Read text	വാചകം വായിക്കുക
 Also make a PDF you can search and copy text from	തിരയാനും എഴുത്ത് പകർത്താനും കഴിയുന്ന ഒരു PDF കൂടി ഉണ്ടാക്കുക
-Reads the text from scanned pages and photos of documents, shows it here to copy, and saves it as a .txt file. The searchable PDF looks the same as the scan, but you can select and copy its words in any PDF viewer. Uses the text recognition built into Windows, in your Windows display languages.	സ്കാൻ ചെയ്ത പേജുകളിലെയും രേഖകളുടെ ഫോട്ടോകളിലെയും എഴുത്ത് വായിച്ച്, പകർത്താൻ ഇവിടെ കാണിക്കുകയും .txt ഫയലായി സേവ് ചെയ്യുകയും ചെയ്യുന്നു. തിരയാവുന്ന PDF സ്കാൻ പോലെ തന്നെ കാണും, പക്ഷേ ഏത് PDF വ്യൂവറിലും അതിലെ വാക്കുകൾ തിരഞ്ഞെടുത്ത് പകർത്താം. Windows-ലെ എഴുത്ത് തിരിച്ചറിയൽ നിങ്ങളുടെ Windows ഭാഷകളിൽ ഉപയോഗിക്കുന്നു.
+Reads the text from scanned pages and photos of documents, shows it here to copy, and saves it as a .txt file. The searchable PDF looks the same as the scan, but you can select and copy its words in any PDF viewer. Uses the text recognition built into Windows, in your Windows display languages.	സ്കാൻ ചെയ്ത പേജുകളിലെയും രേഖകളുടെ ഫോട്ടോകളിലെയും എഴുത്ത് വായിച്ച്, പകർത്താനായി ഇവിടെ കാണിക്കുകയും .txt ഫയലായി സേവ് ചെയ്യുകയും ചെയ്യുന്നു. തിരയാവുന്ന PDF സ്കാൻ പോലെ തന്നെ കാണും, പക്ഷേ ഏത് PDF വ്യൂവറിലും അതിലെ വാക്കുകൾ തിരഞ്ഞെടുത്ത് പകർത്താം. Windows-ൽ ഉള്ള എഴുത്ത് തിരിച്ചറിയലാണ് ഉപയോഗിക്കുന്നത്, നിങ്ങളുടെ Windows ഭാഷകളിൽ.
 Copy all	എല്ലാം പകർത്തുക
 The text is copied. Paste it anywhere with Ctrl+V.	എഴുത്ത് പകർത്തി. Ctrl+V ഉപയോഗിച്ച് എവിടെയും ഒട്ടിക്കാം.
 The clipboard is busy. Try again.	ക്ലിപ്പ്ബോർഡ് തിരക്കിലാണ്. വീണ്ടും ശ്രമിക്കുക.
