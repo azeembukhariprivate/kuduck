@@ -1,0 +1,421 @@
+{0} ran into a problem it couldn't get past, and has to close.	{0} ist auf ein Problem gestoßen, das es nicht lösen konnte, und muss sich schließen.
+KUDUCK {0} is ready	KUDUCK {0} ist bereit
+Click here to update.	Hier klicken zum Aktualisieren.
+KUDUCK	KUDUCK
+Open KUDUCK	KUDUCK öffnen
+Show the duck on the desktop	Die Ente auf dem Desktop zeigen
+Settings	Einstellungen
+Quit KUDUCK	KUDUCK beenden
+KUDUCK is still here	KUDUCK ist noch da
+Click the duck icon by the clock to open KUDUCK. The duck can be switched back on in Settings.	Klicken Sie auf das Entensymbol bei der Uhr, um KUDUCK zu öffnen. Die Ente lässt sich in den Einstellungen wieder einschalten.
+The duck is now optional	Die Ente ist jetzt freiwillig
+KUDUCK is here, by the clock	KUDUCK ist hier, bei der Uhr
+KUDUCK now lives in this icon by the clock: click it to open. To have the duck on the desktop again, switch it on in Settings.	KUDUCK wohnt jetzt in diesem Symbol bei der Uhr: Klicken Sie darauf, um es zu öffnen. Um die Ente wieder auf dem Desktop zu haben, schalten Sie sie in den Einstellungen ein.
+Click this icon to open the tools. If you'd like a duck on your desktop, switch it on in Settings.	Klicken Sie auf dieses Symbol, um die Werkzeuge zu öffnen. Möchten Sie eine Ente auf dem Desktop, schalten Sie sie in den Einstellungen ein.
+KUDUCK show listener	KUDUCK show listener
+Something went wrong:\n\n{0}	Etwas ist schiefgelaufen:\n\n{0}
+chips{0}	chips{0}
++ Add more	+ Mehr hinzufügen
+Choose a different file	Eine andere Datei wählen
+Drop {0} here	{0} hier ablegen
+or click to browse	oder klicken zum Durchsuchen
+Move up	Nach oben
+Move down	Nach unten
+Remove {0}	{0} entfernen
+Small	Klein
+Medium	Mittel
+Large	Groß
+Extra large	Sehr groß
+Images	Bilder
+All files	Alle Dateien
+PDF files	PDF-Dateien
+Word documents	Word-Dokumente
+KUDUCK doesn't have permission to save there. Choose another folder in Settings, or close KUDUCK and run it as administrator (right-click → Run as administrator).	KUDUCK darf dort nicht speichern. Wählen Sie in den Einstellungen einen anderen Ordner, oder schließen Sie KUDUCK und starten Sie es als Administrator (Rechtsklick → Als Administrator ausführen).
+being used by another process	wird von einem anderen Prozess verwendet
+That file is open in another program. Close it and try again.	Diese Datei ist in einem anderen Programm geöffnet. Schließen Sie es und versuchen Sie es noch einmal.
+"{0}" --startup	"{0}" --startup
+Checking the download…	Der Download wird geprüft…
+The download didn't match the release. Please try again later.	Der Download passte nicht zur Veröffentlichung. Bitte versuchen Sie es später noch einmal.
+Starting the installer…	Der Installer wird gestartet…
+Downloading update… {0}%	Update wird heruntergeladen… {0} %
+The background-removal model is missing. Please reinstall KUDUCK.	Das Modell zum Entfernen des Hintergrunds fehlt. Bitte installieren Sie KUDUCK neu.
+The document converter is missing. Please reinstall KUDUCK.	Der Dokumentkonverter fehlt. Bitte installieren Sie KUDUCK neu.
+Couldn't start the document converter.	Der Dokumentkonverter konnte nicht gestartet werden.
+The conversion took too long and was stopped.	Die Umwandlung dauerte zu lange und wurde gestoppt.
+The document converter stopped unexpectedly.	Der Dokumentkonverter hat unerwartet aufgehört.
+Word → PDF needs Microsoft Word or the free LibreOffice installed on this PC.	Word → PDF braucht Microsoft Word oder das kostenlose LibreOffice auf diesem PC.
+LibreOffice took too long to convert the file.	LibreOffice hat zu lange zum Umwandeln der Datei gebraucht.
+{0}.pdf	{0}.pdf
+LibreOffice couldn't convert this file.	LibreOffice konnte diese Datei nicht umwandeln.
+India passport	Indischer Reisepass
+35 × 45 mm	35 × 45 mm
+US passport / visa	US-Reisepass / Visum
+2 × 2 in	2 × 2 in
+UK passport	Britischer Reisepass
+UAE visa	VAE-Visum
+43 × 55 mm	43 × 55 mm
+India visa / OCI	Indisches Visum / OCI
+Schengen visa	Schengen-Visum
+Canada passport	Kanadischer Reisepass
+50 × 70 mm	50 × 70 mm
+Pakistan passport	Pakistanischer Reisepass
+"{0}" is password protected. Unlock it first with Lock / Unlock.	„{0}“ ist mit einem Passwort geschützt. Entsperren Sie es zuerst mit Sperren / Entsperren.
+That password isn't right.	Dieses Passwort ist nicht richtig.
+merged	merged
+Adding file {0} of {1}…	Datei {0} von {1} wird hinzugefügt…
+Saving part {0} of {1}…	Teil {0} von {1} wird gespeichert…
+"{0}" is password protected. Unlock it first.	„{0}“ ist mit einem Passwort geschützt. Entsperren Sie es zuerst.
+Shrinking images… {0}	Bilder werden verkleinert… {0}
+images	Bilder
+Adding image {0} of {1}…	Bild {0} von {1} wird hinzugefügt…
+.png	.png
+.jpg	.jpg
+"{0}" has a password. Type it in the password box.	„{0}“ hat ein Passwort. Geben Sie es in das Passwortfeld ein.
+This PDF has no form to fill in.	Dieses PDF hat kein Formular zum Ausfüllen.
+Yes	Ja
+Off	Aus
+There's no page {0} in this PDF.	In diesem PDF gibt es keine Seite {0}.
+Nirmala UI	Nirmala UI
+Arial	Arial
+{0}.png	{0}.png
+Text recognition needs a Windows language pack with OCR. Add English (or your language) in Windows Settings → Time & language → Language & region.	Die Texterkennung braucht ein Windows-Sprachpaket mit OCR. Fügen Sie Englisch (oder Ihre Sprache) in den Windows-Einstellungen → Zeit und Sprache → Sprache und Region hinzu.
+----- Page {0} -----	----- Page {0} -----
+Reading page {0} of {1}…	Seite {0} von {1} wird gelesen…
+UPDATE	UPDATE
+KUDUCK {0} is ready. It takes a few seconds and keeps your settings.	KUDUCK {0} ist bereit. Es dauert ein paar Sekunden und behält Ihre Einstellungen.
+Update	Aktualisieren
+Later	Später
+Repeat	Wiederholen
+All tools	Alle Werkzeuge
+LAST TIME	LETZTES MAL
+You used KUDUCK.	Sie haben KUDUCK benutzt.
+{0} Do it again?	{0} Noch einmal?
+Hi! Click me for image and PDF tools, or drop files on me.	Hallo! Klicken Sie mich an für Bild- und PDF-Werkzeuge, oder legen Sie Dateien auf mir ab.
+Hide the duck (KUDUCK stays by the clock)	Die Ente ausblenden (KUDUCK bleibt bei der Uhr)
+Fill in a form	Ein Formular ausfüllen
+a PDF form	ein PDF-Formular
+Save the filled-in form	Das ausgefüllte Formular speichern
+PDF password (only if it has one)	PDF-Passwort (nur, wenn es eines hat)
+Open	Öffnen
+Add a PDF form to see its boxes here.	Fügen Sie ein PDF-Formular hinzu, um seine Felder hier zu sehen.
+The filled-in form is saved next to it as a new file; the original isn't changed. It stays a form, so it can still be changed later.	Das ausgefüllte Formular wird daneben als neue Datei gespeichert; das Original wird nicht verändert. Es bleibt ein Formular und lässt sich später noch ändern.
+This PDF has no boxes to fill in. To put your signature on it, use Sign.	Dieses PDF hat keine Felder zum Ausfüllen. Um Ihre Unterschrift daraufzusetzen, nutzen Sie Unterschreiben.
+{0} to fill in:	{0} zum Ausfüllen:
+{0} box	{0} Feld
+{0} boxes	{0} Felder
+This PDF has no boxes to fill in.	Dieses PDF hat keine Felder zum Ausfüllen.
+Saving…	Wird gespeichert…
+Saved {0}.	{0} gespeichert.
+You filled in {0}.	Sie haben {0} ausgefüllt.
+Sign a PDF	Ein PDF unterschreiben
+a PDF	ein PDF
+Sign	Unterschreiben
+Your signature	Ihre Unterschrift
+Saved	Gespeichert
+Draw	Zeichnen
+Type	Typ
+Picture	Bild
+Clear	Leeren
+Sign in the box with the mouse, a pen or your finger.	Unterschreiben Sie im Feld mit der Maus, einem Stift oder dem Finger.
+Segoe Script, Ink Free, Segoe Print	Segoe Script, Ink Free, Segoe Print
+Your name	Ihr Name
+A photo or scan of your signature, best on white paper.	Ein Foto oder Scan Ihrer Unterschrift, am besten auf weißem Papier.
+Choose a picture…	Ein Bild wählen…
+Remember my signature on this PC	Meine Unterschrift auf diesem PC merken
+This puts a picture of your signature on the page, like signing a printout. It isn't a digital signature with a certificate.	Damit wird ein Bild Ihrer Unterschrift auf die Seite gesetzt, wie beim Unterschreiben eines Ausdrucks. Es ist keine digitale Signatur mit Zertifikat.
+Where it goes	Wo sie hinkommt
+Page	Seite
+Size	Größe
+Add a PDF, then click on the page where your signature goes.	Fügen Sie ein PDF hinzu und klicken Sie auf die Stelle der Seite, an die Ihre Unterschrift soll.
+saved	saved
+draw	draw
+Pictures	Bilder
+Page {0} of {1}. Click where your signature goes.	Seite {0} von {1}. Klicken Sie dorthin, wo Ihre Unterschrift hinsoll.
+This PDF has a password. Type it in the password box.	Dieses PDF hat ein Passwort. Geben Sie es in das Passwortfeld ein.
+Sign in the box first.	Unterschreiben Sie zuerst im Feld.
+Type your name first.	Geben Sie zuerst Ihren Namen ein.
+Choose a picture of your signature first.	Wählen Sie zuerst ein Bild Ihrer Unterschrift.
+The PDF couldn't be opened.	Das PDF konnte nicht geöffnet werden.
+Signing…	Wird unterschrieben…
+You signed {0}.	Sie haben {0} unterschrieben.
+Drop files here	Dateien hier ablegen
+Images, PDFs or Word files — KUDUCK picks the tool	Bilder, PDFs oder Word-Dateien — KUDUCK wählt das Werkzeug
+Image tools	Bildwerkzeuge
+PDF tools	PDF-Werkzeuge
+Images, PDFs and Word files	Bilder, PDFs und Word-Dateien
+KUDUCK can't open that type of file.	KUDUCK kann diese Dateiart nicht öffnen.
+What's new	Was ist neu
+Update now	Jetzt aktualisieren
+Update failed: {0} You can download it from the release page instead.	Das Update ist fehlgeschlagen: {0} Sie können es stattdessen von der Release-Seite herunterladen.
+Recent	Zuletzt verwendet
+Show	Zeigen
+Remove background	Hintergrund entfernen
+New background	Neuer Hintergrund
+Transparent	Transparent
+saved as PNG	als PNG gespeichert
+White	Weiß
+saved as JPG	als JPG gespeichert
+Light blue	Hellblau
+Light grey	Hellgrau
+Works best on people, products and pets with a clear outline. Runs on your PC — nothing is uploaded.	Funktioniert am besten bei Menschen, Produkten und Haustieren mit klarem Umriss. Läuft auf Ihrem PC — nichts wird hochgeladen.
+none	keine
+Cutting out {0} of {1}…	{0} von {1} wird ausgeschnitten…
+You removed the background from {0}.	Sie haben bei {0} den Hintergrund entfernt.
+Images → PDF	Bilder → PDF
+Create PDF	PDF erstellen
+Page size	Seitengröße
+Letter	Letter
+Fit image	Bild einpassen
+Margin	Rand
+None	Keine
+Normal	Normal
+PDF file name	PDF-Dateiname
+One picture per page, in the order above. Use the arrows to reorder.	Ein Bild pro Seite, in der Reihenfolge oben. Mit den Pfeilen ändern Sie die Reihenfolge.
+Create PDF from {0}	PDF aus {0} erstellen
+You made a PDF from {0}.	Sie haben ein PDF aus {0} erstellt.
+Keep size	Größe behalten
+Pixels	Pixel
+Percent	Prozent
+Presets	Vorlagen
+Keep proportions (fit inside this size)	Seitenverhältnis beibehalten (in diese Größe einpassen)
+Width (px)	Breite (px)
+Height (px)	Höhe (px)
+Percent of original size	Prozent der Originalgröße
+Full HD	Full HD
+Square post	Quadratischer Beitrag
+Story / reel	Story / Reel
+Email friendly	E-Mail-freundlich
+max 1024 px	max. 1024 px
+Thumbnail	Vorschaubild
+max 400 px	max. 400 px
+Save as	Speichern als
+Same	Gleich
+Quality	Qualität
+Lower quality = smaller file. Applies to JPG and WEBP.	Geringere Qualität = kleinere Datei. Gilt für JPG und WEBP.
+Remove hidden info (location, camera details)	Versteckte Angaben entfernen (Ort, Kameradetails)
+Convert images	Bilder umwandeln
+Compress images	Bilder komprimieren
+Resize images	Bildgröße ändern
+Convert & save	Umwandeln und speichern
+Compress & save	Komprimieren und speichern
+Resize & save	Größe ändern und speichern
+keep	keep
+You resized {0} to {1} × {2} px{3}.	Sie haben {0} auf {1} × {2} px{3} verkleinert.
+You resized {0} to {1}%{2}.	Sie haben {0} auf {1} %{2} verkleinert.
+You converted {0} to {1}.	Sie haben {0} in {1} umgewandelt.
+You compressed {0} at {1}% quality.	Sie haben {0} mit {1} % Qualität komprimiert.
+Saving {0} of {1}…	{0} von {1} wird gespeichert…
+Nothing was saved.	Es wurde nichts gespeichert.
+Saved {0}, {1} failed: {2}	{0} gespeichert, {1} fehlgeschlagen: {2}
+Organise pages	Seiten ordnen
+This PDF has a password — enter it to open	Dieses PDF hat ein Passwort — geben Sie es zum Öffnen ein
+Rotate selected right	Auswahl nach rechts drehen
+Move selected earlier	Auswahl nach vorn
+Move selected later	Auswahl nach hinten
+Delete selected	Auswahl löschen
+Select all	Alle auswählen
+Click pages to select them, then rotate, move or delete.	Klicken Sie auf Seiten, um sie auszuwählen, und drehen, verschieben oder löschen Sie sie dann.
+Save as new PDF	Als neues PDF speichern
+Show in folder	Im Ordner zeigen
+Loading pages…	Seiten werden geladen…
+Loading pages… {0} of {1}	Seiten werden geladen… {0} von {1}
+{0} pages.	{0} Seiten.
+Enter the PDF's password.	Geben Sie das Passwort des PDFs ein.
+Couldn't open this PDF: {0}	Dieses PDF konnte nicht geöffnet werden: {0}
+Page {0}	Seite {0}
+Bd	Bd
+A PDF needs at least one page.	Ein PDF braucht mindestens eine Seite.
+{0} pages left. Nothing is changed until you save.	{0} Seiten übrig. Bis zum Speichern wird nichts geändert.
+You reorganised the pages of a PDF.	Sie haben die Seiten eines PDFs neu geordnet.
+Passport photo	Passfoto
+a photo	ein Foto
+Save passport photo	Passfoto speichern
+Country / document	Land / Dokument
+Custom size	Eigene Größe
+enter mm	mm eingeben
+Width (mm)	Breite (mm)
+Height (mm)	Höhe (mm)
+Preview	Vorschau
+Add a photo to see the preview.	Fügen Sie ein Foto hinzu, um die Vorschau zu sehen.
+Up / down	Hoch / runter
+Left / right	Links / rechts
+Reset	Zurücksetzen
+Background	Hintergrund
+Keep	Behalten
+Output	Ausgabe
+Digital file	Digitale Datei
+4×6 in sheet	Blatt 4×6 Zoll
+A4 sheet	A4-Blatt
+Print sheets fit as many copies as possible, at 300 dpi, with thin cutting lines. Always check the official requirements before you submit — they can change.	Druckbögen fassen so viele Kopien wie möglich, mit 300 dpi und dünnen Schnittlinien. Prüfen Sie vor dem Einreichen immer die offiziellen Vorgaben — sie können sich ändern.
+{0} × {1} mm	{0} × {1} mm
+Opening photo…	Foto wird geöffnet…
+Finding the face…	Das Gesicht wird gesucht…
+Removing the background…	Der Hintergrund wird entfernt…
+Face found and centred.	Gesicht gefunden und mittig gesetzt.
+No face found — use the sliders to position it.	Kein Gesicht gefunden — nutzen Sie die Regler, um es zu platzieren.
+(Background tool not installed.)	(Hintergrund-Werkzeug nicht installiert.)
+The background tool isn't installed. Choose 'Keep' background, or reinstall KUDUCK.	Das Hintergrund-Werkzeug ist nicht installiert. Wählen Sie den Hintergrund „Behalten“, oder installieren Sie KUDUCK neu.
+digital	digital
+custom	custom
+Saved {0} ({1}, 300 dpi).	{0} gespeichert ({1}, 300 dpi).
+You made a {0} photo ({1}).	Sie haben ein Foto für {0} erstellt ({1}).
+Merge PDFs	PDFs zusammenfügen
+Merge	Zusammenfügen
+Output file name	Name der Ausgabedatei
+Files are joined top to bottom. Use the arrows to change the order.	Die Dateien werden von oben nach unten aneinandergefügt. Mit den Pfeilen ändern Sie die Reihenfolge.
+Merge {0} files	{0} Dateien zusammenfügen
+Add at least 2 PDFs	Fügen Sie mindestens 2 PDFs hinzu
+You merged {0} PDFs into one.	Sie haben {0} PDFs zu einem zusammengefügt.
+Split PDF	PDF teilen
+Split	Teilen
+How to split	Wie geteilt wird
+Every page	Jede Seite
+Page ranges	Seitenbereiche
+Every N pages	Alle N Seiten
+1-3, 4-end	1-3, 4-end
+Ranges (one file per range)	Bereiche (eine Datei pro Bereich)
+Example: 1-3, 5, 8-end	Beispiel: 1-3, 5, 8-end
+Pages per file	Seiten pro Datei
+This PDF has {0}.	Dieses PDF hat {0}.
+Couldn't read this PDF.	Dieses PDF konnte nicht gelesen werden.
+Check the ranges — pages go from 1 to {0}.	Prüfen Sie die Bereiche — die Seiten gehen von 1 bis {0}.
+You split a PDF into ranges {0}.	Sie haben ein PDF in die Bereiche {0} geteilt.
+You split a PDF every {0}.	Sie haben ein PDF alle {0} geteilt.
+You split a PDF into single pages.	Sie haben ein PDF in einzelne Seiten geteilt.
+Compress PDF	PDF komprimieren
+Compress	Komprimieren
+Compression	Komprimierung
+Light	Hell
+best quality	beste Qualität
+Strong	Stark
+smallest file	kleinste Datei
+Shrinks the photos inside the PDF. Text stays sharp. PDFs that are mostly text may not get much smaller.	Verkleinert die Fotos im PDF. Text bleibt scharf. PDFs, die vor allem Text enthalten, werden vielleicht kaum kleiner.
+medium	mittel
+Compressing {0} of {1}…	{0} von {1} wird komprimiert…
+Done: {0} → {1} ({2}% smaller).	Fertig: {0} → {1} ({2} % kleiner).
+Done, but this PDF couldn't be made much smaller.	Fertig, aber dieses PDF ließ sich kaum verkleinern.
+You compressed {0} ({1}).	Sie haben {0} komprimiert ({1}).
+light	hell
+strong	stark
+Lock / Unlock PDF	PDF sperren / entsperren
+Lock	Sperren
+Action	Aktion
+Add a password	Ein Passwort hinzufügen
+Remove a password	Ein Passwort entfernen
+Password	Passwort
+Type it again	Noch einmal eingeben
+To remove a password you need to know it. KUDUCK doesn't store passwords.	Um ein Passwort zu entfernen, müssen Sie es kennen. KUDUCK speichert keine Passwörter.
+Unlock	Entsperren
+{0} {1} files	{0} {1} Dateien
+Enter a password.	Geben Sie ein Passwort ein.
+The two passwords don't match.	Die beiden Passwörter stimmen nicht überein.
+Unlocked {0}.	{0} entsperrt.
+Locked {0}.	{0} gesperrt.
+You removed the password from {0}.	Sie haben das Passwort von {0} entfernt.
+You password-protected {0}.	Sie haben {0} mit einem Passwort geschützt.
+unlock	unlock
+lock	lock
+PDF → Excel	PDF → Excel
+PDF → Word	PDF → Word
+Convert	Umwandeln
+Password (only if the PDF has one)	Passwort (nur, wenn das PDF eines hat)
+Tables become spreadsheet rows, one sheet per page. Works with PDFs that contain real text.	Tabellen werden zu Zeilen einer Tabellenkalkulation, ein Blatt pro Seite. Funktioniert mit PDFs, die echten Text enthalten.
+Keeps text, headings, tables and pictures. Works with PDFs that contain real text — for scans use Scan → Text.	Behält Text, Überschriften, Tabellen und Bilder. Funktioniert mit PDFs, die echten Text enthalten — für Scans nutzen Sie Scan → Text.
+Converting {0} of {1}… (large files take a while)	{0} von {1} wird umgewandelt… (große Dateien dauern eine Weile)
+.xlsx	.xlsx
+.docx	.docx
+Converted {0} files.	{0} Dateien umgewandelt.
+Excel	Excel
+Word	Word
+Word → PDF	Word → PDF
+Word files	Word-Dateien
+Convert to PDF	In PDF umwandeln
+Uses Microsoft Word on this PC, so the PDF looks exactly like your document.	Nutzt Microsoft Word auf diesem PC, daher sieht das PDF genau wie Ihr Dokument aus.
+Uses LibreOffice on this PC.	Nutzt LibreOffice auf diesem PC.
+Needs Microsoft Word or the free LibreOffice installed on this PC.	Braucht Microsoft Word oder das kostenlose LibreOffice auf diesem PC.
+Converting {0} of {1}…	{0} von {1} wird umgewandelt…
+You turned {0} into PDF.	Sie haben {0} in PDF umgewandelt.
+Word file	Word-Datei
+Scan → Text	Scan → Text
+scans (images or PDFs)	Scans (Bilder oder PDFs)
+Scans	Scans
+Read text	Text lesen
+Also make a PDF you can search and copy text from	Auch ein PDF erstellen, in dem sich Text suchen und kopieren lässt
+Reads the text from scanned pages and photos of documents, shows it here to copy, and saves it as a .txt file. The searchable PDF looks the same as the scan, but you can select and copy its words in any PDF viewer. Uses the text recognition built into Windows, in your Windows display languages.	Liest den Text aus gescannten Seiten und Fotos von Dokumenten, zeigt ihn hier zum Kopieren und speichert ihn als .txt-Datei. Das durchsuchbare PDF sieht aus wie der Scan, aber Sie können seine Wörter in jedem PDF-Betrachter markieren und kopieren. Nutzt die in Windows eingebaute Texterkennung in Ihren Windows-Anzeigesprachen.
+Copy all	Alles kopieren
+The text is copied. Paste it anywhere with Ctrl+V.	Der Text ist kopiert. Fügen Sie ihn mit Strg+V überall ein.
+The clipboard is busy. Try again.	Die Zwischenablage ist belegt. Versuchen Sie es noch einmal.
+The text read	Der gelesene Text
+Reading {0} of {1}…	{0} von {1} wird gelesen…
+Saved {0} and {1}. The text is below to copy.	{0} und {1} gespeichert. Der Text steht unten zum Kopieren.
+text file	Textdatei
+searchable PDF	durchsuchbares PDF
+Saved {0}. The text is below to copy.	{0} gespeichert. Der Text steht unten zum Kopieren.
+You read the text from {0}.	Sie haben den Text aus {0} gelesen.
+Look	Nachsehen
+Dark mode	Dunkler Modus
+Keep KUDUCK on top of other windows	KUDUCK vor anderen Fenstern halten
+Language	Sprache
+The duck	Die Ente
+KUDUCK always stays in the icon by the clock. The duck is a shortcut on the desktop: click it to open the tools, drag it anywhere, or drop files on it.	KUDUCK bleibt immer im Symbol bei der Uhr. Die Ente ist eine Abkürzung auf dem Desktop: Klicken Sie darauf, um die Werkzeuge zu öffnen, ziehen Sie sie irgendwohin, oder legen Sie Dateien auf ihr ab.
+Windows	Windows
+Start KUDUCK when Windows starts	KUDUCK beim Start von Windows starten
+Couldn't change this setting.	Diese Einstellung konnte nicht geändert werden.
+Where to save results	Wo Ergebnisse gespeichert werden
+Next to the original	Neben dem Original
+A folder I choose	In einem Ordner meiner Wahl
+next	next
+folder	folder
+No folder chosen	Kein Ordner gewählt
+Choose…	Wählen…
+Save KUDUCK results to	KUDUCK-Ergebnisse speichern in
+If KUDUCK can't save in a folder (for example Program Files), choose another folder or run KUDUCK as administrator.	Kann KUDUCK nicht in einem Ordner speichern (etwa Program Files), wählen Sie einen anderen Ordner oder starten Sie KUDUCK als Administrator.
+Updates	Updates
+Tell me when a new version is out	Mir sagen, wenn eine neue Version erschienen ist
+Check now	Jetzt prüfen
+You have version {0}.	Sie haben Version {0}.
+Checking…	Wird geprüft…
+Version {0} is ready: see the home screen.	Version {0} ist bereit: siehe Startbildschirm.
+You're up to date ({0}).	Sie sind auf dem neuesten Stand ({0}).
+About	Info
+Image & PDF tools, one duck away.	Bild- und PDF-Werkzeuge, eine Ente entfernt.
+Version	Version
+Made by	Made by
+Azeem, with Claude and ♥	Azeem, with Claude and ♥
+Releases & source code	Versionen und Quellcode
+Built with open-source parts: Magick.NET, PDFsharp, ONNX Runtime, the U²-Net model, pdfplumber, python-docx and openpyxl. Details are in the licence files installed with KUDUCK.	Gebaut mit quelloffenen Teilen: Magick.NET, PDFsharp, ONNX Runtime, das U²-Net-Modell, pdfplumber, python-docx und openpyxl. Details stehen in den Lizenzdateien, die mit KUDUCK installiert werden.
+{0} ({1} files)	{0} ({1} Dateien)
+Working…	In Arbeit…
+Done.	Fertig.
+Resize	Größe
+Passport	Passfoto
+Remove BG	Hintergrund weg
+Pages	Seiten
+Lock / Unlock	Sperren / Entsperren
+Fill form	Formular ausfüllen
+merge	merge
+pages	pages
+Kept on top (click to release)	Im Vordergrund (zum Lösen klicken)
+Keep on top	Im Vordergrund halten
+{0} image	{0} Bild
+{0} images	{0} Bilder
+{0} page	{0} Seite
+{0} pages	{0} Seiten
+{0} file	{0} Datei
+{0} files	{0} Dateien
+{0} PDF	{0} PDF
+{0} PDFs	{0} PDFs
+{0} Word file	{0} Word-Datei
+{0} Word files	{0} Word-Dateien
+{0} text file	{0} Textdatei
+{0} text files	{0} Textdateien
+{0} searchable PDF	{0} durchsuchbares PDF
+{0} searchable PDFs	{0} durchsuchbare PDFs
+{0} scan	{0} Scan
+{0} scans	{0} Scans
+recommended	empfohlen
+Hi! Click me for image and PDF tools.	Hallo! Klicken Sie mich an für Bild- und PDF-Werkzeuge.
+Hide this suggestion	Diesen Vorschlag ausblenden
+KUDUCK — click to open, drag to move	KUDUCK — klicken zum Öffnen, ziehen zum Verschieben
+Back	Zurück
+Back to the duck	Zurück zur Ente

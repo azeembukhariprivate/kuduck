@@ -43,7 +43,7 @@ again?”) so repeat jobs take one click.
 
 **Also:** light and dark mode, keep-on-top, start with Windows, update notices.
 
-**In your language:** English, Malayalam (മലയാളം), Hindi (हिन्दी), Spanish, French and Arabic (with the windows mirrored for right-to-left). KUDUCK starts in the same language as Windows when it has it; choose another in Settings.
+**In your language:** English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUCK starts in the same language as Windows when it has it; choose another in Settings.
 
 ## Private by design
 

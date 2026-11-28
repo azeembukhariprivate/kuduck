@@ -1,0 +1,421 @@
+{0} ran into a problem it couldn't get past, and has to close.	{0} கடக்க முடியாத ஒரு சிக்கலைச் சந்தித்தது, மூட வேண்டியுள்ளது.
+KUDUCK {0} is ready	KUDUCK {0} தயார்
+Click here to update.	புதுப்பிக்க இங்கே கிளிக் செய்யவும்.
+KUDUCK	KUDUCK
+Open KUDUCK	KUDUCK-ஐத் திற
+Show the duck on the desktop	வாத்தை டெஸ்க்டாப்பில் காட்டு
+Settings	அமைப்புகள்
+Quit KUDUCK	KUDUCK-இலிருந்து வெளியேறு
+KUDUCK is still here	KUDUCK இன்னும் இங்கே உள்ளது
+Click the duck icon by the clock to open KUDUCK. The duck can be switched back on in Settings.	KUDUCK-ஐத் திறக்கக் கடிகாரத்துக்கு அருகிலுள்ள வாத்துக் குறியைக் கிளிக் செய்யவும். அமைப்புகளில் வாத்தை மீண்டும் இயக்கலாம்.
+The duck is now optional	வாத்து இப்போது விருப்பத்தேர்வு
+KUDUCK is here, by the clock	KUDUCK இங்கே, கடிகாரத்துக்கு அருகில் உள்ளது
+KUDUCK now lives in this icon by the clock: click it to open. To have the duck on the desktop again, switch it on in Settings.	KUDUCK இப்போது கடிகாரத்துக்கு அருகிலுள்ள இந்தக் குறியில் உள்ளது: திறக்க அதைக் கிளிக் செய்யவும். வாத்தை மீண்டும் டெஸ்க்டாப்பில் வைக்க அமைப்புகளில் இயக்குங்கள்.
+Click this icon to open the tools. If you'd like a duck on your desktop, switch it on in Settings.	கருவிகளைத் திறக்க இந்தக் குறியைக் கிளிக் செய்யவும். டெஸ்க்டாப்பில் ஒரு வாத்து வேண்டுமென்றால், அமைப்புகளில் இயக்குங்கள்.
+KUDUCK show listener	KUDUCK show listener
+Something went wrong:\n\n{0}	ஏதோ தவறு நடந்துவிட்டது:\n\n{0}
+chips{0}	chips{0}
++ Add more	+ மேலும் சேர்
+Choose a different file	வேறு கோப்பைத் தேர்ந்தெடு
+Drop {0} here	{0}-ஐ இங்கே இழுத்து விடுங்கள்
+or click to browse	அல்லது உலாவக் கிளிக் செய்யவும்
+Move up	மேலே நகர்த்து
+Move down	கீழே நகர்த்து
+Remove {0}	{0}-ஐ அகற்று
+Small	சிறியது
+Medium	நடுத்தரம்
+Large	பெரியது
+Extra large	மிகப் பெரியது
+Images	படங்கள்
+All files	அனைத்துக் கோப்புகளும்
+PDF files	PDF கோப்புகள்
+Word documents	Word ஆவணங்கள்
+KUDUCK doesn't have permission to save there. Choose another folder in Settings, or close KUDUCK and run it as administrator (right-click → Run as administrator).	அங்கே சேமிக்க KUDUCK-க்கு அனுமதி இல்லை. அமைப்புகளில் வேறு கோப்புறையைத் தேர்ந்தெடுங்கள், அல்லது KUDUCK-ஐ மூடி நிர்வாகியாக இயக்குங்கள் (வலது கிளிக் → Run as administrator).
+being used by another process	மற்றொரு செயல்முறையால் பயன்படுத்தப்படுகிறது
+That file is open in another program. Close it and try again.	அந்தக் கோப்பு மற்றொரு நிரலில் திறந்துள்ளது. அதை மூடிவிட்டு மீண்டும் முயற்சிக்கவும்.
+"{0}" --startup	"{0}" --startup
+Checking the download…	பதிவிறக்கம் சரிபார்க்கப்படுகிறது…
+The download didn't match the release. Please try again later.	பதிவிறக்கம் வெளியீட்டுடன் பொருந்தவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.
+Starting the installer…	நிறுவி தொடங்குகிறது…
+Downloading update… {0}%	புதுப்பிப்பு பதிவிறக்கப்படுகிறது… {0}%
+The background-removal model is missing. Please reinstall KUDUCK.	பின்னணியை அகற்றும் மாதிரி காணவில்லை. KUDUCK-ஐ மீண்டும் நிறுவவும்.
+The document converter is missing. Please reinstall KUDUCK.	ஆவண மாற்றி காணவில்லை. KUDUCK-ஐ மீண்டும் நிறுவவும்.
+Couldn't start the document converter.	ஆவண மாற்றியைத் தொடங்க முடியவில்லை.
+The conversion took too long and was stopped.	மாற்றம் அதிக நேரம் எடுத்ததால் நிறுத்தப்பட்டது.
+The document converter stopped unexpectedly.	ஆவண மாற்றி எதிர்பாராமல் நின்றது.
+Word → PDF needs Microsoft Word or the free LibreOffice installed on this PC.	Word → PDF-க்கு இந்த PC-யில் Microsoft Word அல்லது இலவச LibreOffice நிறுவப்பட்டிருக்க வேண்டும்.
+LibreOffice took too long to convert the file.	கோப்பை மாற்ற LibreOffice அதிக நேரம் எடுத்தது.
+{0}.pdf	{0}.pdf
+LibreOffice couldn't convert this file.	LibreOffice-ஆல் இந்தக் கோப்பை மாற்ற முடியவில்லை.
+India passport	இந்தியக் கடவுச்சீட்டு
+35 × 45 mm	35 × 45 mm
+US passport / visa	அமெரிக்கக் கடவுச்சீட்டு / விசா
+2 × 2 in	2 × 2 in
+UK passport	இங்கிலாந்துக் கடவுச்சீட்டு
+UAE visa	UAE விசா
+43 × 55 mm	43 × 55 mm
+India visa / OCI	இந்திய விசா / OCI
+Schengen visa	ஷெங்கன் விசா
+Canada passport	கனடாக் கடவுச்சீட்டு
+50 × 70 mm	50 × 70 mm
+Pakistan passport	பாகிஸ்தான் கடவுச்சீட்டு
+"{0}" is password protected. Unlock it first with Lock / Unlock.	"{0}" கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. முதலில் பூட்டு / திற மூலம் திறக்கவும்.
+That password isn't right.	அந்தக் கடவுச்சொல் சரியல்ல.
+merged	merged
+Adding file {0} of {1}…	{1}-இல் கோப்பு {0} சேர்க்கப்படுகிறது…
+Saving part {0} of {1}…	{1}-இல் பகுதி {0} சேமிக்கப்படுகிறது…
+"{0}" is password protected. Unlock it first.	"{0}" கடவுச்சொல்லால் பாதுகாக்கப்பட்டுள்ளது. முதலில் திறக்கவும்.
+Shrinking images… {0}	படங்கள் சுருக்கப்படுகின்றன… {0}
+images	படங்கள்
+Adding image {0} of {1}…	{1}-இல் படம் {0} சேர்க்கப்படுகிறது…
+.png	.png
+.jpg	.jpg
+"{0}" has a password. Type it in the password box.	"{0}"-க்குக் கடவுச்சொல் உள்ளது. கடவுச்சொல் பெட்டியில் தட்டச்சு செய்யவும்.
+This PDF has no form to fill in.	இந்த PDF-இல் நிரப்ப வேண்டிய படிவம் இல்லை.
+Yes	ஆம்
+Off	நிறுத்தம்
+There's no page {0} in this PDF.	இந்த PDF-இல் பக்கம் {0} இல்லை.
+Nirmala UI	Nirmala UI
+Arial	Arial
+{0}.png	{0}.png
+Text recognition needs a Windows language pack with OCR. Add English (or your language) in Windows Settings → Time & language → Language & region.	உரை அறிதலுக்கு OCR உள்ள Windows மொழித் தொகுப்பு தேவை. Windows Settings → Time & language → Language & region-இல் ஆங்கிலத்தை (அல்லது உங்கள் மொழியை) சேர்க்கவும்.
+----- Page {0} -----	----- Page {0} -----
+Reading page {0} of {1}…	{1}-இல் பக்கம் {0} படிக்கப்படுகிறது…
+UPDATE	புதுப்பிப்பு
+KUDUCK {0} is ready. It takes a few seconds and keeps your settings.	KUDUCK {0} தயார். சில வினாடிகள் ஆகும், உங்கள் அமைப்புகள் அப்படியே இருக்கும்.
+Update	புதுப்பி
+Later	பின்னர்
+Repeat	மீண்டும் செய்
+All tools	அனைத்துக் கருவிகளும்
+LAST TIME	கடந்த முறை
+You used KUDUCK.	நீங்கள் KUDUCK-ஐப் பயன்படுத்தினீர்கள்.
+{0} Do it again?	{0} மீண்டும் செய்யவா?
+Hi! Click me for image and PDF tools, or drop files on me.	வணக்கம்! படம் மற்றும் PDF கருவிகளுக்கு என்னைக் கிளிக் செய்யுங்கள், அல்லது என் மீது கோப்புகளை இழுத்து விடுங்கள்.
+Hide the duck (KUDUCK stays by the clock)	வாத்தை மறை (KUDUCK கடிகாரத்துக்கு அருகில் இருக்கும்)
+Fill in a form	ஒரு படிவத்தை நிரப்பு
+a PDF form	ஒரு PDF படிவம்
+Save the filled-in form	நிரப்பிய படிவத்தைச் சேமி
+PDF password (only if it has one)	PDF கடவுச்சொல் (இருந்தால் மட்டும்)
+Open	திற
+Add a PDF form to see its boxes here.	அதன் பெட்டிகளை இங்கே பார்க்க ஒரு PDF படிவத்தைச் சேர்க்கவும்.
+The filled-in form is saved next to it as a new file; the original isn't changed. It stays a form, so it can still be changed later.	நிரப்பிய படிவம் அருகில் புதிய கோப்பாகச் சேமிக்கப்படும்; மூலம் மாற்றப்படாது. அது படிவமாகவே இருக்கும், எனவே பின்னரும் மாற்றலாம்.
+This PDF has no boxes to fill in. To put your signature on it, use Sign.	இந்த PDF-இல் நிரப்ப வேண்டிய பெட்டிகள் இல்லை. அதில் உங்கள் கையொப்பத்தை இட, கையொப்பமிடு பயன்படுத்துங்கள்.
+{0} to fill in:	நிரப்ப வேண்டியவை {0}:
+{0} box	{0} பெட்டி
+{0} boxes	{0} பெட்டிகள்
+This PDF has no boxes to fill in.	இந்த PDF-இல் நிரப்ப வேண்டிய பெட்டிகள் இல்லை.
+Saving…	சேமிக்கிறது…
+Saved {0}.	{0} சேமிக்கப்பட்டது.
+You filled in {0}.	நீங்கள் {0}-ஐ நிரப்பினீர்கள்.
+Sign a PDF	ஒரு PDF-இல் கையொப்பமிடு
+a PDF	ஒரு PDF
+Sign	கையொப்பமிடு
+Your signature	உங்கள் கையொப்பம்
+Saved	சேமித்தது
+Draw	வரை
+Type	வகை
+Picture	படம்
+Clear	அழி
+Sign in the box with the mouse, a pen or your finger.	சுட்டி, பேனா அல்லது உங்கள் விரலால் பெட்டியில் கையொப்பமிடுங்கள்.
+Segoe Script, Ink Free, Segoe Print	Segoe Script, Ink Free, Segoe Print
+Your name	உங்கள் பெயர்
+A photo or scan of your signature, best on white paper.	உங்கள் கையொப்பத்தின் புகைப்படம் அல்லது ஸ்கேன், வெள்ளைக் காகிதத்தில் இருந்தால் சிறந்தது.
+Choose a picture…	ஒரு படத்தைத் தேர்ந்தெடு…
+Remember my signature on this PC	என் கையொப்பத்தை இந்த PC-யில் நினைவில் வை
+This puts a picture of your signature on the page, like signing a printout. It isn't a digital signature with a certificate.	இது அச்சுப்பிரதியில் கையொப்பமிடுவது போல உங்கள் கையொப்பத்தின் படத்தைப் பக்கத்தில் வைக்கும். இது சான்றிதழுடன் கூடிய டிஜிட்டல் கையொப்பம் அல்ல.
+Where it goes	அது எங்கே செல்லும்
+Page	பக்கம்
+Size	அளவு
+Add a PDF, then click on the page where your signature goes.	ஒரு PDF-ஐச் சேர்த்து, உங்கள் கையொப்பம் செல்ல வேண்டிய இடத்தில் பக்கத்தில் கிளிக் செய்யவும்.
+saved	saved
+draw	draw
+Pictures	படங்கள்
+Page {0} of {1}. Click where your signature goes.	{1}-இல் பக்கம் {0}. உங்கள் கையொப்பம் செல்ல வேண்டிய இடத்தில் கிளிக் செய்யவும்.
+This PDF has a password. Type it in the password box.	இந்த PDF-க்குக் கடவுச்சொல் உள்ளது. கடவுச்சொல் பெட்டியில் தட்டச்சு செய்யவும்.
+Sign in the box first.	முதலில் பெட்டியில் கையொப்பமிடுங்கள்.
+Type your name first.	முதலில் உங்கள் பெயரைத் தட்டச்சு செய்யுங்கள்.
+Choose a picture of your signature first.	முதலில் உங்கள் கையொப்பத்தின் படத்தைத் தேர்ந்தெடுங்கள்.
+The PDF couldn't be opened.	PDF-ஐத் திறக்க முடியவில்லை.
+Signing…	கையொப்பமிடுகிறது…
+You signed {0}.	நீங்கள் {0}-இல் கையொப்பமிட்டீர்கள்.
+Drop files here	கோப்புகளை இங்கே இழுத்து விடுங்கள்
+Images, PDFs or Word files — KUDUCK picks the tool	படங்கள், PDF-கள் அல்லது Word கோப்புகள் — KUDUCK கருவியைத் தேர்ந்தெடுக்கும்
+Image tools	படக் கருவிகள்
+PDF tools	PDF கருவிகள்
+Images, PDFs and Word files	படங்கள், PDF-கள், Word கோப்புகள்
+KUDUCK can't open that type of file.	KUDUCK-ஆல் அந்த வகைக் கோப்பைத் திறக்க முடியாது.
+What's new	புதியவை
+Update now	இப்போதே புதுப்பி
+Update failed: {0} You can download it from the release page instead.	புதுப்பிப்பு தோல்வியடைந்தது: {0} அதற்குப் பதிலாக வெளியீட்டுப் பக்கத்திலிருந்து பதிவிறக்கலாம்.
+Recent	சமீபத்தியவை
+Show	காட்டு
+Remove background	பின்னணியை அகற்று
+New background	புதிய பின்னணி
+Transparent	ஒளிபுகும்
+saved as PNG	PNG ஆகச் சேமிக்கப்படும்
+White	வெள்ளை
+saved as JPG	JPG ஆகச் சேமிக்கப்படும்
+Light blue	வெளிர் நீலம்
+Light grey	வெளிர் சாம்பல்
+Works best on people, products and pets with a clear outline. Runs on your PC — nothing is uploaded.	தெளிவான வெளிவரைவுள்ள மனிதர்கள், பொருட்கள், செல்லப்பிராணிகளுக்கு மிகச் சிறப்பாக வேலை செய்யும். உங்கள் PC-யிலேயே இயங்கும் — எதுவும் பதிவேற்றப்படாது.
+none	எதுவுமில்லை
+Cutting out {0} of {1}…	{1}-இல் {0} வெட்டப்படுகிறது…
+You removed the background from {0}.	நீங்கள் {0}-இலிருந்து பின்னணியை அகற்றினீர்கள்.
+Images → PDF	படங்கள் → PDF
+Create PDF	PDF உருவாக்கு
+Page size	பக்க அளவு
+Letter	Letter
+Fit image	படத்தைப் பொருத்து
+Margin	ஓரம்
+None	எதுவுமில்லை
+Normal	இயல்பு
+PDF file name	PDF கோப்புப் பெயர்
+One picture per page, in the order above. Use the arrows to reorder.	ஒரு பக்கத்துக்கு ஒரு படம், மேலுள்ள வரிசையில். வரிசையை மாற்ற அம்புகளைப் பயன்படுத்துங்கள்.
+Create PDF from {0}	{0}-இலிருந்து PDF உருவாக்கு
+You made a PDF from {0}.	நீங்கள் {0}-இலிருந்து PDF உருவாக்கினீர்கள்.
+Keep size	அளவை வை
+Pixels	பிக்சல்கள்
+Percent	சதவீதம்
+Presets	முன்னமைவுகள்
+Keep proportions (fit inside this size)	விகிதத்தை வை (இந்த அளவுக்குள் பொருத்து)
+Width (px)	அகலம் (px)
+Height (px)	உயரம் (px)
+Percent of original size	மூல அளவின் சதவீதம்
+Full HD	Full HD
+Square post	சதுர இடுகை
+Story / reel	ஸ்டோரி / ரீல்
+Email friendly	மின்னஞ்சலுக்கு ஏற்றது
+max 1024 px	அதிகபட்சம் 1024 px
+Thumbnail	சிறுபடம்
+max 400 px	அதிகபட்சம் 400 px
+Save as	இப்படிச் சேமி
+Same	ஒரே மாதிரி
+Quality	தரம்
+Lower quality = smaller file. Applies to JPG and WEBP.	குறைந்த தரம் = சிறிய கோப்பு. JPG, WEBP-க்குப் பொருந்தும்.
+Remove hidden info (location, camera details)	மறைந்த தகவல்களை அகற்று (இடம், கேமரா விவரங்கள்)
+Convert images	படங்களை மாற்று
+Compress images	படங்களைச் சுருக்கு
+Resize images	படங்களின் அளவை மாற்று
+Convert & save	மாற்றிச் சேமி
+Compress & save	சுருக்கிச் சேமி
+Resize & save	அளவை மாற்றிச் சேமி
+keep	keep
+You resized {0} to {1} × {2} px{3}.	நீங்கள் {0}-இன் அளவை {1} × {2} px{3} ஆக மாற்றினீர்கள்.
+You resized {0} to {1}%{2}.	நீங்கள் {0}-இன் அளவை {1}%{2} ஆக மாற்றினீர்கள்.
+You converted {0} to {1}.	நீங்கள் {0}-ஐ {1} ஆக மாற்றினீர்கள்.
+You compressed {0} at {1}% quality.	நீங்கள் {0}-ஐ {1}% தரத்தில் சுருக்கினீர்கள்.
+Saving {0} of {1}…	{1}-இல் {0} சேமிக்கப்படுகிறது…
+Nothing was saved.	எதுவும் சேமிக்கப்படவில்லை.
+Saved {0}, {1} failed: {2}	{0} சேமிக்கப்பட்டது, {1} தோல்வியடைந்தது: {2}
+Organise pages	பக்கங்களை ஒழுங்குபடுத்து
+This PDF has a password — enter it to open	இந்த PDF-க்குக் கடவுச்சொல் உள்ளது — திறக்க அதை உள்ளிடவும்
+Rotate selected right	தேர்ந்தெடுத்தவற்றை வலப்புறம் சுழற்று
+Move selected earlier	தேர்ந்தெடுத்தவற்றை முன்னே நகர்த்து
+Move selected later	தேர்ந்தெடுத்தவற்றைப் பின்னே நகர்த்து
+Delete selected	தேர்ந்தெடுத்தவற்றை நீக்கு
+Select all	அனைத்தையும் தேர்ந்தெடு
+Click pages to select them, then rotate, move or delete.	பக்கங்களைத் தேர்ந்தெடுக்க அவற்றைக் கிளிக் செய்து, பின்னர் சுழற்றுங்கள், நகர்த்துங்கள் அல்லது நீக்குங்கள்.
+Save as new PDF	புதிய PDF ஆகச் சேமி
+Show in folder	கோப்புறையில் காட்டு
+Loading pages…	பக்கங்கள் ஏற்றப்படுகின்றன…
+Loading pages… {0} of {1}	பக்கங்கள் ஏற்றப்படுகின்றன… {1}-இல் {0}
+{0} pages.	{0} பக்கங்கள்.
+Enter the PDF's password.	PDF-இன் கடவுச்சொல்லை உள்ளிடவும்.
+Couldn't open this PDF: {0}	இந்த PDF-ஐத் திறக்க முடியவில்லை: {0}
+Page {0}	பக்கம் {0}
+Bd	Bd
+A PDF needs at least one page.	ஒரு PDF-க்குக் குறைந்தது ஒரு பக்கம் தேவை.
+{0} pages left. Nothing is changed until you save.	{0} பக்கங்கள் மீதம். நீங்கள் சேமிக்கும் வரை எதுவும் மாறாது.
+You reorganised the pages of a PDF.	நீங்கள் ஒரு PDF-இன் பக்கங்களை மறுஒழுங்கு செய்தீர்கள்.
+Passport photo	கடவுச்சீட்டுப் புகைப்படம்
+a photo	ஒரு புகைப்படம்
+Save passport photo	கடவுச்சீட்டுப் புகைப்படத்தைச் சேமி
+Country / document	நாடு / ஆவணம்
+Custom size	தனிப்பயன் அளவு
+enter mm	mm உள்ளிடவும்
+Width (mm)	அகலம் (mm)
+Height (mm)	உயரம் (mm)
+Preview	முன்னோட்டம்
+Add a photo to see the preview.	முன்னோட்டத்தைப் பார்க்க ஒரு புகைப்படத்தைச் சேர்க்கவும்.
+Up / down	மேலே / கீழே
+Left / right	இடம் / வலம்
+Reset	மீட்டமை
+Background	பின்னணி
+Keep	வை
+Output	வெளியீடு
+Digital file	டிஜிட்டல் கோப்பு
+4×6 in sheet	4×6 அங்குலத் தாள்
+A4 sheet	A4 தாள்
+Print sheets fit as many copies as possible, at 300 dpi, with thin cutting lines. Always check the official requirements before you submit — they can change.	அச்சுத் தாள்களில் 300 dpi-இல், மெல்லிய வெட்டுக் கோடுகளுடன் முடிந்தவரை அதிக நகல்கள் பொருத்தப்படும். சமர்ப்பிக்கும் முன் அதிகாரப்பூர்வத் தேவைகளை எப்போதும் சரிபார்க்கவும் — அவை மாறலாம்.
+{0} × {1} mm	{0} × {1} mm
+Opening photo…	புகைப்படம் திறக்கப்படுகிறது…
+Finding the face…	முகம் தேடப்படுகிறது…
+Removing the background…	பின்னணி அகற்றப்படுகிறது…
+Face found and centred.	முகம் கண்டுபிடிக்கப்பட்டு நடுவில் வைக்கப்பட்டது.
+No face found — use the sliders to position it.	முகம் கிடைக்கவில்லை — அதை வைக்க ஸ்லைடர்களைப் பயன்படுத்துங்கள்.
+(Background tool not installed.)	(பின்னணிக் கருவி நிறுவப்படவில்லை.)
+The background tool isn't installed. Choose 'Keep' background, or reinstall KUDUCK.	பின்னணிக் கருவி நிறுவப்படவில்லை. "வை" பின்னணியைத் தேர்ந்தெடுங்கள், அல்லது KUDUCK-ஐ மீண்டும் நிறுவுங்கள்.
+digital	digital
+custom	custom
+Saved {0} ({1}, 300 dpi).	{0} சேமிக்கப்பட்டது ({1}, 300 dpi).
+You made a {0} photo ({1}).	நீங்கள் ஒரு {0} புகைப்படத்தை உருவாக்கினீர்கள் ({1}).
+Merge PDFs	PDF-களை இணை
+Merge	இணை
+Output file name	வெளியீட்டுக் கோப்புப் பெயர்
+Files are joined top to bottom. Use the arrows to change the order.	கோப்புகள் மேலிருந்து கீழாக இணைக்கப்படும். வரிசையை மாற்ற அம்புகளைப் பயன்படுத்துங்கள்.
+Merge {0} files	{0} கோப்புகளை இணை
+Add at least 2 PDFs	குறைந்தது 2 PDF-களைச் சேர்க்கவும்
+You merged {0} PDFs into one.	நீங்கள் {0} PDF-களை ஒன்றாக இணைத்தீர்கள்.
+Split PDF	PDF-ஐப் பிரி
+Split	பிரி
+How to split	எப்படிப் பிரிப்பது
+Every page	ஒவ்வொரு பக்கமும்
+Page ranges	பக்க வரம்புகள்
+Every N pages	ஒவ்வொரு N பக்கங்களுக்கும்
+1-3, 4-end	1-3, 4-end
+Ranges (one file per range)	வரம்புகள் (ஒவ்வொரு வரம்புக்கும் ஒரு கோப்பு)
+Example: 1-3, 5, 8-end	எடுத்துக்காட்டு: 1-3, 5, 8-end
+Pages per file	ஒரு கோப்புக்கான பக்கங்கள்
+This PDF has {0}.	இந்த PDF-இல் {0} உள்ளன.
+Couldn't read this PDF.	இந்த PDF-ஐப் படிக்க முடியவில்லை.
+Check the ranges — pages go from 1 to {0}.	வரம்புகளைச் சரிபார்க்கவும் — பக்கங்கள் 1 முதல் {0} வரை.
+You split a PDF into ranges {0}.	நீங்கள் ஒரு PDF-ஐ {0} வரம்புகளாகப் பிரித்தீர்கள்.
+You split a PDF every {0}.	நீங்கள் ஒரு PDF-ஐ ஒவ்வொரு {0}-க்கும் பிரித்தீர்கள்.
+You split a PDF into single pages.	நீங்கள் ஒரு PDF-ஐத் தனிப் பக்கங்களாகப் பிரித்தீர்கள்.
+Compress PDF	PDF-ஐச் சுருக்கு
+Compress	சுருக்கு
+Compression	சுருக்கம்
+Light	வெளிர்
+best quality	சிறந்த தரம்
+Strong	வலுவானது
+smallest file	மிகச் சிறிய கோப்பு
+Shrinks the photos inside the PDF. Text stays sharp. PDFs that are mostly text may not get much smaller.	PDF-க்குள் உள்ள புகைப்படங்களைச் சுருக்கும். உரை கூர்மையாகவே இருக்கும். பெரும்பாலும் உரையுள்ள PDF-கள் பெரிதாகச் சிறியதாகாமல் இருக்கலாம்.
+medium	நடுத்தரம்
+Compressing {0} of {1}…	{1}-இல் {0} சுருக்கப்படுகிறது…
+Done: {0} → {1} ({2}% smaller).	முடிந்தது: {0} → {1} ({2}% சிறியது).
+Done, but this PDF couldn't be made much smaller.	முடிந்தது, ஆனால் இந்த PDF-ஐப் பெரிதாகச் சிறியதாக்க முடியவில்லை.
+You compressed {0} ({1}).	நீங்கள் {0}-ஐச் சுருக்கினீர்கள் ({1}).
+light	வெளிர்
+strong	வலுவாக
+Lock / Unlock PDF	PDF-ஐப் பூட்டு / திற
+Lock	பூட்டு
+Action	செயல்
+Add a password	கடவுச்சொல்லைச் சேர்
+Remove a password	கடவுச்சொல்லை அகற்று
+Password	கடவுச்சொல்
+Type it again	மீண்டும் தட்டச்சு செய்
+To remove a password you need to know it. KUDUCK doesn't store passwords.	கடவுச்சொல்லை அகற்ற அது உங்களுக்குத் தெரிந்திருக்க வேண்டும். KUDUCK கடவுச்சொற்களைச் சேமிப்பதில்லை.
+Unlock	திற
+{0} {1} files	{0} {1} கோப்புகள்
+Enter a password.	ஒரு கடவுச்சொல்லை உள்ளிடவும்.
+The two passwords don't match.	இரண்டு கடவுச்சொற்களும் பொருந்தவில்லை.
+Unlocked {0}.	{0} திறக்கப்பட்டது.
+Locked {0}.	{0} பூட்டப்பட்டது.
+You removed the password from {0}.	நீங்கள் {0}-இலிருந்து கடவுச்சொல்லை அகற்றினீர்கள்.
+You password-protected {0}.	நீங்கள் {0}-ஐக் கடவுச்சொல்லால் பாதுகாத்தீர்கள்.
+unlock	unlock
+lock	lock
+PDF → Excel	PDF → Excel
+PDF → Word	PDF → Word
+Convert	மாற்று
+Password (only if the PDF has one)	கடவுச்சொல் (PDF-க்கு இருந்தால் மட்டும்)
+Tables become spreadsheet rows, one sheet per page. Works with PDFs that contain real text.	அட்டவணைகள் விரிதாள் வரிசைகளாகும், ஒவ்வொரு பக்கத்துக்கும் ஒரு தாள். உண்மையான உரையுள்ள PDF-களுடன் வேலை செய்யும்.
+Keeps text, headings, tables and pictures. Works with PDFs that contain real text — for scans use Scan → Text.	உரை, தலைப்புகள், அட்டவணைகள், படங்களை வைத்திருக்கும். உண்மையான உரையுள்ள PDF-களுடன் வேலை செய்யும் — ஸ்கேன்களுக்கு Scan → Text பயன்படுத்துங்கள்.
+Converting {0} of {1}… (large files take a while)	{1}-இல் {0} மாற்றப்படுகிறது… (பெரிய கோப்புகளுக்குச் சிறிது நேரம் ஆகும்)
+.xlsx	.xlsx
+.docx	.docx
+Converted {0} files.	{0} கோப்புகள் மாற்றப்பட்டன.
+Excel	Excel
+Word	Word
+Word → PDF	Word → PDF
+Word files	Word கோப்புகள்
+Convert to PDF	PDF ஆக மாற்று
+Uses Microsoft Word on this PC, so the PDF looks exactly like your document.	இந்த PC-யிலுள்ள Microsoft Word-ஐப் பயன்படுத்துகிறது, எனவே PDF உங்கள் ஆவணம் போலவே இருக்கும்.
+Uses LibreOffice on this PC.	இந்த PC-யிலுள்ள LibreOffice-ஐப் பயன்படுத்துகிறது.
+Needs Microsoft Word or the free LibreOffice installed on this PC.	இந்த PC-யில் Microsoft Word அல்லது இலவச LibreOffice நிறுவப்பட்டிருக்க வேண்டும்.
+Converting {0} of {1}…	{1}-இல் {0} மாற்றப்படுகிறது…
+You turned {0} into PDF.	நீங்கள் {0}-ஐ PDF ஆக மாற்றினீர்கள்.
+Word file	Word கோப்பு
+Scan → Text	Scan → Text
+scans (images or PDFs)	ஸ்கேன்கள் (படங்கள் அல்லது PDF-கள்)
+Scans	ஸ்கேன்கள்
+Read text	உரையைப் படி
+Also make a PDF you can search and copy text from	தேடவும் உரையை நகலெடுக்கவும் கூடிய PDF-ஐயும் உருவாக்கு
+Reads the text from scanned pages and photos of documents, shows it here to copy, and saves it as a .txt file. The searchable PDF looks the same as the scan, but you can select and copy its words in any PDF viewer. Uses the text recognition built into Windows, in your Windows display languages.	ஸ்கேன் செய்த பக்கங்கள், ஆவணப் புகைப்படங்களிலிருந்து உரையைப் படித்து, நகலெடுக்க இங்கே காட்டி, .txt கோப்பாகச் சேமிக்கும். தேடக்கூடிய PDF ஸ்கேன் போலவே தோன்றும், ஆனால் எந்த PDF பார்வையாளரிலும் அதன் சொற்களைத் தேர்ந்தெடுத்து நகலெடுக்கலாம். உங்கள் Windows காட்சி மொழிகளில் Windows-இல் உள்ளமைந்த உரை அறிதலைப் பயன்படுத்துகிறது.
+Copy all	அனைத்தையும் நகலெடு
+The text is copied. Paste it anywhere with Ctrl+V.	உரை நகலெடுக்கப்பட்டது. Ctrl+V மூலம் எங்கு வேண்டுமானாலும் ஒட்டவும்.
+The clipboard is busy. Try again.	கிளிப்போர்டு பயன்பாட்டில் உள்ளது. மீண்டும் முயற்சிக்கவும்.
+The text read	படிக்கப்பட்ட உரை
+Reading {0} of {1}…	{1}-இல் {0} படிக்கப்படுகிறது…
+Saved {0} and {1}. The text is below to copy.	{0}, {1} சேமிக்கப்பட்டன. நகலெடுக்க உரை கீழே உள்ளது.
+text file	உரைக் கோப்பு
+searchable PDF	தேடக்கூடிய PDF
+Saved {0}. The text is below to copy.	{0} சேமிக்கப்பட்டது. நகலெடுக்க உரை கீழே உள்ளது.
+You read the text from {0}.	நீங்கள் {0}-இலிருந்து உரையைப் படித்தீர்கள்.
+Look	பார்
+Dark mode	இருண்ட முறை
+Keep KUDUCK on top of other windows	KUDUCK-ஐ மற்ற சாளரங்களுக்கு மேலே வை
+Language	மொழி
+The duck	வாத்து
+KUDUCK always stays in the icon by the clock. The duck is a shortcut on the desktop: click it to open the tools, drag it anywhere, or drop files on it.	KUDUCK எப்போதும் கடிகாரத்துக்கு அருகிலுள்ள குறியில் இருக்கும். வாத்து டெஸ்க்டாப்பில் ஒரு குறுக்குவழி: கருவிகளைத் திறக்க அதைக் கிளிக் செய்யுங்கள், எங்கு வேண்டுமானாலும் இழுங்கள், அல்லது அதன் மீது கோப்புகளை இழுத்து விடுங்கள்.
+Windows	Windows
+Start KUDUCK when Windows starts	Windows தொடங்கும்போது KUDUCK-ஐத் தொடங்கு
+Couldn't change this setting.	இந்த அமைப்பை மாற்ற முடியவில்லை.
+Where to save results	முடிவுகளை எங்கே சேமிப்பது
+Next to the original	மூலத்துக்கு அருகில்
+A folder I choose	நான் தேர்ந்தெடுக்கும் கோப்புறையில்
+next	next
+folder	folder
+No folder chosen	கோப்புறை தேர்ந்தெடுக்கப்படவில்லை
+Choose…	தேர்ந்தெடு…
+Save KUDUCK results to	KUDUCK முடிவுகளை இங்கே சேமி
+If KUDUCK can't save in a folder (for example Program Files), choose another folder or run KUDUCK as administrator.	ஒரு கோப்புறையில் (எ.கா. Program Files) KUDUCK-ஆல் சேமிக்க முடியாவிட்டால், வேறு கோப்புறையைத் தேர்ந்தெடுங்கள் அல்லது KUDUCK-ஐ நிர்வாகியாக இயக்குங்கள்.
+Updates	புதுப்பிப்புகள்
+Tell me when a new version is out	புதிய பதிப்பு வெளிவரும்போது எனக்குச் சொல்
+Check now	இப்போது சரிபார்
+You have version {0}.	உங்களிடம் பதிப்பு {0} உள்ளது.
+Checking…	சரிபார்க்கிறது…
+Version {0} is ready: see the home screen.	பதிப்பு {0} தயார்: முகப்புத் திரையைப் பாருங்கள்.
+You're up to date ({0}).	நீங்கள் புதுப்பித்த நிலையில் உள்ளீர்கள் ({0}).
+About	பற்றி
+Image & PDF tools, one duck away.	படம் மற்றும் PDF கருவிகள், ஒரு வாத்து தூரத்தில்.
+Version	பதிப்பு
+Made by	Made by
+Azeem, with Claude and ♥	Azeem, with Claude and ♥
+Releases & source code	வெளியீடுகளும் மூலக் குறியீடும்
+Built with open-source parts: Magick.NET, PDFsharp, ONNX Runtime, the U²-Net model, pdfplumber, python-docx and openpyxl. Details are in the licence files installed with KUDUCK.	திறந்த மூலப் பகுதிகளால் உருவாக்கப்பட்டது: Magick.NET, PDFsharp, ONNX Runtime, U²-Net மாதிரி, pdfplumber, python-docx, openpyxl. விவரங்கள் KUDUCK-உடன் நிறுவப்படும் உரிமக் கோப்புகளில் உள்ளன.
+{0} ({1} files)	{0} ({1} கோப்புகள்)
+Working…	செய்கிறது…
+Done.	முடிந்தது.
+Resize	அளவு மாற்று
+Passport	கடவுச்சீட்டு
+Remove BG	பின்னணி நீக்கு
+Pages	பக்கங்கள்
+Lock / Unlock	பூட்டு / திற
+Fill form	படிவம் நிரப்பு
+merge	merge
+pages	pages
+Kept on top (click to release)	மேலே வைக்கப்பட்டுள்ளது (விடுவிக்கக் கிளிக் செய்யவும்)
+Keep on top	மேலே வை
+{0} image	{0} படம்
+{0} images	{0} படங்கள்
+{0} page	{0} பக்கம்
+{0} pages	{0} பக்கங்கள்
+{0} file	{0} கோப்பு
+{0} files	{0} கோப்புகள்
+{0} PDF	{0} PDF
+{0} PDFs	{0} PDF-கள்
+{0} Word file	{0} Word கோப்பு
+{0} Word files	{0} Word கோப்புகள்
+{0} text file	{0} உரைக் கோப்பு
+{0} text files	{0} உரைக் கோப்புகள்
+{0} searchable PDF	{0} தேடக்கூடிய PDF
+{0} searchable PDFs	{0} தேடக்கூடிய PDF-கள்
+{0} scan	{0} ஸ்கேன்
+{0} scans	{0} ஸ்கேன்கள்
+recommended	பரிந்துரைக்கப்படுகிறது
+Hi! Click me for image and PDF tools.	வணக்கம்! படம் மற்றும் PDF கருவிகளுக்கு என்னைக் கிளிக் செய்யுங்கள்.
+Hide this suggestion	இந்தப் பரிந்துரையை மறை
+KUDUCK — click to open, drag to move	KUDUCK — திறக்கக் கிளிக் செய்யுங்கள், நகர்த்த இழுங்கள்
+Back	பின்செல்
+Back to the duck	வாத்துக்குத் திரும்பு
