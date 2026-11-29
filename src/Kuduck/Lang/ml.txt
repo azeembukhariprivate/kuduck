@@ -214,7 +214,7 @@ Move selected earlier	തിരഞ്ഞെടുത്തവ മുന്നോ
 Move selected later	തിരഞ്ഞെടുത്തവ പിന്നോട്ട് നീക്കുക
 Delete selected	തിരഞ്ഞെടുത്തവ ഇല്ലാതാക്കുക
 Select all	എല്ലാം തിരഞ്ഞെടുക്കുക
-Click pages to select them, then rotate, move or delete.	പേജുകൾ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക, പിന്നെ തിരിക്കുക, നീക്കുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക.
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	പേജുകൾ തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക, പിന്നെ തിരിക്കുക, നീക്കുക അല്ലെങ്കിൽ ഇല്ലാതാക്കുക. അല്ലെങ്കിൽ ഒരു പേജ് അത് വരേണ്ട ഇടത്തേക്ക് വലിച്ചിടുക.
 Save as new PDF	പുതിയ PDF ആയി സേവ് ചെയ്യുക
 Show in folder	ഫോൾഡറിൽ കാണിക്കുക
 Loading pages…	പേജുകൾ ലോഡ് ചെയ്യുന്നു…
@@ -481,3 +481,4 @@ You made {0} from {1}.	നിങ്ങൾ {1}-ൽ നിന്ന് {0} ഉണ�
 PDF → Images	PDF → ചിത്രങ്ങൾ
 {0} picture	{0} ചിത്രം
 {0} pictures	{0} ചിത്രങ്ങൾ
+Moved. Nothing is changed until you save.	മാറ്റി. സേവ് ചെയ്യുന്നതുവരെ ഒന്നും മാറില്ല.

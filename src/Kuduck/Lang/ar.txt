@@ -214,7 +214,7 @@ Move selected earlier	تقديم المحدد
 Move selected later	تأخير المحدد
 Delete selected	حذف المحدد
 Select all	تحديد الكل
-Click pages to select them, then rotate, move or delete.	انقر على الصفحات لتحديدها، ثم دوّرها أو انقلها أو احذفها.
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	انقر على الصفحات لتحديدها، ثم دوّرها أو انقلها أو احذفها. أو اسحب صفحة إلى حيث يجب أن تكون.
 Save as new PDF	الحفظ كملف PDF جديد
 Show in folder	إظهار في المجلد
 Loading pages…	جارٍ تحميل الصفحات…
@@ -481,3 +481,4 @@ You made {0} from {1}.	أنشأت {0} من {1}.
 PDF → Images	PDF ← صور
 {0} picture	{0} صورة
 {0} pictures	{0} صور
+Moved. Nothing is changed until you save.	نُقلت. لا يتغير شيء حتى تحفظ.

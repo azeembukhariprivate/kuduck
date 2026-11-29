@@ -214,7 +214,7 @@ Move selected earlier	Mover las seleccionadas antes
 Move selected later	Mover las seleccionadas después
 Delete selected	Eliminar las seleccionadas
 Select all	Seleccionar todo
-Click pages to select them, then rotate, move or delete.	Haz clic en las páginas para seleccionarlas y luego gíralas, muévelas o elimínalas.
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	Haz clic en las páginas para seleccionarlas y luego gíralas, muévelas o elimínalas. O arrastra una página a donde debe ir.
 Save as new PDF	Guardar como PDF nuevo
 Show in folder	Mostrar en la carpeta
 Loading pages…	Cargando páginas…
@@ -481,3 +481,4 @@ You made {0} from {1}.	Creaste {0} a partir de {1}.
 PDF → Images	PDF → Imágenes
 {0} picture	{0} imagen
 {0} pictures	{0} imágenes
+Moved. Nothing is changed until you save.	Movida. No se cambia nada hasta que guardes.

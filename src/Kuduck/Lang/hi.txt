@@ -214,7 +214,7 @@ Move selected earlier	चुने हुए पहले ले जाएँ
 Move selected later	चुने हुए बाद में ले जाएँ
 Delete selected	चुने हुए हटाएँ
 Select all	सभी चुनें
-Click pages to select them, then rotate, move or delete.	पेज चुनने के लिए उन पर क्लिक करें, फिर घुमाएँ, ले जाएँ या हटाएँ।
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	पेज चुनने के लिए उन पर क्लिक करें, फिर घुमाएँ, ले जाएँ या हटाएँ। या किसी पेज को खींचकर वहाँ ले जाएँ जहाँ उसे होना चाहिए।
 Save as new PDF	नए PDF के रूप में सहेजें
 Show in folder	फ़ोल्डर में दिखाएँ
 Loading pages…	पेज लोड हो रहे हैं…
@@ -481,3 +481,4 @@ You made {0} from {1}.	आपने {1} से {0} बनाईं।
 PDF → Images	PDF → तस्वीरें
 {0} picture	{0} तस्वीर
 {0} pictures	{0} तस्वीरें
+Moved. Nothing is changed until you save.	जगह बदल दी गई। सेव करने तक कुछ नहीं बदलता।

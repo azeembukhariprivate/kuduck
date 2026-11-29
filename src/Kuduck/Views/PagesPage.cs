@@ -90,7 +90,7 @@ namespace Kuduck.Views
             };
             _toolbar.Children.Add(all);
             body.Children.Add(_toolbar);
-            body.Children.Add(Ui.Hint("Click pages to select them, then rotate, move or delete."));
+            body.Children.Add(Ui.Hint("Click pages to select them, then rotate, move or delete. Or drag a page to where it should go."));
             body.Children.Add(_grid);
 
             ScrollViewer scroll = new ScrollViewer { VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Content = body };
@@ -226,8 +226,80 @@ namespace Kuduck.Views
                 System.Windows.Automation.AutomationProperties.SetName(tile, Lang.T("Page {0}", pos + 1));
                 tile.Checked += (s, e) => item.Selected = true;
                 tile.Unchecked += (s, e) => item.Selected = false;
+                Draggable(tile, item);
                 _grid.Children.Add(tile);
             }
+        }
+
+        /// <summary>Where the mouse went down on a page, to tell a click from the start of a drag.</summary>
+        private Point _pressedAt;
+        /// <summary>The page the mouse went down on (null when none).</summary>
+        private PageItem _pressed;
+
+        /// <summary>
+        /// Lets a page be dragged onto another: it goes before that page, or after it when dropped on its right half.
+        /// When the page dragged is one of the chosen ones, all the chosen pages move together.
+        /// </summary>
+        private void Draggable(ToggleButton tile, PageItem item)
+        {
+            tile.AllowDrop = true;
+            tile.PreviewMouseLeftButtonDown += (s, e) =>
+            {
+                _pressed = item;
+                _pressedAt = e.GetPosition(_grid);
+            };
+            tile.PreviewMouseMove += (s, e) =>
+            {
+                if (_pressed != item || e.LeftButton != System.Windows.Input.MouseButtonState.Pressed) return;
+                Vector moved = e.GetPosition(_grid) - _pressedAt;
+                if (Math.Abs(moved.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(moved.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+                _pressed = null;
+                tile.Opacity = 0.5;
+                try { DragDrop.DoDragDrop(tile, new DataObject(typeof(PageItem), item), DragDropEffects.Move); }
+                finally { tile.Opacity = 1; }
+            };
+            tile.PreviewMouseLeftButtonUp += (s, e) => _pressed = null;
+            tile.DragOver += (s, e) =>
+            {
+                e.Effects = e.Data.GetDataPresent(typeof(PageItem)) ? DragDropEffects.Move : DragDropEffects.None;
+                bool after = e.GetPosition(tile).X > tile.ActualWidth / 2;
+                ShowDropSide(tile, after); // a glow on the side the page will go
+                e.Handled = true;
+            };
+            tile.DragLeave += (s, e) => ShowDropSide(tile, null);
+            tile.Drop += (s, e) =>
+            {
+                ShowDropSide(tile, null);
+                if (!(e.Data.GetData(typeof(PageItem)) is PageItem dragged)) return;
+                bool after = e.GetPosition(tile).X > tile.ActualWidth / 2;
+                MovePages(dragged, item, after);
+                e.Handled = true;
+            };
+        }
+
+        /// <summary>Shows on which side of a page a dragged page would go (null: none).</summary>
+        private static void ShowDropSide(ToggleButton tile, bool? after)
+        {
+            tile.Margin = after == null ? new Thickness(0, 0, 6, 6) : after == true ? new Thickness(0, 0, 2, 6) : new Thickness(4, 0, 6, 6);
+            tile.Effect = after == null ? null : new System.Windows.Media.Effects.DropShadowEffect
+            {
+                Color = ((SolidColorBrush)Application.Current.FindResource("PdfAccentBrush")).Color,
+                ShadowDepth = 0, BlurRadius = 10, Opacity = 0.9, Direction = after == true ? 0 : 180
+            };
+        }
+
+        /// <summary>Moves a dragged page (and the other chosen pages, when it's one of them) next to another.</summary>
+        private void MovePages(PageItem dragged, PageItem onto, bool after)
+        {
+            List<int> moving = dragged.Selected
+                ? _pages.Select((p, i) => (p, i)).Where(x => x.p.Selected).Select(x => x.i).ToList()
+                : new List<int> { _pages.IndexOf(dragged) };
+            int target = _pages.IndexOf(onto);
+            List<PageItem> order = PageOrder.Move(_pages, moving, target, after);
+            if (order.SequenceEqual(_pages)) return;
+            _pages = order;
+            RenderGrid();
+            SetStatus(Lang.T("Moved. Nothing is changed until you save."));
         }
 
         /// <summary>How a page's tile looks, made once.</summary>

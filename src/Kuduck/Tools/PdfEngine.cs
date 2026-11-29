@@ -21,6 +21,26 @@ namespace Kuduck.Tools
         public int Rotate { get; set; }
     }
 
+    /// <summary>Putting pages in a new order by dragging.</summary>
+    public static class PageOrder
+    {
+        /// <summary>
+        /// The order after dragging: the pages at <paramref name="moving"/> (positions, in any order; kept in their own
+        /// order) are taken out and put just before the page at <paramref name="target"/>, or just after it when
+        /// <paramref name="after"/>. Dropping onto one of the pages being moved changes nothing.
+        /// </summary>
+        public static List<T> Move<T>(IList<T> pages, IEnumerable<int> moving, int target, bool after)
+        {
+            var take = new HashSet<int>((moving ?? Enumerable.Empty<int>()).Where(i => i >= 0 && i < pages.Count));
+            if (take.Count == 0 || target < 0 || target >= pages.Count || take.Contains(target)) return pages.ToList();
+            var moved = pages.Where((p, i) => take.Contains(i)).ToList();
+            var rest = pages.Where((p, i) => !take.Contains(i)).ToList();
+            var at = rest.IndexOf(pages[target]) + (after ? 1 : 0);
+            rest.InsertRange(at, moved);
+            return rest;
+        }
+    }
+
     public static class PdfEngine
     {
         /// <summary>Opens a PDF to copy its pages from (with its password when it has one).</summary>

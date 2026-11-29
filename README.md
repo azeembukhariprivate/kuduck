@@ -39,7 +39,7 @@ again?”) so repeat jobs take one click.
 - **PDF → Word**, **PDF → Excel**, **Word → PDF**
 - **PDF → Images** — every page or the pages you choose, as JPG or PNG, sharp enough for the screen or for printing;
   each PDF's pictures go into a folder of their own next to it (works with locked PDFs too, given the password)
-- **Pages** — rotate, reorder and delete pages with thumbnails
+- **Pages** — rotate, reorder and delete pages with thumbnails; drag a page (or all the chosen ones) to where it should go
 - **Lock / Unlock** — add or remove a password (locked PDFs use AES-256 encryption)
 - **Scan → Text** — read the text from scanned PDFs and photos (OCR), shown in the window to copy, saved as a .txt file, and (if you like) as a PDF that looks like the scan but whose words you can search, select and copy in any PDF viewer
 - **Fill form** — fill in a PDF form's boxes, ticks and lists; the filled-in copy stays a form

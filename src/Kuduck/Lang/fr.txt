@@ -214,7 +214,7 @@ Move selected earlier	Avancer la sélection
 Move selected later	Reculer la sélection
 Delete selected	Supprimer la sélection
 Select all	Tout sélectionner
-Click pages to select them, then rotate, move or delete.	Cliquez sur les pages pour les sélectionner, puis faites-les pivoter, déplacez-les ou supprimez-les.
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	Cliquez sur les pages pour les sélectionner, puis faites-les pivoter, déplacez-les ou supprimez-les. Ou faites glisser une page là où elle doit aller.
 Save as new PDF	Enregistrer comme nouveau PDF
 Show in folder	Afficher dans le dossier
 Loading pages…	Chargement des pages…
@@ -481,3 +481,4 @@ You made {0} from {1}.	Vous avez créé {0} à partir de {1}.
 PDF → Images	PDF → Images
 {0} picture	{0} image
 {0} pictures	{0} images
+Moved. Nothing is changed until you save.	Déplacée. Rien n'est modifié tant que vous n'enregistrez pas.

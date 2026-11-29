@@ -46,6 +46,8 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
 - PDF to images (1.6): `Tools/PdfPictures.cs` (`Pages` from "1-3, 5, 8-end" via `PdfEngine.ParseRanges`, `PixelWidth` from
   the page's width at 96/150/300 dpi, at most 10000 px; "name pages\name page 01.jpg", names in English; `Save` keeps the
   dpi in the picture); `WinRt.RenderPageAtDpiAsync` draws a page with Windows' PDF reader; `Views/PdfToImagesPage.cs`.
+- Dragging pages (1.7): `PageOrder.Move` in `Tools/PdfEngine.cs` (the pages moved keep their own order, before or after
+  the page dropped on; nothing changes when dropped on one of them); `PagesPage.Draggable` (left or right half of a tile).
 - `tests/Kuduck.Tests` makes real images and PDFs and checks every tool; see "Build it yourself" in the README for the
   full installer steps.
 

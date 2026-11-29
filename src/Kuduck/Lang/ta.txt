@@ -214,7 +214,7 @@ Move selected earlier	தேர்ந்தெடுத்தவற்றை ம
 Move selected later	தேர்ந்தெடுத்தவற்றைப் பின்னே நகர்த்து
 Delete selected	தேர்ந்தெடுத்தவற்றை நீக்கு
 Select all	அனைத்தையும் தேர்ந்தெடு
-Click pages to select them, then rotate, move or delete.	பக்கங்களைத் தேர்ந்தெடுக்க அவற்றைக் கிளிக் செய்து, பின்னர் சுழற்றுங்கள், நகர்த்துங்கள் அல்லது நீக்குங்கள்.
+Click pages to select them, then rotate, move or delete. Or drag a page to where it should go.	பக்கங்களைத் தேர்ந்தெடுக்க அவற்றைக் கிளிக் செய்து, பின்னர் சுழற்றுங்கள், நகர்த்துங்கள் அல்லது நீக்குங்கள். அல்லது ஒரு பக்கத்தை அது இருக்க வேண்டிய இடத்திற்கு இழுத்து விடுங்கள்.
 Save as new PDF	புதிய PDF ஆகச் சேமி
 Show in folder	கோப்புறையில் காட்டு
 Loading pages…	பக்கங்கள் ஏற்றப்படுகின்றன…
@@ -481,3 +481,4 @@ You made {0} from {1}.	நீங்கள் {1}-இலிருந்து {0}
 PDF → Images	PDF → படங்கள்
 {0} picture	{0} படம்
 {0} pictures	{0} படங்கள்
+Moved. Nothing is changed until you save.	நகர்த்தப்பட்டது. சேமிக்கும் வரை எதுவும் மாறாது.

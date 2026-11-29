@@ -187,6 +187,25 @@ namespace Kuduck.Tests
             Check(refused, "no mark chosen: nothing is saved");
         }
 
+        // ---------------------------------------------------------------- pages in order by dragging
+
+        /// <summary>Dragging pages: one page, or the chosen ones together, before or after another.</summary>
+        private static void TestPagesMovedByDragging()
+        {
+            var pages = new List<string> { "1", "2", "3", "4", "5", "6" };
+            string Order(IEnumerable<string> p) => string.Join(",", p);
+            Equal("1,2,5,3,4,6", Order(PageOrder.Move(pages, new[] { 4 }, 2, false)), "page 5 dropped before page 3");
+            Equal("1,2,3,5,4,6", Order(PageOrder.Move(pages, new[] { 4 }, 2, true)), "page 5 dropped after page 3");
+            Equal("2,3,4,5,6,1", Order(PageOrder.Move(pages, new[] { 0 }, 5, true)), "the first page to the end");
+            Equal("6,1,2,3,4,5", Order(PageOrder.Move(pages, new[] { 5 }, 0, false)), "the last page to the front");
+            Equal("1,3,2,5,4,6", Order(PageOrder.Move(PageOrder.Move(pages, new[] { 1 }, 2, true), new[] { 3 }, 4, true)), "two drags one after the other");
+            Equal("2,4,1,3,5,6", Order(PageOrder.Move(pages, new[] { 4, 0, 2 }, 3, true)), "the chosen pages move together, in their own order");
+            Equal(Order(pages), Order(PageOrder.Move(pages, new[] { 1, 2 }, 2, false)), "dropped onto one of the pages being moved: nothing changes");
+            Equal(Order(pages), Order(PageOrder.Move(pages, new int[0], 2, false)), "nothing being moved");
+            Equal(Order(pages), Order(PageOrder.Move(pages, new[] { 9 }, 2, false)), "a page that isn't there");
+            Equal("1,2,3,4,5,6", Order(pages), "the list given isn't changed");
+        }
+
         // ---------------------------------------------------------------- PDF pages as pictures
 
         /// <summary>Which pages, how wide, what they're called and where they go; a drawn page saved as JPG and PNG.</summary>
