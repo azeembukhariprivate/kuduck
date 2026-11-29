@@ -68,7 +68,8 @@ namespace Kuduck.Views
         /// <summary>Checks the pages wanted can be read at all.</summary>
         protected override string Validate()
         {
-            if (_which.Value == "some" && PdfEngine.ParseRanges(_ranges.Text, 10000) == null // any PDF up to 10,000 pages: "8-end" lists a sensible number)
+            // Checked against a PDF of 10,000 pages, so "8-end" lists a sensible number of pages.
+            if (_which.Value == "some" && PdfEngine.ParseRanges(_ranges.Text, 10000) == null)
                 return Lang.T("Check the pages: for example 1-3, 5, 8-end.");
             return null;
         }
