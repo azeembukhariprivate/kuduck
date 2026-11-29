@@ -419,3 +419,41 @@ Hide this suggestion	Diesen Vorschlag ausblenden
 KUDUCK — click to open, drag to move	KUDUCK — klicken zum Öffnen, ziehen zum Verschieben
 Back	Zurück
 Back to the duck	Zurück zur Ente
+Choose the words or the picture for the watermark first.	Wählen Sie zuerst die Wörter oder das Bild für das Wasserzeichen.
+Watermark	Wasserzeichen
+Watermark photos	Fotos mit Wasserzeichen
+Watermark & save	Wasserzeichen setzen und speichern
+Words	Wörter
+A picture (logo)	Ein Bild (Logo)
+Black	Schwarz
+Colour	Farbe
+A PNG with a see-through background looks best.	Ein PNG mit durchsichtigem Hintergrund sieht am besten aus.
+Where	Wo
+Top left	Oben links
+Top	Oben
+Top right	Oben rechts
+Left	Links
+Middle	Mitte
+Right	Rechts
+Bottom left	Unten links
+Bottom	Unten
+Bottom right	Unten rechts
+Repeat it across the whole photo	Über das ganze Foto wiederholen
+Size (of the photo's width)	Größe (von der Breite des Fotos)
+Strength (lower shows more of the photo)	Stärke (weniger lässt mehr vom Foto sehen)
+Add photos to see how the first one will look.	Fügen Sie Fotos hinzu, um zu sehen, wie das erste aussehen wird.
+Also make them smaller	Auch verkleinern
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	Die längste Seite, zum Teilen. Kleinere Fotos werden nie vergrößert.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	Kopien mit Wasserzeichen werden neben den Fotos gespeichert ("name_watermarked"); die Fotos selbst bleiben, wie sie sind.
+That picture couldn't be opened: {0}	Dieses Bild konnte nicht geöffnet werden: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	Wählen Sie ein Bild für das Wasserzeichen.
+Type the words for the watermark.	Geben Sie die Wörter für das Wasserzeichen ein.
+How the photo will look.	So wird das Foto aussehen.
+How the first photo will look; the others get the same.	So wird das erste Foto aussehen; die anderen bekommen dasselbe.
+Choose a picture for the watermark first.	Wählen Sie zuerst ein Bild für das Wasserzeichen.
+Type the words for the watermark first.	Geben Sie zuerst die Wörter für das Wasserzeichen ein.
+You put a watermark on {0}.	Sie haben {0} mit einem Wasserzeichen versehen.

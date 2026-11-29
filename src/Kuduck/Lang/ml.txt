@@ -419,3 +419,41 @@ Hide this suggestion	ഈ നിർദ്ദേശം മറയ്ക്കുക
 KUDUCK — click to open, drag to move	KUDUCK — തുറക്കാൻ ക്ലിക്ക് ചെയ്യുക, നീക്കാൻ വലിക്കുക
 Back	പിന്നോട്ട്
 Back to the duck	താറാവിലേക്ക് മടങ്ങുക
+Choose the words or the picture for the watermark first.	ആദ്യം വാട്ടർമാർക്കിനുള്ള വാക്കുകളോ ചിത്രമോ തിരഞ്ഞെടുക്കുക.
+Watermark	വാട്ടർമാർക്ക്
+Watermark photos	ഫോട്ടോകളിൽ വാട്ടർമാർക്ക്
+Watermark & save	വാട്ടർമാർക്ക് ചേർത്ത് സേവ് ചെയ്യുക
+Words	വാക്കുകൾ
+A picture (logo)	ഒരു ചിത്രം (ലോഗോ)
+Black	കറുപ്പ്
+Colour	നിറം
+A PNG with a see-through background looks best.	സുതാര്യമായ പശ്ചാത്തലമുള്ള PNG ആണ് ഏറ്റവും നല്ലത്.
+Where	എവിടെ
+Top left	മുകളിൽ ഇടത്
+Top	മുകളിൽ
+Top right	മുകളിൽ വലത്
+Left	ഇടത്
+Middle	നടുവിൽ
+Right	വലത്
+Bottom left	താഴെ ഇടത്
+Bottom	താഴെ
+Bottom right	താഴെ വലത്
+Repeat it across the whole photo	ഫോട്ടോയിൽ മുഴുവൻ ആവർത്തിക്കുക
+Size (of the photo's width)	വലുപ്പം (ഫോട്ടോയുടെ വീതിയുടെ)
+Strength (lower shows more of the photo)	കരുത്ത് (കുറച്ചാൽ ഫോട്ടോ കൂടുതൽ കാണാം)
+Add photos to see how the first one will look.	ആദ്യത്തേത് എങ്ങനെയിരിക്കും എന്ന് കാണാൻ ഫോട്ടോകൾ ചേർക്കുക.
+Also make them smaller	അവയെ ചെറുതാക്കുകയും ചെയ്യുക
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	ഏറ്റവും നീളമുള്ള വശം, പങ്കിടാൻ. ചെറിയ ഫോട്ടോകൾ ഒരിക്കലും വലുതാക്കില്ല.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	വാട്ടർമാർക്ക് ചേർത്ത പകർപ്പുകൾ ഫോട്ടോകളുടെ അടുത്ത് സേവ് ചെയ്യും ("name_watermarked"); ഫോട്ടോകൾ മാറ്റില്ല.
+That picture couldn't be opened: {0}	ആ ചിത്രം തുറക്കാനായില്ല: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	വാട്ടർമാർക്കിനുള്ള ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക.
+Type the words for the watermark.	വാട്ടർമാർക്കിനുള്ള വാക്കുകൾ ടൈപ്പ് ചെയ്യുക.
+How the photo will look.	ഫോട്ടോ ഇങ്ങനെയിരിക്കും.
+How the first photo will look; the others get the same.	ആദ്യത്തെ ഫോട്ടോ ഇങ്ങനെയിരിക്കും; മറ്റുള്ളവയ്ക്കും ഇതേപോലെ.
+Choose a picture for the watermark first.	ആദ്യം വാട്ടർമാർക്കിനുള്ള ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക.
+Type the words for the watermark first.	ആദ്യം വാട്ടർമാർക്കിനുള്ള വാക്കുകൾ ടൈപ്പ് ചെയ്യുക.
+You put a watermark on {0}.	നിങ്ങൾ {0}-ൽ വാട്ടർമാർക്ക് ചേർത്തു.

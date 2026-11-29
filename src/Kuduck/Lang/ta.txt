@@ -419,3 +419,41 @@ Hide this suggestion	இந்தப் பரிந்துரையை மற
 KUDUCK — click to open, drag to move	KUDUCK — திறக்கக் கிளிக் செய்யுங்கள், நகர்த்த இழுங்கள்
 Back	பின்செல்
 Back to the duck	வாத்துக்குத் திரும்பு
+Choose the words or the picture for the watermark first.	முதலில் நீர்க்குறிக்கான சொற்களையோ படத்தையோ தேர்ந்தெடுக்கவும்.
+Watermark	நீர்க்குறி
+Watermark photos	புகைப்படங்களில் நீர்க்குறி
+Watermark & save	நீர்க்குறி இட்டுச் சேமி
+Words	சொற்கள்
+A picture (logo)	ஒரு படம் (லோகோ)
+Black	கருப்பு
+Colour	நிறம்
+A PNG with a see-through background looks best.	ஒளிபுகும் பின்னணி கொண்ட PNG சிறப்பாகத் தெரியும்.
+Where	எங்கே
+Top left	மேலே இடது
+Top	மேலே
+Top right	மேலே வலது
+Left	இடது
+Middle	நடுவில்
+Right	வலது
+Bottom left	கீழே இடது
+Bottom	கீழே
+Bottom right	கீழே வலது
+Repeat it across the whole photo	புகைப்படம் முழுவதும் மீண்டும் மீண்டும் இடு
+Size (of the photo's width)	அளவு (புகைப்படத்தின் அகலத்தில்)
+Strength (lower shows more of the photo)	வலிமை (குறைத்தால் புகைப்படம் அதிகம் தெரியும்)
+Add photos to see how the first one will look.	முதல் புகைப்படம் எப்படித் தெரியும் எனப் பார்க்கப் புகைப்படங்களைச் சேர்க்கவும்.
+Also make them smaller	அவற்றைச் சிறியதாகவும் ஆக்கு
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	நீளமான பக்கம், பகிர்வதற்கு. சிறிய புகைப்படங்கள் ஒருபோதும் பெரிதாக்கப்படாது.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	நீர்க்குறி இட்ட நகல்கள் புகைப்படங்களுக்கு அருகே சேமிக்கப்படும் ("name_watermarked"); புகைப்படங்கள் மாற்றப்படாது.
+That picture couldn't be opened: {0}	அந்தப் படத்தைத் திறக்க முடியவில்லை: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	நீர்க்குறிக்கு ஒரு படத்தைத் தேர்ந்தெடுக்கவும்.
+Type the words for the watermark.	நீர்க்குறிக்கான சொற்களைத் தட்டச்சு செய்யவும்.
+How the photo will look.	புகைப்படம் இப்படித் தெரியும்.
+How the first photo will look; the others get the same.	முதல் புகைப்படம் இப்படித் தெரியும்; மற்றவற்றுக்கும் இதே போல.
+Choose a picture for the watermark first.	முதலில் நீர்க்குறிக்கு ஒரு படத்தைத் தேர்ந்தெடுக்கவும்.
+Type the words for the watermark first.	முதலில் நீர்க்குறிக்கான சொற்களைத் தட்டச்சு செய்யவும்.
+You put a watermark on {0}.	நீங்கள் {0}-இல் நீர்க்குறி இட்டீர்கள்.

@@ -419,3 +419,41 @@ Hide this suggestion	إخفاء هذا الاقتراح
 KUDUCK — click to open, drag to move	KUDUCK — انقر للفتح، واسحب للنقل
 Back	رجوع
 Back to the duck	العودة إلى البطة
+Choose the words or the picture for the watermark first.	اختر أولًا كلمات العلامة المائية أو صورتها.
+Watermark	علامة مائية
+Watermark photos	علامة مائية على الصور
+Watermark & save	إضافة وحفظ
+Words	كلمات
+A picture (logo)	صورة (شعار)
+Black	أسود
+Colour	اللون
+A PNG with a see-through background looks best.	تبدو صورة PNG بخلفية شفافة أفضل.
+Where	أين
+Top left	أعلى اليسار
+Top	أعلى
+Top right	أعلى اليمين
+Left	يسار
+Middle	الوسط
+Right	يمين
+Bottom left	أسفل اليسار
+Bottom	أسفل
+Bottom right	أسفل اليمين
+Repeat it across the whole photo	كرّرها على الصورة كلها
+Size (of the photo's width)	الحجم (من عرض الصورة)
+Strength (lower shows more of the photo)	القوة (الأقل يُظهر الصورة أكثر)
+Add photos to see how the first one will look.	أضف صورًا لترى كيف ستبدو الأولى.
+Also make them smaller	صغّرها أيضًا
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	الضلع الأطول، للمشاركة. لا تُكبَّر الصور الصغيرة أبدًا.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	تُحفظ النسخ ذات العلامة المائية بجانب الصور ("name_watermarked")؛ ولا تتغير الصور نفسها.
+That picture couldn't be opened: {0}	تعذّر فتح تلك الصورة: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	اختر صورة للعلامة المائية.
+Type the words for the watermark.	اكتب كلمات العلامة المائية.
+How the photo will look.	هكذا ستبدو الصورة.
+How the first photo will look; the others get the same.	هكذا ستبدو الصورة الأولى؛ وتحصل البقية على الشيء نفسه.
+Choose a picture for the watermark first.	اختر أولًا صورة للعلامة المائية.
+Type the words for the watermark first.	اكتب أولًا كلمات العلامة المائية.
+You put a watermark on {0}.	وضعت علامة مائية على {0}.

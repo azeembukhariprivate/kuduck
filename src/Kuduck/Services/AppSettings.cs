@@ -53,6 +53,8 @@ namespace Kuduck.Services
         public bool SuggestionDismissed { get; set; }
         /// <summary>Last version the tray notification was shown for (so it pops up only once per version).</summary>
         public string NotifiedVersion { get; set; }
+        /// <summary>The Watermark tool's choices of last time (words, picture, place, size...), or null.</summary>
+        public Dictionary<string, string> Watermark { get; set; }
     }
 
     /// <summary>The sizes the duck comes in.</summary>

@@ -28,6 +28,7 @@ namespace Kuduck.Views
             new ToolInfo { Key = "resize", Label = "Resize", Icon = "IcoResize", Create = () => new ImageToolPage("resize") },
             new ToolInfo { Key = "convert", Label = "Convert", Icon = "IcoConvert", Create = () => new ImageToolPage("convert") },
             new ToolInfo { Key = "compress", Label = "Compress", Icon = "IcoCompress", Create = () => new ImageToolPage("compress") },
+            new ToolInfo { Key = "watermark", Label = "Watermark", Icon = "IcoWatermark", Create = () => new WatermarkPage() },
             new ToolInfo { Key = "passport", Label = "Passport", Icon = "IcoPassport", Create = () => new PassportPage() },
             new ToolInfo { Key = "removebg", Label = "Remove BG", Icon = "IcoScissors", Create = () => new RemoveBgPage() },
             new ToolInfo { Key = "img2pdf", Label = "Images → PDF", Icon = "IcoImages", Create = () => new ImagesToPdfPage() },

@@ -38,6 +38,7 @@
         <!-- Line icons (24 x 24 grid, drawn with a 2px stroke). -->
         <Geometry x:Key="IcoResize">M4,8 V4 H8 M20,16 V20 H16 M4,4 L11,11 M20,20 L13,13</Geometry>
         <Geometry x:Key="IcoConvert">M4,7 H17 L14,4 M20,17 H7 L10,20</Geometry>
+        <Geometry x:Key="IcoWatermark">M12,3 C9.5,6.5 6,10.5 6,14 A6,6 0 0 0 18,14 C18,10.5 14.5,6.5 12,3 Z M9.5,14.5 A2.5,2.5 0 0 0 12,17</Geometry>
         <Geometry x:Key="IcoCompress">M9,4 V9 H4 M15,20 V15 H20 M4,4 L9,9 M20,20 L15,15</Geometry>
         <Geometry x:Key="IcoPassport">M7,3 H17 A2,2 0 0 1 19,5 V19 A2,2 0 0 1 17,21 H7 A2,2 0 0 1 5,19 V5 A2,2 0 0 1 7,3 Z M9,10 A3,3 0 1 1 15,10 A3,3 0 1 1 9,10 Z M8,17 C9,15 10.5,14 12,14 C13.5,14 15,15 16,17</Geometry>
         <Geometry x:Key="IcoScissors">M3,6 A3,3 0 1 1 9,6 A3,3 0 1 1 3,6 Z M3,18 A3,3 0 1 1 9,18 A3,3 0 1 1 3,18 Z M8.5,7.5 L20,18 M8.5,16.5 L20,6</Geometry>

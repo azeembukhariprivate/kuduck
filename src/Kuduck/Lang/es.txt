@@ -419,3 +419,41 @@ Hide this suggestion	Ocultar esta sugerencia
 KUDUCK — click to open, drag to move	KUDUCK — haz clic para abrir, arrastra para mover
 Back	Atrás
 Back to the duck	Volver al pato
+Choose the words or the picture for the watermark first.	Primero elige las palabras o la imagen de la marca de agua.
+Watermark	Marca de agua
+Watermark photos	Marca de agua en fotos
+Watermark & save	Marcar y guardar
+Words	Palabras
+A picture (logo)	Una imagen (logotipo)
+Black	Negro
+Colour	Color
+A PNG with a see-through background looks best.	Un PNG con fondo transparente queda mejor.
+Where	Dónde
+Top left	Arriba a la izquierda
+Top	Arriba
+Top right	Arriba a la derecha
+Left	Izquierda
+Middle	Centro
+Right	Derecha
+Bottom left	Abajo a la izquierda
+Bottom	Abajo
+Bottom right	Abajo a la derecha
+Repeat it across the whole photo	Repetirla por toda la foto
+Size (of the photo's width)	Tamaño (del ancho de la foto)
+Strength (lower shows more of the photo)	Intensidad (menos deja ver más la foto)
+Add photos to see how the first one will look.	Añade fotos para ver cómo quedará la primera.
+Also make them smaller	Hacerlas también más pequeñas
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	El lado más largo, para compartir. Las fotos pequeñas nunca se agrandan.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	Las copias con marca de agua se guardan junto a las fotos ("name_watermarked"); las fotos no se cambian.
+That picture couldn't be opened: {0}	No se pudo abrir esa imagen: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	Elige una imagen para la marca de agua.
+Type the words for the watermark.	Escribe las palabras de la marca de agua.
+How the photo will look.	Así quedará la foto.
+How the first photo will look; the others get the same.	Así quedará la primera foto; las demás llevan lo mismo.
+Choose a picture for the watermark first.	Primero elige una imagen para la marca de agua.
+Type the words for the watermark first.	Primero escribe las palabras de la marca de agua.
+You put a watermark on {0}.	Pusiste una marca de agua en {0}.

@@ -27,6 +27,8 @@ again?”) so repeat jobs take one click.
 - **Resize** — by pixels, percent or presets (Full HD, square post, story, email…)
 - **Convert** — JPG, PNG, WEBP, BMP, ICO, GIF, TIFF (also opens HEIC/AVIF photos)
 - **Compress** — choose the quality, optionally remove hidden location/camera info
+- **Watermark** — put your words (like “© 2026 Your name”) or a logo on many photos at once: in a corner, the middle or
+  repeated across the photo, as big and as see-through as you like, with a preview; can make them smaller in the same go
 - **Passport photo** — India, US, UK, UAE, India visa/OCI, Schengen, Canada, Pakistan or a custom size;
   finds the face automatically, white or light-blue background, digital file or 4×6 / A4 print sheet at 300 dpi
 - **Remove background** — transparent PNG or a plain colour

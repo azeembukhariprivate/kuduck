@@ -38,6 +38,11 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   Windows' fonts). Pages: `Views/FormPages.cs` (Fill form, Sign: drawn, typed or a picture, kept as signature.png in
   the data folder) and `OcrPage`. Texts only in XAML are kept by hand in the language files: after `tools/lang.py merge`,
   check they're still there.
+- Watermarks (1.5): `Tools/Watermark.cs` (`Spot` for the nine places, `MarkSize` in percent of the photo's width, `Tiles`
+  for a slanted mark repeated across, `Apply`: photos made full colour first (a black-and-white JPEG would turn a
+  coloured mark white), `Shrink` never enlarges; results "name_watermarked"). `Views/WatermarkPage.cs`: words drawn by
+  WPF (every language's letters shaped right) or a picture, a preview of the first photo, choices kept in settings.json
+  as `Watermark`.
 - `tests/Kuduck.Tests` makes real images and PDFs and checks every tool; see "Build it yourself" in the README for the
   full installer steps.
 

@@ -75,6 +75,118 @@ namespace Kuduck.Tests
             Check(DuckSizes.SizeOf("nonsense") == 1, "an unknown size name is the usual size");
         }
 
+        // ---------------------------------------------------------------- watermarks
+
+        /// <summary>Where a mark goes, how big it is, and the copies across a photo.</summary>
+        private static void TestWatermarkPlacesSizesAndTiles()
+        {
+            Equal(18, Watermark.Gap(800, 600), "the gap is 3% of the shorter side");
+            Equal((18, 18), Watermark.Spot(MarkPlace.TopLeft, 800, 600, 200, 50), "top left, a gap from the edges");
+            Equal((300, 18), Watermark.Spot(MarkPlace.Top, 800, 600, 200, 50), "top, in the middle");
+            Equal((582, 532), Watermark.Spot(MarkPlace.BottomRight, 800, 600, 200, 50), "bottom right");
+            Equal((300, 275), Watermark.Spot(MarkPlace.Middle, 800, 600, 200, 50), "the middle");
+            Equal((18, 275), Watermark.Spot(MarkPlace.Left, 800, 600, 200, 50), "left");
+            Equal((0, 0), Watermark.Spot(MarkPlace.BottomRight, 100, 100, 300, 300), "a mark bigger than the photo starts at its corner");
+            Equal((200, 50), Watermark.MarkSize(800, 600, 400, 100, 25), "a quarter of the photo's width, its shape kept");
+            Equal((60, 540), Watermark.MarkSize(800, 600, 100, 900, 50), "a tall logo is never taller than 90% of the photo");
+            Equal((16, 4), Watermark.MarkSize(800, 600, 400, 100, 0), "at least 2%");
+            Equal((720, 180), Watermark.MarkSize(800, 600, 400, 100, 500), "at most 90%");
+            var tiles = Watermark.Tiles(800, 600, 100, 40);
+            Check(tiles.Count > 20, "many copies across the photo: " + tiles.Count);
+            Check(tiles.Min(t => t.X) <= 0 && tiles.Min(t => t.Y) <= 0 && tiles.Max(t => t.X + 100) >= 800 && tiles.Max(t => t.Y + 40) >= 600 - 88,
+                "from edge to edge");
+            Check(tiles.Select(t => t.Y).Distinct().Count() >= 6, "in rows");
+            Check(Watermark.Places.Count == 9 && Watermark.Places["br"] == MarkPlace.BottomRight && Watermark.Places["m"] == MarkPlace.Middle, "the nine places by name");
+        }
+
+        /// <summary>A mark goes on real photos, new files are saved, and the originals are left as they were.</summary>
+        private static void TestWatermarkOnPhotos()
+        {
+            string dir = Path.Combine(_root, "watermark");
+            Directory.CreateDirectory(dir);
+            string photo = Path.Combine(dir, "beach.jpg");
+            using (var img = new MagickImage(new MagickColor(120, 120, 120), 800, 600)) { img.Quality = 95; img.Write(photo); }
+            byte[] before = File.ReadAllBytes(photo);
+            byte[] mark;
+            using (var m = new MagickImage(new MagickColor(255, 0, 0, 255), 400, 100)) { m.Format = MagickFormat.Png; mark = m.ToByteArray(); }
+
+            (byte R, byte G, byte B) At(string file, int x, int y)
+            {
+                using (var img = new MagickImage(file))
+                {
+                    var c = img.GetPixels().GetPixel(x, y).ToColor();
+                    return ((byte)c.R, (byte)c.G, (byte)c.B);
+                }
+            }
+            bool Red((byte R, byte G, byte B) c) => c.R > 200 && c.G < 60 && c.B < 60;
+            bool Grey((byte R, byte G, byte B) c) => Math.Abs(c.R - 120) < 12 && Math.Abs(c.G - 120) < 12 && Math.Abs(c.B - 120) < 12;
+
+            // Bottom right, a quarter of the width, not see-through: the mark is 200 × 50 at (582, 532).
+            var job = new WatermarkJob { Mark = mark, Place = MarkPlace.BottomRight, SizePercent = 25, Strength = 100 };
+            string out1 = Watermark.Process(photo, job);
+            Check(File.Exists(out1) && Path.GetFileName(out1) == "beach_watermarked.jpg", "a new file next to the original: " + Path.GetFileName(out1));
+            Check(File.ReadAllBytes(photo).SequenceEqual(before), "the original isn't changed");
+            Check(Red(At(out1, 680, 556)), "the mark is in the bottom right corner, in its own colour on a black-and-white photo: " + At(out1, 680, 556));
+            Check(Grey(At(out1, 100, 100)) && Grey(At(out1, 560, 556)), "the rest of the photo is as it was");
+            int[] size = ImageEngine.Dimensions(out1);
+            Check(size[0] == 800 && size[1] == 600, "the same size");
+
+            string out2 = Watermark.Process(photo, job);
+            Check(out2 != out1 && File.Exists(out1) && File.Exists(out2), "doing it again makes another file, never over the first: " + Path.GetFileName(out2));
+
+            // Half strength: the photo shows through.
+            var half = Watermark.Process(photo, new WatermarkJob { Mark = mark, Place = MarkPlace.TopLeft, SizePercent = 25, Strength = 50, Format = "png" });
+            Check(half.EndsWith(".png"), "saved as PNG when asked");
+            var c2 = At(half, 100, 40);
+            Check(c2.R > 160 && c2.R < 210 && c2.G > 40 && c2.G < 85, "half see-through: " + c2);
+
+            // Across the whole photo: copies of the mark everywhere.
+            var across = Watermark.Process(photo, new WatermarkJob { Mark = mark, Across = true, SizePercent = 20, Strength = 100 });
+            using (var img = new MagickImage(across))
+            {
+                var pixels = img.GetPixels();
+                int red = 0, total = 0;
+                for (int y = 0; y < 600; y += 20)
+                    for (int x = 0; x < 800; x += 20)
+                    {
+                        var c = pixels.GetPixel(x, y).ToColor();
+                        total++;
+                        if (c.R > 200 && c.G < 80) red++;
+                    }
+                Check(red > total / 10 && red < total * 3 / 4, $"marks across the photo, with the photo between them ({red} of {total} spots)");
+                bool Has(int x0, int y0) { for (int y = y0; y < y0 + 300; y += 10) for (int x = x0; x < x0 + 400; x += 10) { var c = pixels.GetPixel(x, y).ToColor(); if (c.R > 200 && c.G < 80) return true; } return false; }
+                Check(Has(0, 0) && Has(400, 0) && Has(0, 300) && Has(400, 300), "in every quarter of the photo");
+            }
+
+            // Made smaller in the same go, never bigger.
+            var small = Watermark.Process(photo, new WatermarkJob { Mark = mark, MaxSide = 400 });
+            size = ImageEngine.Dimensions(small);
+            Check(size[0] == 400 && size[1] == 300, "made smaller to fit 400 px: " + size[0] + " × " + size[1]);
+            var notBigger = Watermark.Process(photo, new WatermarkJob { Mark = mark, MaxSide = 4000 });
+            size = ImageEngine.Dimensions(notBigger);
+            Check(size[0] == 800 && size[1] == 600, "never made bigger");
+
+            // A photo taken on its side is turned upright first, so the mark lands in the corner seen.
+            string turned = Path.Combine(dir, "turned.jpg");
+            using (var img = new MagickImage(new MagickColor(120, 120, 120), 600, 400))
+            {
+                var exif = new ExifProfile();
+                exif.SetValue(ExifTag.Orientation, (ushort)6); // taken on its side: shown turned a quarter to the right
+                img.SetProfile(exif);
+                img.Orientation = OrientationType.RightTop; // both, or the flag is written as unknown
+                img.Write(turned);
+            }
+            var outTurned = Watermark.Process(turned, job);
+            size = ImageEngine.Dimensions(outTurned);
+            Check(size[0] == 400 && size[1] == 600, "turned upright: " + size[0] + " × " + size[1]);
+
+            Check(Watermark.Preview(photo, job, 300).Length > 100, "a small preview");
+            bool refused = false;
+            try { Watermark.Process(photo, new WatermarkJob()); }
+            catch (InvalidOperationException) { refused = true; }
+            Check(refused, "no mark chosen: nothing is saved");
+        }
+
         // ================================================================== helpers
 
         // ---------------------------------------------------------------- other languages

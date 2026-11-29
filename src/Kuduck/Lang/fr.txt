@@ -419,3 +419,41 @@ Hide this suggestion	Masquer cette suggestion
 KUDUCK — click to open, drag to move	KUDUCK — cliquez pour ouvrir, faites glisser pour déplacer
 Back	Retour
 Back to the duck	Revenir au canard
+Choose the words or the picture for the watermark first.	Choisissez d'abord les mots ou l'image du filigrane.
+Watermark	Filigrane
+Watermark photos	Filigrane sur les photos
+Watermark & save	Ajouter et enregistrer
+Words	Mots
+A picture (logo)	Une image (logo)
+Black	Noir
+Colour	Couleur
+A PNG with a see-through background looks best.	Un PNG à fond transparent rend le mieux.
+Where	Où
+Top left	En haut à gauche
+Top	En haut
+Top right	En haut à droite
+Left	À gauche
+Middle	Au milieu
+Right	À droite
+Bottom left	En bas à gauche
+Bottom	En bas
+Bottom right	En bas à droite
+Repeat it across the whole photo	Le répéter sur toute la photo
+Size (of the photo's width)	Taille (de la largeur de la photo)
+Strength (lower shows more of the photo)	Intensité (moins laisse voir la photo)
+Add photos to see how the first one will look.	Ajoutez des photos pour voir à quoi ressemblera la première.
+Also make them smaller	Les rendre aussi plus petites
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	Le plus grand côté, pour partager. Les petites photos ne sont jamais agrandies.
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	Les copies avec filigrane sont enregistrées à côté des photos ("name_watermarked") ; les photos elles-mêmes ne sont pas modifiées.
+That picture couldn't be opened: {0}	Cette image n'a pas pu être ouverte : {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	Choisissez une image pour le filigrane.
+Type the words for the watermark.	Tapez les mots du filigrane.
+How the photo will look.	Voici à quoi ressemblera la photo.
+How the first photo will look; the others get the same.	Voici à quoi ressemblera la première photo ; les autres auront la même chose.
+Choose a picture for the watermark first.	Choisissez d'abord une image pour le filigrane.
+Type the words for the watermark first.	Tapez d'abord les mots du filigrane.
+You put a watermark on {0}.	Vous avez mis un filigrane sur {0}.

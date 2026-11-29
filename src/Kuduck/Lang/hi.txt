@@ -419,3 +419,41 @@ Hide this suggestion	यह सुझाव छिपाएँ
 KUDUCK — click to open, drag to move	KUDUCK — खोलने के लिए क्लिक करें, हिलाने के लिए खींचें
 Back	वापस
 Back to the duck	बत्तख पर वापस
+Choose the words or the picture for the watermark first.	पहले वॉटरमार्क के लिए शब्द या तस्वीर चुनें।
+Watermark	वॉटरमार्क
+Watermark photos	फ़ोटो पर वॉटरमार्क
+Watermark & save	वॉटरमार्क लगाकर सेव करें
+Words	शब्द
+A picture (logo)	एक तस्वीर (लोगो)
+Black	काला
+Colour	रंग
+A PNG with a see-through background looks best.	पारदर्शी पृष्ठभूमि वाली PNG सबसे अच्छी लगती है।
+Where	कहाँ
+Top left	ऊपर बाएँ
+Top	ऊपर
+Top right	ऊपर दाएँ
+Left	बाएँ
+Middle	बीच में
+Right	दाएँ
+Bottom left	नीचे बाएँ
+Bottom	नीचे
+Bottom right	नीचे दाएँ
+Repeat it across the whole photo	पूरी फ़ोटो पर बार-बार लगाएँ
+Size (of the photo's width)	आकार (फ़ोटो की चौड़ाई का)
+Strength (lower shows more of the photo)	गहराई (कम करने पर फ़ोटो ज़्यादा दिखती है)
+Add photos to see how the first one will look.	पहली फ़ोटो कैसी दिखेगी, यह देखने के लिए फ़ोटो जोड़ें।
+Also make them smaller	इन्हें छोटा भी करें
+1920 px	1920 px
+1280 px	1280 px
+1080 px	1080 px
+The longest side, for sharing. Smaller photos are never made bigger.	सबसे लंबी तरफ़, भेजने के लिए। छोटी फ़ोटो कभी बड़ी नहीं की जातीं।
+Watermarked copies are saved next to the photos ("name_watermarked"); the photos themselves aren't changed.	वॉटरमार्क वाली कॉपी फ़ोटो के पास सेव होती हैं ("name_watermarked"); फ़ोटो ख़ुद नहीं बदलतीं।
+That picture couldn't be opened: {0}	वह तस्वीर खुल नहीं सकी: {0}
+Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol	Segoe UI, Nirmala UI, Leelawadee UI, Segoe UI Symbol
+Choose a picture for the watermark.	वॉटरमार्क के लिए एक तस्वीर चुनें।
+Type the words for the watermark.	वॉटरमार्क के लिए शब्द लिखें।
+How the photo will look.	फ़ोटो ऐसी दिखेगी।
+How the first photo will look; the others get the same.	पहली फ़ोटो ऐसी दिखेगी; बाक़ी पर भी यही लगेगा।
+Choose a picture for the watermark first.	पहले वॉटरमार्क के लिए एक तस्वीर चुनें।
+Type the words for the watermark first.	पहले वॉटरमार्क के लिए शब्द लिखें।
+You put a watermark on {0}.	आपने {0} पर वॉटरमार्क लगाया।
