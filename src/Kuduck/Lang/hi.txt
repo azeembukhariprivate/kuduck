@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	पहली फ़ो�
 Choose a picture for the watermark first.	पहले वॉटरमार्क के लिए एक तस्वीर चुनें।
 Type the words for the watermark first.	पहले वॉटरमार्क के लिए शब्द लिखें।
 You put a watermark on {0}.	आपने {0} पर वॉटरमार्क लगाया।
+PDF to images	PDF से तस्वीरें
+Make pictures	तस्वीरें बनाएँ
+Some pages	कुछ पेज
+smaller files	छोटी फ़ाइलें
+sharpest text	सबसे साफ़ अक्षर
+Sharpness	साफ़ी
+Screen	स्क्रीन
+96 dpi	96 dpi
+Good	अच्छा
+150 dpi	150 dpi
+Print	प्रिंट
+300 dpi	300 dpi
+Password (only for a locked PDF)	पासवर्ड (केवल बंद PDF के लिए)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	हर PDF की तस्वीरें उसके पास अपने फ़ोल्डर में जाती हैं ("name pages")। PDF नहीं बदलते।
+Check the pages: for example 1-3, 5, 8-end.	पेज जाँचें: जैसे 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	{0} खुल नहीं सका। अगर उसमें पासवर्ड है, तो ऊपर के बॉक्स में लिखें।
+{0} couldn't be opened with that password.	{0} उस पासवर्ड से खुल नहीं सका।
+{0} has {1}: check the pages wanted.	{0} में {1} हैं: चाहे गए पेज जाँचें।
+Page {0} of {1}…	{1} में से पेज {0}…
+{0}: page {1} of {2}…	{0}: {2} में से पेज {1}…
+You made {0} from {1}.	आपने {1} से {0} बनाईं।
+PDF → Images	PDF → तस्वीरें
+{0} picture	{0} तस्वीर
+{0} pictures	{0} तस्वीरें

@@ -37,6 +37,8 @@ again?”) so repeat jobs take one click.
 **PDF tools**
 - **Merge**, **Split** (every page, ranges or every N pages), **Compress**
 - **PDF → Word**, **PDF → Excel**, **Word → PDF**
+- **PDF → Images** — every page or the pages you choose, as JPG or PNG, sharp enough for the screen or for printing;
+  each PDF's pictures go into a folder of their own next to it (works with locked PDFs too, given the password)
 - **Pages** — rotate, reorder and delete pages with thumbnails
 - **Lock / Unlock** — add or remove a password (locked PDFs use AES-256 encryption)
 - **Scan → Text** — read the text from scanned PDFs and photos (OCR), shown in the window to copy, saved as a .txt file, and (if you like) as a PDF that looks like the scan but whose words you can search, select and copy in any PDF viewer

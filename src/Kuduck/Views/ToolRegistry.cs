@@ -42,6 +42,7 @@ namespace Kuduck.Views
             new ToolInfo { Key = "pdfcompress", Label = "Compress", Icon = "IcoCompress", Pdf = true, Create = () => new PdfCompressPage() },
             new ToolInfo { Key = "pdf2word", Label = "PDF → Word", Icon = "IcoWord", Pdf = true, Create = () => new PdfConvertPage(false) },
             new ToolInfo { Key = "pdf2excel", Label = "PDF → Excel", Icon = "IcoExcel", Pdf = true, Create = () => new PdfConvertPage(true) },
+            new ToolInfo { Key = "pdf2img", Label = "PDF → Images", Icon = "IcoImages", Pdf = true, Create = () => new PdfToImagesPage() },
             new ToolInfo { Key = "word2pdf", Label = "Word → PDF", Icon = "IcoToPdf", Pdf = true, Create = () => new WordToPdfPage() },
             new ToolInfo { Key = "pages", Label = "Pages", Icon = "IcoPages", Pdf = true, Create = () => new PagesPage() },
             new ToolInfo { Key = "lock", Label = "Lock / Unlock", Icon = "IcoLock", Pdf = true, Create = () => new LockPage() },

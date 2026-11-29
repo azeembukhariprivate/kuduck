@@ -43,6 +43,9 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   coloured mark white), `Shrink` never enlarges; results "name_watermarked"). `Views/WatermarkPage.cs`: words drawn by
   WPF (every language's letters shaped right) or a picture, a preview of the first photo, choices kept in settings.json
   as `Watermark`.
+- PDF to images (1.6): `Tools/PdfPictures.cs` (`Pages` from "1-3, 5, 8-end" via `PdfEngine.ParseRanges`, `PixelWidth` from
+  the page's width at 96/150/300 dpi, at most 10000 px; "name pages\name page 01.jpg", names in English; `Save` keeps the
+  dpi in the picture); `WinRt.RenderPageAtDpiAsync` draws a page with Windows' PDF reader; `Views/PdfToImagesPage.cs`.
 - `tests/Kuduck.Tests` makes real images and PDFs and checks every tool; see "Build it yourself" in the README for the
   full installer steps.
 

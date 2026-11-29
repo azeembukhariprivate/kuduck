@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	முதல் பு�
 Choose a picture for the watermark first.	முதலில் நீர்க்குறிக்கு ஒரு படத்தைத் தேர்ந்தெடுக்கவும்.
 Type the words for the watermark first.	முதலில் நீர்க்குறிக்கான சொற்களைத் தட்டச்சு செய்யவும்.
 You put a watermark on {0}.	நீங்கள் {0}-இல் நீர்க்குறி இட்டீர்கள்.
+PDF to images	PDF-ஐப் படங்களாக்கு
+Make pictures	படங்களை உருவாக்கு
+Some pages	சில பக்கங்கள்
+smaller files	சிறிய கோப்புகள்
+sharpest text	மிகத் தெளிவான எழுத்து
+Sharpness	தெளிவு
+Screen	திரை
+96 dpi	96 dpi
+Good	நல்லது
+150 dpi	150 dpi
+Print	அச்சு
+300 dpi	300 dpi
+Password (only for a locked PDF)	கடவுச்சொல் (பூட்டிய PDF-க்கு மட்டும்)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	ஒவ்வொரு PDF-இன் படங்களும் அதன் அருகே அதற்கென ஒரு கோப்புறையில் செல்லும் ("name pages"). PDF-கள் மாற்றப்படாது.
+Check the pages: for example 1-3, 5, 8-end.	பக்கங்களைச் சரிபார்க்கவும்: எ.கா. 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	{0}-ஐத் திறக்க முடியவில்லை. அதற்குக் கடவுச்சொல் இருந்தால், மேலே உள்ள பெட்டியில் தட்டச்சு செய்யவும்.
+{0} couldn't be opened with that password.	அந்தக் கடவுச்சொல்லால் {0}-ஐத் திறக்க முடியவில்லை.
+{0} has {1}: check the pages wanted.	{0}-இல் {1} உள்ளன: வேண்டிய பக்கங்களைச் சரிபார்க்கவும்.
+Page {0} of {1}…	பக்கம் {0} / {1}…
+{0}: page {1} of {2}…	{0}: பக்கம் {1} / {2}…
+You made {0} from {1}.	நீங்கள் {1}-இலிருந்து {0} உருவாக்கினீர்கள்.
+PDF → Images	PDF → படங்கள்
+{0} picture	{0} படம்
+{0} pictures	{0} படங்கள்

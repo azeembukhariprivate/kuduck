@@ -118,6 +118,14 @@ namespace Kuduck.Tools
             }
         }
 
+        /// <summary>Renders one page to PNG bytes at a sharpness in dots per inch (on white, as printed).</summary>
+        public static async Task<byte[]> RenderPageAtDpiAsync(PdfDocument doc, uint index, int dpi)
+        {
+            double width;
+            using (PdfPage page = doc.GetPage(index)) width = page.Size.Width;
+            return await RenderPagePngAsync(doc, index, PdfPictures.PixelWidth(width, dpi));
+        }
+
         /// <summary>All of a stream's bytes.</summary>
         private static async Task<byte[]> ReadAllAsync(IRandomAccessStream stream)
         {

@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	Así quedará la primera
 Choose a picture for the watermark first.	Primero elige una imagen para la marca de agua.
 Type the words for the watermark first.	Primero escribe las palabras de la marca de agua.
 You put a watermark on {0}.	Pusiste una marca de agua en {0}.
+PDF to images	PDF a imágenes
+Make pictures	Crear imágenes
+Some pages	Algunas páginas
+smaller files	archivos más pequeños
+sharpest text	texto más nítido
+Sharpness	Nitidez
+Screen	Pantalla
+96 dpi	96 dpi
+Good	Buena
+150 dpi	150 dpi
+Print	Impresión
+300 dpi	300 dpi
+Password (only for a locked PDF)	Contraseña (solo para un PDF bloqueado)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	Las imágenes de cada PDF van a una carpeta propia junto a él ("name pages"). Los PDF no se cambian.
+Check the pages: for example 1-3, 5, 8-end.	Revisa las páginas: por ejemplo 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	No se pudo abrir {0}. Si tiene contraseña, escríbela en el cuadro de arriba.
+{0} couldn't be opened with that password.	No se pudo abrir {0} con esa contraseña.
+{0} has {1}: check the pages wanted.	{0} tiene {1}: revisa las páginas pedidas.
+Page {0} of {1}…	Página {0} de {1}…
+{0}: page {1} of {2}…	{0}: página {1} de {2}…
+You made {0} from {1}.	Creaste {0} a partir de {1}.
+PDF → Images	PDF → Imágenes
+{0} picture	{0} imagen
+{0} pictures	{0} imágenes

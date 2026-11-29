@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	Voici à quoi ressembler
 Choose a picture for the watermark first.	Choisissez d'abord une image pour le filigrane.
 Type the words for the watermark first.	Tapez d'abord les mots du filigrane.
 You put a watermark on {0}.	Vous avez mis un filigrane sur {0}.
+PDF to images	PDF en images
+Make pictures	Créer les images
+Some pages	Certaines pages
+smaller files	fichiers plus petits
+sharpest text	texte le plus net
+Sharpness	Netteté
+Screen	Écran
+96 dpi	96 dpi
+Good	Bonne
+150 dpi	150 dpi
+Print	Impression
+300 dpi	300 dpi
+Password (only for a locked PDF)	Mot de passe (seulement pour un PDF verrouillé)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	Les images de chaque PDF vont dans un dossier à elles, à côté de lui ("name pages"). Les PDF ne sont pas modifiés.
+Check the pages: for example 1-3, 5, 8-end.	Vérifiez les pages : par exemple 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	{0} n'a pas pu être ouvert. S'il a un mot de passe, tapez-le dans la case ci-dessus.
+{0} couldn't be opened with that password.	{0} n'a pas pu être ouvert avec ce mot de passe.
+{0} has {1}: check the pages wanted.	{0} a {1} : vérifiez les pages voulues.
+Page {0} of {1}…	Page {0} sur {1}…
+{0}: page {1} of {2}…	{0} : page {1} sur {2}…
+You made {0} from {1}.	Vous avez créé {0} à partir de {1}.
+PDF → Images	PDF → Images
+{0} picture	{0} image
+{0} pictures	{0} images

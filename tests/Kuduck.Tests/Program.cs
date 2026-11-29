@@ -187,6 +187,56 @@ namespace Kuduck.Tests
             Check(refused, "no mark chosen: nothing is saved");
         }
 
+        // ---------------------------------------------------------------- PDF pages as pictures
+
+        /// <summary>Which pages, how wide, what they're called and where they go; a drawn page saved as JPG and PNG.</summary>
+        private static void TestPdfPagesAsPictures()
+        {
+            Equal("0,1,2,3", string.Join(",", PdfPictures.Pages("", 4, true)), "every page");
+            Equal("0,1,2,4,7,8,9", string.Join(",", PdfPictures.Pages("1-3, 5, 8-end", 10, false)), "some pages, counted from 0");
+            Equal("1,2,3", string.Join(",", PdfPictures.Pages("2-4, 3", 10, false)), "each page once, in order");
+            Check(PdfPictures.Pages("5-9", 4, false) == null && PdfPictures.Pages("x", 4, false) == null, "pages the PDF hasn't, or nonsense: refused");
+
+            // An A4 page is 793.7 wide in 1/96 inch: 794 px for the screen, 1240 px at 150 dpi, 2480 px for printing.
+            Equal(794u, PdfPictures.PixelWidth(793.7, 96), "A4 for the screen");
+            Equal(1240u, PdfPictures.PixelWidth(793.7, 150), "A4, good");
+            Equal(2480u, PdfPictures.PixelWidth(793.7, 300), "A4 for printing");
+            Equal((uint)PdfPictures.MaxWidth, PdfPictures.PixelWidth(50000, 300), "a huge poster page is kept to a sensible width");
+
+            Equal("report page 07.jpg", PdfPictures.PageName(Path.Combine("Docs", "report.pdf"), 6, 12, ".jpg"), "two digits, so they stay in order");
+            Equal("book page 007.png", PdfPictures.PageName("book.pdf", 6, 250, ".png"), "three digits for a long PDF");
+
+            string dir = Path.Combine(_root, "pdfpictures");
+            Directory.CreateDirectory(dir);
+            string pdf = Path.Combine(dir, "report.pdf");
+            File.WriteAllText(pdf, "not read here");
+            string folder = PdfPictures.FolderFor(pdf);
+            Equal(Path.Combine(dir, "report pages"), folder, "a folder of its own next to the PDF");
+            Check(!Directory.Exists(folder), "not made until something is saved");
+
+            byte[] page;
+            using (var img = new MagickImage(MagickColors.White, 620, 877))
+            {
+                new ImageMagick.Drawing.Drawables().FillColor(MagickColors.Navy).Rectangle(60, 60, 560, 160).Draw(img);
+                img.Format = MagickFormat.Png;
+                page = img.ToByteArray();
+            }
+            string jpg = PdfPictures.Save(page, folder, PdfPictures.PageName(pdf, 0, 3, ".png"), "jpg", 150);
+            Equal(Path.Combine(folder, "report page 01.jpg"), jpg, "saved as JPG in the folder");
+            using (var back = new MagickImage(jpg))
+            {
+                Check(back.Width == 620 && back.Height == 877, "the page's own size");
+                Check(Math.Abs(back.Density.X - 150) < 1, "it says its sharpness, so it prints at the page's size: " + back.Density);
+                var c = back.GetPixels().GetPixel(300, 100).ToColor();
+                Check(c.B > 90 && c.R < 40, "what's on the page is in the picture");
+            }
+            string again = PdfPictures.Save(page, folder, PdfPictures.PageName(pdf, 0, 3, ".png"), "jpg", 150);
+            Check(again != jpg && File.Exists(jpg) && File.Exists(again), "never saved over another picture: " + Path.GetFileName(again));
+            string png = PdfPictures.Save(page, folder, PdfPictures.PageName(pdf, 1, 3, ".png"), "png", 300);
+            Check(png.EndsWith("report page 02.png") && new MagickImageInfo(png).Format == MagickFormat.Png, "saved as PNG when asked");
+            Equal(Path.Combine(dir, "report pages (2)"), PdfPictures.FolderFor(pdf), "the next time, another folder");
+        }
+
         // ================================================================== helpers
 
         // ---------------------------------------------------------------- other languages

@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	هكذا ستبدو ال
 Choose a picture for the watermark first.	اختر أولًا صورة للعلامة المائية.
 Type the words for the watermark first.	اكتب أولًا كلمات العلامة المائية.
 You put a watermark on {0}.	وضعت علامة مائية على {0}.
+PDF to images	PDF إلى صور
+Make pictures	إنشاء الصور
+Some pages	بعض الصفحات
+smaller files	ملفات أصغر
+sharpest text	أوضح نص
+Sharpness	الوضوح
+Screen	الشاشة
+96 dpi	96 dpi
+Good	جيد
+150 dpi	150 dpi
+Print	الطباعة
+300 dpi	300 dpi
+Password (only for a locked PDF)	كلمة المرور (لملف PDF مقفل فقط)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	تذهب صور كل ملف PDF إلى مجلد خاص بها بجانبه ("name pages"). ولا تتغير ملفات PDF.
+Check the pages: for example 1-3, 5, 8-end.	تحقق من الصفحات: مثلًا 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	تعذّر فتح {0}. إذا كانت له كلمة مرور، فاكتبها في المربع أعلاه.
+{0} couldn't be opened with that password.	تعذّر فتح {0} بكلمة المرور تلك.
+{0} has {1}: check the pages wanted.	في {0} {1}: تحقق من الصفحات المطلوبة.
+Page {0} of {1}…	الصفحة {0} من {1}…
+{0}: page {1} of {2}…	{0}: الصفحة {1} من {2}…
+You made {0} from {1}.	أنشأت {0} من {1}.
+PDF → Images	PDF ← صور
+{0} picture	{0} صورة
+{0} pictures	{0} صور

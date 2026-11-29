@@ -457,3 +457,27 @@ How the first photo will look; the others get the same.	ആദ്യത്തെ
 Choose a picture for the watermark first.	ആദ്യം വാട്ടർമാർക്കിനുള്ള ഒരു ചിത്രം തിരഞ്ഞെടുക്കുക.
 Type the words for the watermark first.	ആദ്യം വാട്ടർമാർക്കിനുള്ള വാക്കുകൾ ടൈപ്പ് ചെയ്യുക.
 You put a watermark on {0}.	നിങ്ങൾ {0}-ൽ വാട്ടർമാർക്ക് ചേർത്തു.
+PDF to images	PDF ചിത്രങ്ങളാക്കുക
+Make pictures	ചിത്രങ്ങളുണ്ടാക്കുക
+Some pages	ചില പേജുകൾ
+smaller files	ചെറിയ ഫയലുകൾ
+sharpest text	ഏറ്റവും തെളിഞ്ഞ എഴുത്ത്
+Sharpness	തെളിച്ചം
+Screen	സ്ക്രീൻ
+96 dpi	96 dpi
+Good	നല്ലത്
+150 dpi	150 dpi
+Print	പ്രിന്റ്
+300 dpi	300 dpi
+Password (only for a locked PDF)	പാസ്‌വേഡ് (പൂട്ടിയ PDF-ന് മാത്രം)
+Each PDF's pictures go into a folder of their own next to it ("name pages"). The PDFs aren't changed.	ഓരോ PDF-ന്റെയും ചിത്രങ്ങൾ അതിനടുത്തുള്ള സ്വന്തം ഫോൾഡറിലേക്ക് പോകും ("name pages"). PDF-കൾ മാറ്റില്ല.
+Check the pages: for example 1-3, 5, 8-end.	പേജുകൾ പരിശോധിക്കുക: ഉദാഹരണത്തിന് 1-3, 5, 8-end.
+{0} couldn't be opened. If it has a password, type it in the box above.	{0} തുറക്കാനായില്ല. അതിന് പാസ്‌വേഡ് ഉണ്ടെങ്കിൽ മുകളിലെ ബോക്സിൽ ടൈപ്പ് ചെയ്യുക.
+{0} couldn't be opened with that password.	ആ പാസ്‌വേഡ് കൊണ്ട് {0} തുറക്കാനായില്ല.
+{0} has {1}: check the pages wanted.	{0}-ൽ {1} ഉണ്ട്: വേണ്ട പേജുകൾ പരിശോധിക്കുക.
+Page {0} of {1}…	{1}-ൽ {0}-ാം പേജ്…
+{0}: page {1} of {2}…	{0}: {2}-ൽ {1}-ാം പേജ്…
+You made {0} from {1}.	നിങ്ങൾ {1}-ൽ നിന്ന് {0} ഉണ്ടാക്കി.
+PDF → Images	PDF → ചിത്രങ്ങൾ
+{0} picture	{0} ചിത്രം
+{0} pictures	{0} ചിത്രങ്ങൾ
