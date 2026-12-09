@@ -109,6 +109,16 @@ jobs:
           Write-Host "The command line works: $out"
           exit 0
 
+      - name: Take a picture of the window (kept as a download, for the README and the KUDU home page)
+        shell: pwsh
+        run: ./tools/screenshot.ps1 -Exe publish/KUDUCK.exe -Title '^KUDUCK$' -Out screenshots/kuduck.png
+
+      - name: Keep the picture as a download
+        uses: actions/upload-artifact@v6
+        with:
+          name: KUDUCK-screenshots-${{ env.VERSION }}
+          path: screenshots/*
+
       # Everything below makes the installer and the portable zip. It runs for releases (a published release, or a push
       # to main that raises the version) and when started by hand (Actions tab → Build → Run workflow); other pushes
       # only check that the app compiles.
