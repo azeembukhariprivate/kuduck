@@ -17,10 +17,9 @@ namespace Kuduck.Services
         public const string RepoName = "kuduck";
 
         /// <summary>
-        /// KUDUCK's data folder (%LocalAppData%\KUDUCK): settings, the saved signature, temporary files.
+        /// KUDUCK's data folder (%AppData%\KUDUCK, or Data next to a portable copy): settings and the saved signature.
         /// </summary>
-        public static string DataDir =>
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), AppName);
+        public static string DataDir => Portable.Folder;
 
         public static string TempDir
         {

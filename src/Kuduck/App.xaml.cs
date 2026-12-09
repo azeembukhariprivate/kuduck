@@ -56,6 +56,7 @@ namespace Kuduck
             }
 
             base.OnStartup(e);
+            Portable.Start(); // a portable copy's first start brings this PC's settings into its Data folder
             DispatcherUnhandledException += OnUnhandled;
             // An error behind the window can't be recovered from: say so, instead of just vanishing.
             AppDomain.CurrentDomain.UnhandledException += (s, x) =>

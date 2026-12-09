@@ -9,7 +9,7 @@ A toolbox for your pictures and PDFs on Windows, kept in a small icon by the clo
 <p align="center">
   <a href="https://github.com/azeembukhariprivate/kuduck/releases/latest/download/KUDUCK-Setup.exe"><img src="https://img.shields.io/badge/Download-KUDUCK%20for%20Windows-2ea44f?style=for-the-badge" alt="Download KUDUCK for Windows"></a>
   <br>
-  <sub>The installer for Windows 10 and 11, always the latest version · <a href="https://github.com/azeembukhariprivate/kuduck/releases/latest">what's new</a></sub>
+  <sub>The installer for Windows 10 and 11, always the latest version · <a href="https://github.com/azeembukhariprivate/kuduck/releases/latest">portable zip and what's new</a></sub>
 </p>
 
 ---
@@ -65,6 +65,7 @@ KUDUCK checks this project's Releases page shortly after it starts and then once
 
 **Update** downloads the new installer from this repository's Releases page, checks it against the
 checksum GitHub publishes, installs it quietly (no admin prompt, settings kept) and reopens KUDUCK.
+In a portable copy it opens the release page instead, so you can download the new portable zip.
 
 ## Install
 
@@ -72,6 +73,12 @@ checksum GitHub publishes, installs it quietly (no admin prompt, settings kept) 
 2. Run it. KUDUCK installs **for your user only**, so it doesn't ask for administrator rights.
 3. Windows may show *“Windows protected your PC”* because the installer isn't code-signed.
    Click **More info → Run anyway**.
+
+Or take the portable copy instead: `KUDUCK-x.y.z-portable.zip` on the
+[latest release](https://github.com/azeembukhariprivate/kuduck/releases/latest). Unzip it anywhere (a USB stick, say)
+and run `KUDUCK.exe`. Nothing is installed: it keeps its settings and your saved signature in a `Data` folder next to
+it, and the first time it brings along what KUDUCK already keeps on that PC. (Delete `KUDUCK.portable` to have it use
+Windows' usual place instead. "Start KUDUCK when Windows starts", when switched on, still goes into Windows.)
 
 Requirements: Windows 10 (1809 or newer) or Windows 11, 64-bit.
 
@@ -85,10 +92,10 @@ Notes:
 
 1. Change `<Version>` in `src/Kuduck/Kuduck.csproj` (for example `1.1.0`).
 2. Commit and push to `main`.
-3. GitHub Actions builds the installer. When no release exists yet for that version, it creates the `v` tag and publishes the installer on the Releases page after a few minutes. Pushes that keep the same version only check that the app compiles. (Publishing a release by hand on GitHub still works too: the installer is attached to it.)
+3. GitHub Actions builds the installer and the portable zip. When no release exists yet for that version, it creates the `v` tag and publishes both on the Releases page after a few minutes. Pushes that keep the same version only check that the app compiles. (Publishing a release by hand on GitHub still works too: both are attached to it.)
 
 To test an installer without publishing, open **Actions → Build → Run workflow** and download the
-installer from the finished run.
+installer and portable zip from the finished run.
 
 ## Build it yourself
 

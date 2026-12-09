@@ -75,6 +75,63 @@ namespace Kuduck.Tests
             Check(DuckSizes.SizeOf("nonsense") == 1, "an unknown size name is the usual size");
         }
 
+        // ---------------------------------------------------------------- portable copy
+
+        /// <summary>A portable copy keeps its files in Data next to it, bringing this PC's along the first time.</summary>
+        private static void TestPortableCopy()
+        {
+            string app = Folder("portable-app");
+            string usual = Folder("portable-usual");
+            File.WriteAllText(Path.Combine(usual, "settings.json"), "{\"DarkMode\":true,\"DuckSize\":1.4}");
+            File.WriteAllBytes(Path.Combine(usual, "signature.png"), new byte[] { 1, 2, 3 });
+            Directory.CreateDirectory(Path.Combine(usual, "more"));
+            File.WriteAllText(Path.Combine(usual, "more", "note.txt"), "kept");
+            Portable.UseForTests(app, usual);
+            try
+            {
+                // Without the marker nothing changes: the usual folder, and starting copies nothing.
+                Check(!Portable.IsOn, "an installed copy isn't portable");
+                Equal(usual, AppPaths.DataDir, "an installed copy keeps its files in the usual place");
+                Portable.Start();
+                Check(!Directory.Exists(Path.Combine(app, "Data")), "an installed copy makes no Data folder");
+
+                File.WriteAllText(Path.Combine(app, Portable.Marker), "portable");
+                string data = Path.Combine(app, "Data");
+                Check(Portable.IsOn, "the marker makes it portable");
+                Equal(data, AppPaths.DataDir, "a portable copy keeps its files next to it");
+                Equal(Path.Combine(data, "settings.json"), SettingsStore.FilePath, "its settings too");
+                Portable.Start();
+                Check(File.Exists(Path.Combine(data, "signature.png")) && File.ReadAllText(Path.Combine(data, "more", "note.txt")) == "kept",
+                    "the first start brings this PC's files along");
+                Check(!Directory.Exists(data + ".unfinished"), "nothing half-copied is left");
+                SettingsStore.Load();
+                Check(SettingsStore.Current.DarkMode && SettingsStore.Current.DuckSize == 1.4, "and its settings");
+
+                // Changes stay with the portable copy, and later starts don't copy again.
+                SettingsStore.Current.DarkMode = false;
+                SettingsStore.Save();
+                Check(File.ReadAllText(Path.Combine(usual, "settings.json")).Contains("true"), "the PC's own settings are left as they were");
+                File.WriteAllText(Path.Combine(usual, "later.txt"), "new");
+                Portable.Start();
+                Check(!File.Exists(Path.Combine(data, "later.txt")), "later starts don't copy again");
+                SettingsStore.Load();
+                Check(!SettingsStore.Current.DarkMode, "the portable copy's own settings are read");
+
+                // A portable copy on a PC where KUDUCK never ran starts with an empty Data folder.
+                string app2 = Folder("portable-app2");
+                File.WriteAllText(Path.Combine(app2, Portable.Marker), "portable");
+                Portable.UseForTests(app2, Path.Combine(usual, "not-there"));
+                Portable.Start();
+                Check(Directory.Exists(Path.Combine(app2, "Data")) && Directory.GetFileSystemEntries(Path.Combine(app2, "Data")).Length == 0,
+                    "a new PC: an empty Data folder");
+            }
+            finally
+            {
+                Portable.UseForTests(null, null);
+                SettingsStore.Load(); // back to this PC's settings (or the usual ones)
+            }
+        }
+
         // ---------------------------------------------------------------- watermarks
 
         /// <summary>Where a mark goes, how big it is, and the copies across a photo.</summary>

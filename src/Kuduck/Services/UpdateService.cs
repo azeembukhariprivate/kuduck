@@ -71,14 +71,16 @@ namespace Kuduck.Services
 
         /// <summary>
         /// Downloads the new installer, checks it, starts it and closes KUDUCK so it can be replaced.
-        /// Falls back to opening the release page when the release has no installer attached, or no checksum to check it with.
+        /// Opens the release page instead for a portable copy, or when the release has no installer attached or no checksum
+        /// to check it with.
         /// </summary>
         public static async Task InstallAsync(IProgress<string> progress)
         {
             UpdateInfo info = Available;
             if (info == null || Installing) return;
-            // Only an installer that can be checked against the checksum GitHub publishes is installed by itself.
-            if (string.IsNullOrEmpty(info.InstallerUrl) || string.IsNullOrEmpty(info.Sha256))
+            // Only an installer that can be checked against the checksum GitHub publishes is installed by itself, and
+            // never over a portable copy (the installer would put a second copy in Windows' usual place).
+            if (Portable.IsOn || string.IsNullOrEmpty(info.InstallerUrl) || string.IsNullOrEmpty(info.Sha256))
             {
                 AppPaths.OpenUrl(info.Url);
                 return;

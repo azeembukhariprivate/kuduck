@@ -4,7 +4,7 @@
 
 #define MyAppName "KUDUCK"
 #ifndef MyAppVersion
-  #define MyAppVersion "1.4.0"
+  #define MyAppVersion "1.8.0"
 #endif
 #define MyAppPublisher "Azeem"
 #define MyAppURL "https://github.com/azeembukhariprivate/kuduck"

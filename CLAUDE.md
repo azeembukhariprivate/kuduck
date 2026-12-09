@@ -48,6 +48,11 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   dpi in the picture); `WinRt.RenderPageAtDpiAsync` draws a page with Windows' PDF reader; `Views/PdfToImagesPage.cs`.
 - Dragging pages (1.7): `PageOrder.Move` in `Tools/PdfEngine.cs` (the pages moved keep their own order, before or after
   the page dropped on; nothing changes when dropped on one of them); `PagesPage.Draggable` (left or right half of a tile).
+- Portable copy (1.8): `Services/Portable.cs` (KUDUCK's own, like kudu-common's): `KUDUCK.portable` next to the exe (put
+  in the portable zip by the workflow) makes `AppPaths.DataDir` the `Data` folder beside it (settings.json,
+  signature.png); `Portable.Start()` (in `App.OnStartup`) copies `%AppData%\KUDUCK` there the first time. Temporary
+  files stay in Windows' temp folder; "Start with Windows" still goes into the registry; updates open the release page
+  instead of running the installer. `TestPortableCopy`.
 - `tests/Kuduck.Tests` makes real images and PDFs and checks every tool; see "Build it yourself" in the README for the
   full installer steps.
 
@@ -61,6 +66,6 @@ dotnet run --project src/Kuduck
 1. Raise `<Version>` in `src/Kuduck/Kuduck.csproj`.
 2. Commit and push to `main`.
 3. GitHub Actions (`.github/workflows/build.yml`, Windows) tests and builds the app. When no release exists yet for that
-   version it creates the `v` tag and publishes the installer on the Releases page, plus a copy named
+   version it creates the `v` tag and publishes the installer and portable zip on the Releases page, plus a copy named
    `KUDUCK-Setup.exe` that the README's download button links to (`releases/latest/download/KUDUCK-Setup.exe`).
    Pushes that keep the same version only build.
