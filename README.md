@@ -159,3 +159,5 @@ KUDUCK is released under the [MIT licence](LICENSE). It uses open-source compone
 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 Created by Azeem.
+
+The names and logos aren't part of the licence: a changed copy needs a name and logo of its own. See [TRADEMARKS.md](TRADEMARKS.md).
