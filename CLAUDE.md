@@ -53,6 +53,14 @@ Part of the KUDU family of free, open-source Windows apps by Azeem Bukhari.
   signature.png); `Portable.Start()` (in `App.OnStartup`) copies `%AppData%\KUDUCK` there the first time. Temporary
   files stay in Windows' temp folder; "Start with Windows" still goes into the registry; updates open the release page
   instead of running the installer. `TestPortableCopy`.
+- Commands for scripts (1.9): `Services/Commands.cs` (`--resize`, `--convert`, `--watermark` (words drawn by
+  `WatermarkPage.DrawWords`), `--merge`, `--split`, `--compress-pdf`, `--images-to-pdf`, `--pdf-to-images` (Windows' PDF
+  reader, `Program.PdfPages`), `--to` through `FileHelpers.OutputDirOverride`; one file failing names it and the rest
+  go on; exit 0 done, 1 some couldn't, 2 wrong command line, 3 none). No passwords on a command line: locked PDFs are
+  refused. `Services/Scripting.cs` and `cli/` are copies of kudu-common's (change both when one changes). `Program.Main`
+  (`StartupObject`) runs them before the app starts (so not stopped by a running KUDUCK); `cli/` is built in the
+  workflow as `KUDUCK.com` (in the installer and portable zip) and tried from PowerShell and a batch file. Output stays
+  in English. `TestCommandLine`, `TestPictureCommands`, `TestPdfCommands`.
 - `tests/Kuduck.Tests` makes real images and PDFs and checks every tool; see "Build it yourself" in the README for the
   full installer steps.
 

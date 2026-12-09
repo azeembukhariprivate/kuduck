@@ -199,7 +199,12 @@ namespace Kuduck.Views
             if (_kind.Value == "picture") return _picture;
             string words = _text.Text.Trim();
             if (words.Length == 0) return null;
-            bool black = _colour.Value == "black";
+            return DrawWords(words, _colour.Value == "black");
+        }
+
+        /// <summary>Words drawn as a mark (PNG, see-through around them): white or black, with a soft shade behind.</summary>
+        public static byte[] DrawWords(string words, bool black)
+        {
             Brush ink = black ? new SolidColorBrush(Color.FromRgb(20, 20, 20)) : Brushes.White;
             // A soft shade behind the words keeps them readable on light and dark parts of a photo alike.
             Brush shade = new SolidColorBrush(black ? Color.FromArgb(110, 255, 255, 255) : Color.FromArgb(120, 0, 0, 0));

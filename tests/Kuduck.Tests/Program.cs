@@ -404,6 +404,130 @@ namespace Kuduck.Tests
             return path;
         }
 
+        // ================================================================== commands for scripts
+
+        /// <summary>Runs a command, keeping what it writes.</summary>
+        private static (int Code, string Output) Command(params string[] args)
+        {
+            var output = new StringWriter();
+            ScriptOutput.Capture = output;
+            try { return (Commands.Run(args), output.ToString()); }
+            finally { ScriptOutput.Capture = null; }
+        }
+
+        /// <summary>The command line: what counts as a command, and mistakes refused (exit 2) before anything is done.</summary>
+        private static void TestCommandLine()
+        {
+            Check(Commands.IsScript(new[] { "--resize", "a.jpg" }) && Commands.IsScript(new[] { "--HELP" }), "commands are noticed");
+            Check(!Commands.IsScript(new[] { "--startup" }) && !Commands.IsScript(new[] { "a.pdf" }) && !Commands.IsScript(new string[0]),
+                "starting with Windows and opening files still start the app");
+            var (code, output) = Command("--help");
+            Equal(0, code, "help");
+            Check(output.StartsWith("KUDUCK ") && output.Contains("--pdf-to-images") && output.Contains("Exit codes"), "help text");
+            Equal(2, Command("--resize", "a.jpg").Code, "no size");
+            Equal(2, Command("--resize", "a.jpg", "--width", "10", "--percent", "5").Code, "two kinds of size");
+            Equal(2, Command("--resize", "a.jpg", "--width", "10", "--stretch").Code, "stretching needs both sides");
+            Equal(2, Command("--convert", "a.jpg").Code, "no kind to convert to");
+            Equal(2, Command("--convert", "a.jpg", "--as", "psd").Code, "a kind it doesn't make");
+            Equal(2, Command("--watermark", "a.jpg").Code, "no mark");
+            Equal(2, Command("--watermark", "a.jpg", "--text", "x", "--picture", "y.png").Code, "two marks");
+            Equal(2, Command("--watermark", "a.jpg", "--text", "x", "--place", "somewhere").Code, "a place it doesn't know");
+            Equal(2, Command("--merge", "a.pdf").Code, "one PDF to merge");
+            Equal(2, Command("--split").Code, "nothing to split");
+            Equal(2, Command("--compress-pdf", "a.pdf", "--level", "huge").Code, "a level it doesn't know");
+            Equal(2, Command("--pdf-to-images", "a.pdf", "--dpi", "72").Code, "a sharpness it doesn't offer");
+            Equal(2, Command("--merge", "a.pdf", "b.pdf", "--password", "x").Code, "no passwords on a command line");
+            Equal(3, Command("--resize", Path.Combine(_root, "not-there.jpg"), "--width", "10").Code, "a missing picture");
+        }
+
+        /// <summary>The picture commands make new files, never over the originals.</summary>
+        private static void TestPictureCommands()
+        {
+            var dir = Folder("cmd-pictures");
+            var photo = MakeImage(Path.Combine(dir, "photo.jpg"), 400, 200);
+            var before = File.ReadAllBytes(photo);
+
+            Equal(0, Command("--resize", photo, "--width", "100").Code, "resized");
+            var resized = Path.Combine(dir, "photo_kuduck.jpg");
+            Equal("100x50", string.Join("x", ImageEngine.Dimensions(resized)), "the shape kept");
+            Equal(0, Command("--resize", photo, "--width", "100", "--height", "100", "--stretch").Code, "stretched");
+            Equal("100x100", string.Join("x", ImageEngine.Dimensions(Path.Combine(dir, "photo_kuduck (2).jpg"))), "stretched to fit");
+
+            var to = Path.Combine(dir, "smaller");
+            var (code, output) = Command("--resize", photo, "--percent", "50", "--to", to);
+            Equal(0, code, "into a folder");
+            Equal("200x100", string.Join("x", ImageEngine.Dimensions(Path.Combine(to, "photo_kuduck.jpg"))), "half the size, in --to: " + output);
+
+            Equal(0, Command("--convert", photo, "--as", "png").Code, "converted");
+            Check(File.Exists(Path.Combine(dir, "photo.png")), "a PNG beside it");
+
+            var logo = MakeImage(Path.Combine(dir, "logo.png"), 40, 20);
+            Equal(0, Command("--watermark", photo, "--picture", logo, "--place", "top-left").Code, "a picture mark");
+            Check(File.Exists(Path.Combine(dir, "photo_watermarked.jpg")), "marked copy");
+            var drawn = new List<string>();
+            Commands.DrawWords = (words, black) => { drawn.Add(words + (black ? " black" : " white")); return File.ReadAllBytes(logo); };
+            try
+            {
+                Equal(0, Command("--watermark", photo, "--text", " © Azeem ", "--black", "--across", "--as", "png").Code, "a words mark");
+            }
+            finally { Commands.DrawWords = null; }
+            Equal("© Azeem black", drawn.Single(), "the words drawn once");
+            Check(File.Exists(Path.Combine(dir, "photo_watermarked.png")), "marked copy as PNG");
+
+            // One picture that can't be read: named, the rest done, exit 1.
+            var broken = Path.Combine(dir, "broken.jpg");
+            File.WriteAllText(broken, "not a picture");
+            (code, output) = Command("--convert", photo, broken, "--as", "webp");
+            Equal(1, code, "one of two failed");
+            Check(output.Contains("broken.jpg:") && output.Contains("1 file done, 1 couldn't be."), "named: " + output);
+            Check(File.ReadAllBytes(photo).SequenceEqual(before), "the original is never changed");
+        }
+
+        /// <summary>The PDF commands.</summary>
+        private static void TestPdfCommands()
+        {
+            var dir = Folder("cmd-pdfs");
+            var a = MakePdf(Path.Combine(dir, "a.pdf"), 200, 210);
+            var b = MakePdf(Path.Combine(dir, "b.pdf"), 220, 230, 240);
+
+            var (code, output) = Command("--merge", a, b, "--name", "both");
+            Equal(0, code, "merged: " + output);
+            Equal("200,210,220,230,240", string.Join(",", Widths(Path.Combine(dir, "both.pdf"))), "pages in order");
+
+            (code, output) = Command("--split", b, "--pages", "1, 2-end");
+            Equal(0, code, "split: " + output);
+            Equal("220", string.Join(",", Widths(Path.Combine(dir, "b_page1.pdf"))), "first part");
+            Equal("230,240", string.Join(",", Widths(Path.Combine(dir, "b_pages2-3.pdf"))), "second part");
+            Equal(2, Command("--split", b, "--pages", "7").Code, "pages that don't fit");
+            var each = Path.Combine(dir, "each");
+            Equal(0, Command("--split", a, "--to", each).Code, "each page");
+            Equal(2, Directory.GetFiles(each, "*.pdf").Length, "a file per page");
+
+            Equal(0, Command("--compress-pdf", a, "--level", "strong").Code, "compressed");
+            Check(File.Exists(Path.Combine(dir, "a_compressed.pdf")), "compressed copy");
+
+            var p1 = MakeImage(Path.Combine(dir, "p1.png"), 300, 200);
+            var p2 = MakeImage(Path.Combine(dir, "p2.jpg"), 200, 300);
+            Equal(0, Command("--images-to-pdf", p1, p2, "--name", "album", "--page", "fit").Code, "pictures into a PDF");
+            Equal(2, Widths(Path.Combine(dir, "album.pdf")).Count, "a page per picture");
+
+            var asked = new List<string>();
+            Commands.PdfPages = (pdf, ranges, dpi, kind, folder) =>
+            {
+                asked.Add($"{Path.GetFileName(pdf)} {ranges} {dpi} {kind} {Path.GetFileName(folder)}");
+                return new List<string> { Path.Combine(folder, "x page 01." + kind) };
+            };
+            try
+            {
+                (code, output) = Command("--pdf-to-images", b, "--pages", "1-2", "--dpi", "300", "--as", "png");
+            }
+            finally { Commands.PdfPages = null; }
+            Equal(0, code, "pages as pictures: " + output);
+            Equal("b.pdf 1-2 300 png b pages", asked.Single(), "what was asked for");
+
+            Equal(3, Command("--merge", a, Path.Combine(dir, "p1.png")).Code, "a picture isn't a PDF");
+        }
+
         // ================================================================== PDFs
 
         /// <summary>Filling in a form.</summary>

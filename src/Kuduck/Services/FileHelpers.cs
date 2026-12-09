@@ -36,9 +36,13 @@ namespace Kuduck.Services
         /// <summary>Word documents, for the file dialog.</summary>
         public const string WordFilter = "Word documents|*.doc;*.docx;*.rtf;*.odt";
 
+        /// <summary>A folder all results go to instead (the commands' --to), or null.</summary>
+        public static string OutputDirOverride { get; set; }
+
         /// <summary>Folder where results go: next to the original, or the folder chosen in Settings.</summary>
         public static string OutputDirFor(string sourceFile)
         {
+            if (OutputDirOverride != null) return OutputDirOverride;
             AppSettings s = SettingsStore.Current;
             if (!s.SaveNextToOriginal && !string.IsNullOrWhiteSpace(s.OutputFolder) && Directory.Exists(s.OutputFolder))
                 return s.OutputFolder;

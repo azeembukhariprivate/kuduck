@@ -61,6 +61,54 @@ jobs:
           dotnet publish src/Kuduck/Kuduck.csproj -c Release -r win-x64 --self-contained true
           -p:Version=${{ env.VERSION }} -p:PublishReadyToRun=true -o publish
 
+      - name: Build the console helper (KUDUCK.com, for the command line)
+        shell: pwsh
+        run: |
+          dotnet build cli/KuduCli.csproj -c Release -o "$env:RUNNER_TEMP/cli"
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item "$env:RUNNER_TEMP/cli/KuduCli.exe" publish/KUDUCK.com
+
+      - name: Try the command line (pictures and PDFs from a script)
+        shell: pwsh
+        run: |
+          $d = "$env:RUNNER_TEMP/cmdline"
+          New-Item -ItemType Directory -Force $d | Out-Null
+          Add-Type -AssemblyName System.Drawing
+          $bmp = New-Object System.Drawing.Bitmap 400, 200
+          $g = [System.Drawing.Graphics]::FromImage($bmp); $g.Clear([System.Drawing.Color]::SteelBlue); $g.Dispose()
+          $bmp.Save("$d/photo.png", [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+          $com = (Resolve-Path publish/KUDUCK.com).Path
+          function Expect($code, $what) { if ($LASTEXITCODE -ne $code) { Write-Host "::error::$what (exit code $LASTEXITCODE, expected $code)"; exit 1 } }
+          function Exists($path, $what) { if (-not (Test-Path $path)) { Write-Host "::error::$what is missing: $path"; exit 1 } }
+          $out = & $com --resize "$d/photo.png" --width 100
+          Expect 0 "resizing"
+          Exists "$d/photo_kuduck.png" "the smaller picture"
+          $out = & $com --watermark "$d/photo.png" --text "KUDUCK" --place middle
+          Expect 0 "a watermark of words (drawn by Windows)"
+          Exists "$d/photo_watermarked.png" "the marked picture"
+          $out = & $com --images-to-pdf "$d/photo.png" --name album
+          Expect 0 "pictures into a PDF"
+          Exists "$d/album.pdf" "the PDF"
+          $out = & $com --merge "$d/album.pdf" "$d/album.pdf" --name twice
+          Expect 0 "merging"
+          $out = & $com --pdf-to-images "$d/twice.pdf" --dpi 96 --to "$d/pictures"
+          Expect 0 "PDF pages as pictures (drawn by Windows' PDF reader)"
+          Exists "$d/pictures/twice pages/twice page 02.jpg" "the second page's picture"
+          & $com --resize "$d/photo.png" 2>$null
+          Expect 2 "a wrong command line"
+          $out = & $com --help
+          Expect 0 "help"
+          if ($out[0] -notmatch "^KUDUCK \d") { Write-Host "::error::help starts with: $($out[0])"; exit 1 }
+          # A script that reads only the first line doesn't leave it waiting.
+          & $com --help | Select-Object -First 1
+          # Typed as "kuduck" in a console or a batch file, the .com is found before the .exe and waits.
+          Set-Content "$d/try.cmd" "@cd /d `"$((Resolve-Path publish).Path)`"`r`n@kuduck --split `"$d\twice.pdf`"`r`n@exit /b %errorlevel%"
+          $out = cmd /c "$d/try.cmd"
+          Expect 0 "from a batch file"
+          if (($out -join " ") -notmatch "2 parts made") { Write-Host "::error::batch file output: $out"; exit 1 }
+          Write-Host "The command line works: $out"
+          exit 0
+
       # Everything below makes the installer and the portable zip. It runs for releases (a published release, or a push
       # to main that raises the version) and when started by hand (Actions tab → Build → Run workflow); other pushes
       # only check that the app compiles.

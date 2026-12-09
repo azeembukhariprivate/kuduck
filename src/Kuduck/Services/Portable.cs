@@ -1,6 +1,7 @@
 // A portable copy: KUDUCK.portable next to KUDUCK.exe (the portable zip has it) makes KUDUCK keep its settings and the
 // saved signature in a Data folder next to it instead of %AppData%\KUDUCK. Its first start brings along what KUDUCK
 // already keeps on that PC. Like kudu-common's Core/Portable.cs, made for KUDUCK's own settings file.
+// lang.py: only Lang.T texts
 using System;
 using System.IO;
 

@@ -47,6 +47,26 @@ again?”) so repeat jobs take one click.
 
 **Also:** light and dark mode, keep-on-top, start with Windows, update notices.
 
+**Commands for scripts:** the picture and PDF tools also work from a console or a batch file, without a window.
+Typed as `kuduck` in KUDUCK's folder, each one waits until it's done, writes plain lines a script can read, and ends
+with an exit code: 0 done, 1 some files couldn't be done (each is named), 2 the command line was wrong, 3 none could.
+
+```
+kuduck --resize "a.jpg" "b.png" --width 1080          (or --percent 50; --height; --stretch)
+kuduck --convert "photo.heic" --as jpg                 (jpg, png, webp, bmp, gif, tiff, ico; --quality 1-100)
+kuduck --watermark "1.jpg" "2.jpg" --text "© 2026 Me"  (or --picture logo.png; --place, --across, --size, --strength)
+kuduck --merge "a.pdf" "b.pdf" --name "both"
+kuduck --split "book.pdf" --pages "1-3, 4-end"         (without --pages: each page)
+kuduck --compress-pdf "scan.pdf" --level strong        (light, medium, strong)
+kuduck --images-to-pdf "p1.jpg" "p2.jpg" --page a4     (a4, letter, fit; --margin in mm)
+kuduck --pdf-to-images "report.pdf" --dpi 300 --as png (--pages "1-3, 5")
+kuduck --help
+```
+
+Results go beside the originals as usual (or into the folder given with `--to`), never over them. Photos lose their
+hidden camera, place and date details unless you add `--keep-details`. Password-protected PDFs are left to the window:
+passwords aren't taken on a command line, where other programs could see them.
+
 **In your language:** English, Malayalam (മലയാളം), Hindi (हिन्दी), Tamil (தமிழ்), Spanish, French, German and Arabic (with the windows mirrored for right-to-left). KUDUCK starts in the same language as Windows when it has it; choose another in Settings.
 
 ## Private by design
