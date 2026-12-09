@@ -8,12 +8,23 @@ on:
   release:
     types: [published]
 
+# The build runs with a read-only token; only the release job below may change the repository.
 permissions:
-  contents: write
+  contents: read
+
+# One build at a time per branch, so two quick pushes can't both make the same release. A pull request's older
+# build is stopped when a newer one starts.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      new: ${{ steps.rel.outputs.new }}
     env:
       MODEL_URL: https://github.com/danielgatis/rembg/releases/download/v0.0.0/silueta.onnx
       # The model comes from another project, so the build stops if the file ever changes.
@@ -21,12 +32,16 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Nothing in the build needs to push, so the token isn't left in the copy for later steps to find.
+          persist-credentials: false
 
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
       - name: Work out the version number
+        id: ver
         shell: pwsh
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -36,6 +51,7 @@ jobs:
             $v = $env:RELEASE_TAG.TrimStart('v', 'V')
           }
           "VERSION=$v" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "version=$v" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
           Write-Host "Building version $v"
 
       - name: Is this a new version?
@@ -156,8 +172,11 @@ jobs:
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch' || steps.rel.outputs.new == 'true'
         shell: pwsh
         run: |
-          choco install innosetup --version 6.7.1 -y --no-progress
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$env:VERSION" installer\kuduck.iss
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup --version 6.7.1 -y --no-progress }
+          if (-not (Test-Path $iscc)) { Write-Host "::error::Inno Setup couldn't be installed"; exit 1 }
+          & $iscc "/DMyAppVersion=$env:VERSION" installer\kuduck.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Make the portable zip
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch' || steps.rel.outputs.new == 'true'
@@ -177,29 +196,45 @@ jobs:
             dist/*.exe
             dist/*.zip
 
+  release:
+    # Publishing needs a token that may change the repository, so it has a job of its own that only handles the
+    # files the build made.
+    needs: build
+    if: github.event_name == 'release' || needs.build.outputs.new == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
       - name: Gather the release files (and a copy of the installer without the version in its name)
-        if: github.event_name == 'release' || steps.rel.outputs.new == 'true'
         shell: pwsh
         run: |
+          gh run download $env:GITHUB_RUN_ID --name "KUDUCK-Setup-$env:VERSION" --dir dist
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # The README's download button links to releases/latest/download/KUDUCK-Setup.exe.
           New-Item -ItemType Directory -Force release | Out-Null
           Copy-Item "dist/KUDUCK-Setup-$env:VERSION.exe" release/
           Copy-Item "dist/KUDUCK-Setup-$env:VERSION.exe" release/KUDUCK-Setup.exe
           Copy-Item "dist/KUDUCK-$env:VERSION-portable.zip" release/
+          Get-ChildItem release | Select-Object Name, Length | Format-Table -AutoSize
 
       - name: Attach the installer and portable zip to the release
         if: github.event_name == 'release'
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$env:RELEASE_TAG" (Get-ChildItem release/*.exe, release/*.zip).FullName --clobber
+        run: |
+          gh release upload "$env:RELEASE_TAG" (Get-ChildItem release/*.exe, release/*.zip).FullName --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Publish a release for the new version
-        if: steps.rel.outputs.new == 'true'
+        if: needs.build.outputs.new == 'true'
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v$env:VERSION" (Get-ChildItem release/*.exe, release/*.zip).FullName --target "${{ github.sha }}" --title "KUDUCK $env:VERSION" --generate-notes
+          gh release create "v$env:VERSION" (Get-ChildItem release/*.exe, release/*.zip).FullName --target $env:GITHUB_SHA --title "KUDUCK $env:VERSION" --generate-notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
